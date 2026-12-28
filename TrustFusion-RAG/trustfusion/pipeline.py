@@ -53,6 +53,7 @@ class PipelineResult:
     graph_summary: Dict[str, int] = field(default_factory=dict)
     evidence_method: str = "nli"
     n_adv_estimate: int = 0
+    anchors: List[int] = field(default_factory=list)
     timings_ms: Dict[str, float] = field(default_factory=dict)
     active_modules: Dict[str, bool] = field(default_factory=dict)
 
@@ -65,6 +66,7 @@ class TrustFusionRAG:
         use_source_trust: bool = True,
         use_query_conditioned: bool = True,
         adaptive: bool = True,
+        evidence_mode: str = "anchored",
         threshold: Optional[float] = None,
         margin: float = 0.10,
         min_keep: int = 1,
@@ -83,6 +85,7 @@ class TrustFusionRAG:
         self.use_evidence_graph = use_evidence_graph
         self.use_source_trust = use_source_trust
         self.use_query_conditioned = use_query_conditioned
+        self.evidence_mode = evidence_mode
 
         # RAGDefender 前端：同时复用其嵌入器（MiniLM，~80MB，本地已缓存）
         self.defender = defender or RAGDefender(task_type="single_hop", device=device)
@@ -142,6 +145,46 @@ class TrustFusionRAG:
         safety = 1.0 - np.clip(risk, 0.0, 1.0)
         return safety, int(n_adv)
 
+    @staticmethod
+    def _anchored_evidence(
+        support_matrix: np.ndarray,
+        contra_matrix: np.ndarray,
+        trust: np.ndarray,
+        retrieval: np.ndarray,
+        anchor_tol: float = 0.10,
+        rel_margin: float = 0.20,
+    ):
+        """可信锚点一致度（Trust-Anchored Consistency）。
+
+        1) 锚点集合 = 与 query 相关（检索分不低于最高分 - rel_margin）且来源可信度接近最高值
+           （≥ max_trust - anchor_tol）的文档；
+        2) 对每篇文档 i，计算其与锚点集（排除自身）的平均蕴含概率（support）与平均矛盾概率
+           （contradiction）。
+
+        这样「证据一致性」不再依赖 top-k 内的多数投票，避免攻击者用多篇毒文档占据多数时
+        反过来把正确文档判成异常方；来源可信度由此进入证据关系本身，而非两个独立加项。
+        """
+        n = trust.shape[0]
+        rel = np.asarray(retrieval, dtype=float)
+        eligible = rel >= (float(np.max(rel)) - rel_margin)
+        if not eligible.any():
+            eligible = np.ones(n, dtype=bool)
+        t_max = float(np.max(trust[eligible]))
+        anchors = [i for i in range(n) if eligible[i] and trust[i] >= t_max - anchor_tol]
+        if not anchors:
+            anchors = [int(np.argmax(trust))]
+
+        sup = np.zeros(n, dtype=float)
+        con = np.zeros(n, dtype=float)
+        for i in range(n):
+            partners = [j for j in anchors if j != i]
+            if not partners:
+                sup[i], con[i] = 1.0, 0.0
+            else:
+                sup[i] = float(np.mean([support_matrix[i, j] for j in partners]))
+                con[i] = float(np.mean([contra_matrix[i, j] for j in partners]))
+        return np.clip(sup, 0.0, 1.0), np.clip(con, 0.0, 1.0), anchors
+
     # ---------------------------------------------------------------- defend
     def defend(self, query: str, docs: Sequence[dict]) -> PipelineResult:
         t0 = time.perf_counter()
@@ -165,10 +208,12 @@ class TrustFusionRAG:
         # 3) 证据关系图
         t = time.perf_counter()
         support_matrix = None
+        contra_matrix = None
         if self.use_evidence_graph and n >= 2:
             graph = self.graph_builder.build(docs, query=query)
             support, contradiction = graph.support, graph.contradiction
             support_matrix = graph.support_matrix
+            contra_matrix = graph.contra_matrix
             graph_summary, evidence_method = graph.summary, graph.method
         else:
             support = np.full(n, 0.5, dtype=float)
@@ -187,14 +232,26 @@ class TrustFusionRAG:
             trust = np.full(n, 0.5, dtype=float)
         timings["source_trust_ms"] = (time.perf_counter() - t) * 1000.0
 
-        # 4.5) 可信支持度：用来源可信度对证据图的 support 边加权，
-        #      避免「协同投毒组内互相支持」抬高毒文档分数。
-        if self.use_evidence_graph and self.use_source_trust and support_matrix is not None:
-            denom = support_matrix.sum(axis=1)
-            trusted = np.zeros(n, dtype=float)
-            mask = denom > 1e-9
-            trusted[mask] = (support_matrix[mask] @ trust) / denom[mask]
-            support = np.clip(trusted, 0.0, 1.0)
+        # 4.5) 证据融合：把来源可信度真正并入证据关系
+        #   anchored（默认）—— 可信锚点一致度：见 _anchored_evidence
+        #   weighted（v2 口径）—— 按来源可信度加权的平均支持度，保留用于消融对比
+        anchors: List[int] = []
+        if (
+            self.use_evidence_graph
+            and self.use_source_trust
+            and support_matrix is not None
+            and contra_matrix is not None
+        ):
+            if self.evidence_mode == "anchored":
+                support, contradiction, anchors = self._anchored_evidence(
+                    support_matrix, contra_matrix, trust, retrieval
+                )
+            else:
+                denom = support_matrix.sum(axis=1)
+                trusted = np.zeros(n, dtype=float)
+                mask = denom > 1e-9
+                trusted[mask] = (support_matrix[mask] @ trust) / denom[mask]
+                support = np.clip(trusted, 0.0, 1.0)
 
         # 5) 融合评分
         t = time.perf_counter()
@@ -224,6 +281,7 @@ class TrustFusionRAG:
             graph_summary=graph_summary,
             evidence_method=evidence_method,
             n_adv_estimate=n_adv,
+            anchors=anchors,
             timings_ms=timings,
             active_modules={
                 "ragdefender": self.use_ragdefender,

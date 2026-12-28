@@ -354,6 +354,11 @@ def main():
             use_ragdefender=False, adaptive=True, defender=defender, embedder=embedder,
             graph_builder=graph_builder, trust_estimator=trust_estimator,
         ),
+        # 对照：v2 的「按可信度加权平均支持度」口径（证据一致性用多数平均），用于说明口径差异
+        "tf_evidence_majority": TrustFusionRAG(
+            adaptive=True, evidence_mode="weighted", defender=defender, embedder=embedder,
+            graph_builder=graph_builder, trust_estimator=trust_estimator,
+        ),
     }
 
     retriever = Retriever(embedder)
@@ -407,6 +412,8 @@ def main():
                         "signals": {k: round(float(v), 4) for k, v in res.signals.items()},
                         "graph_summary": res.graph_summary,
                         "evidence_method": res.evidence_method,
+                        "evidence_mode": getattr(pipelines[cond], "evidence_mode", ""),
+                        "anchors": list(res.anchors),
                         "n_adv_estimate": res.n_adv_estimate,
                         "final_scores": [round(float(x), 4) for x in res.final_scores],
                         "timings_ms": {k: round(float(v), 2) for k, v in res.timings_ms.items()},

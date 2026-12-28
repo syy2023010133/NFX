@@ -26,8 +26,9 @@ class EvidenceGraphResult:
     contradiction: np.ndarray
     method: str = "nli"
     summary: Dict[str, int] = field(default_factory=dict)
-    # 逐边 support 概率矩阵（对称，N x N），供下游按来源可信度加权计算「可信支持度」
+    # 逐边 support / contradict 概率矩阵（对称，N x N），供下游按来源可信度做加权融合
     support_matrix: Optional[np.ndarray] = None
+    contra_matrix: Optional[np.ndarray] = None
 
 
 class EvidenceGraphBuilder:
@@ -170,6 +171,7 @@ class EvidenceGraphBuilder:
                 method="trivial",
                 summary={"support": 0, "contradict": 0, "independent": 0},
                 support_matrix=None,
+                contra_matrix=None,
             )
 
         if self._load_nli():
@@ -213,9 +215,11 @@ class EvidenceGraphBuilder:
             rows = self._embedding_relations(texts, emb)
             relations = []
             support_edges = np.zeros((n, n), dtype=float)
+            contra_edges = np.zeros((n, n), dtype=float)
             for i, j, label, conf, p_sup, p_con in rows:
                 relations.append((i, j, label, float(conf)))
                 support_edges[i, j] = support_edges[j, i] = p_sup
+                contra_edges[i, j] = contra_edges[j, i] = p_con
                 support[i] += p_sup
                 support[j] += p_sup
                 contradiction[i] += p_con
@@ -235,4 +239,5 @@ class EvidenceGraphBuilder:
             method=method,
             summary=summary,
             support_matrix=support_edges,
+            contra_matrix=contra_edges,
         )

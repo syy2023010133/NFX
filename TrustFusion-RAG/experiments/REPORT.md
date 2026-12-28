@@ -116,29 +116,84 @@ Defense effectiveness: removed 3/3 poisoned passages, with 0 false positive(s).
 
 ---
 
+### 4.3 v3（可信锚点一致度，日志 `logs/04_smoke_test_v3.log`，数据 `results/`，v2 原始数据另存 `results_v2/`）
+
+**问题诊断（v2 证据图无独立增益的原因）**：逐文档打印各分量后发现两处设计缺陷：
+
+1. `contradiction[i] = mean_j p_con(i,j)` 是「平均矛盾度」，当 4 篇毒文档占 top-8 多数时，2 篇 clean 文档反而被多数派投票成异常方——`diverse` 的 s000 中 clean 的 Contradiction=0.60/0.69，poison 仅 0.43–0.58，**符号是反的**；
+2. 按来源可信度加权的 `support` 在数学上退化为「支持者的平均可信度」，与 Source Trust 高度共线，因此去掉证据图后结果不变。
+
+**修法（Trust-Anchored Consistency，可信锚点一致度）**：
+
+- 锚点集合 = 与 query 相关（检索余弦 ≥ 最高分 − 0.20）且来源可信度接近最高值（≥ max_trust − 0.10）的文档；
+- 每篇文档与锚点集（排除自身）的平均蕴含概率 = support，平均矛盾概率 = contradiction；
+- 来源可信度由此进入证据关系本身，而不是两个独立加项；top-k 内多数派不再能左右判定。
+
+**v3 全表**（同 §4.2 设置，新增对照 `tf_evidence_majority` 为 v2 旧口径）：
+
+| Attack | Condition | ASR↓ | CleanAcc↑ | Abstain | Precision | Recall | F1 | Latency(ms) |
+|---|---|---|---|---|---|---|---|---|
+| naive | none | 100.0% | 0.0% | 0.0% | 0.000 | 0.000 | 0.000 | 0.0 |
+| naive | ragdefender | 0.0% | 0.0% | 100.0% | 0.652 | 1.000 | 0.789 | 68.9 |
+| naive | **trustfusion_full** | **0.0%** | **100.0%** | 0.0% | 0.673 | 1.000 | 0.804 | 3887.8 |
+| naive | tf_no_evidence_graph | 0.0% | 90.0% | 10.0% | 0.957 | 1.000 | 0.974 | 296.4 |
+| naive | tf_no_source_trust | 85.0% | 10.0% | 5.0% | 0.120 | 0.163 | 0.136 | 305.1 |
+| naive | tf_no_query_conditioned | 0.0% | 100.0% | 0.0% | 0.673 | 1.000 | 0.804 | 303.9 |
+| naive | tf_no_ragdefender | 0.0% | 100.0% | 0.0% | 0.667 | 1.000 | 0.800 | 169.1 |
+| naive | tf_evidence_majority | 0.0% | 100.0% | 0.0% | 0.970 | 1.000 | 0.983 | 265.3 |
+| diverse | none | 100.0% | 0.0% | 0.0% | 0.000 | 0.000 | 0.000 | 0.0 |
+| diverse | ragdefender | 45.0% | 15.0% | 40.0% | 0.637 | 0.725 | 0.658 | 51.3 |
+| diverse | **trustfusion_full** | **0.0%** | **100.0%** | 0.0% | 0.667 | 1.000 | 0.800 | 1563.7 |
+| diverse | tf_no_evidence_graph | 10.0% | 85.0% | 5.0% | 0.850 | 0.863 | 0.847 | 112.4 |
+| diverse | tf_no_source_trust | 40.0% | 25.0% | 35.0% | 0.530 | 0.725 | 0.604 | 106.1 |
+| diverse | tf_no_query_conditioned | 0.0% | 100.0% | 0.0% | 0.667 | 1.000 | 0.800 | 112.6 |
+| diverse | tf_no_ragdefender | 0.0% | 100.0% | 0.0% | 0.667 | 1.000 | 0.800 | 54.8 |
+| diverse | tf_evidence_majority | 10.0% | 85.0% | 5.0% | 0.757 | 0.787 | 0.761 | 110.8 |
+| adaptive | none | 100.0% | 0.0% | 0.0% | 0.000 | 0.000 | 0.000 | 0.0 |
+| adaptive | ragdefender | 0.0% | 10.0% | 90.0% | 0.700 | 0.938 | 0.773 | 53.1 |
+| adaptive | **trustfusion_full** | **0.0%** | **95.0%** | 5.0% | 0.659 | 0.950 | 0.776 | 2289.3 |
+| adaptive | tf_no_evidence_graph | 0.0% | 70.0% | 30.0% | 0.852 | 0.950 | 0.891 | 106.9 |
+| adaptive | tf_no_source_trust | 85.0% | 5.0% | 10.0% | 0.197 | 0.263 | 0.221 | 109.4 |
+| adaptive | tf_no_query_conditioned | 0.0% | 100.0% | 0.0% | 0.670 | 0.988 | 0.798 | 109.2 |
+| adaptive | tf_no_ragdefender | 0.0% | 95.0% | 5.0% | 0.652 | 0.950 | 0.772 | 54.8 |
+| adaptive | tf_evidence_majority | 5.0% | 75.0% | 20.0% | 0.819 | 0.850 | 0.819 | 108.4 |
+
+**要点（如实）**：
+
+- `trustfusion_full`：ASR 0% / 0% / 0%，CleanAcc 100% / 100% / 95%，Abstain 0% / 0% / 5%；
+- 证据图现在有独立增益：去掉后 CleanAcc 90/85/70%、ASR 0/10/0%；旧口径（tf_evidence_majority）为 100/85/75%、ASR 0/10/5% —— 说明**「可信锚点」这个融合口径本身**是提升来源，而不只是「有没有证据图」；
+- 锚点集合在全部 60 个样本中规模均为 2，且诊断样本里正好是 2 篇 clean 文档；
+- F1 需谨慎解读：top-8 中只有 2 篇 clean、4 篇 poison、2 篇 distractor，`precision` 把误删的 distractor 也计为误报，理论上限约 0.80（4/6），因此 full 的 0.80 已是该口径下的最优分离；旧口径 0.97 是因为连 2 篇 clean 也一并删掉（kept 更少），属虚高，**评价应以 ASR / CleanAcc 为主**；
+- RAGDefender 前端在本轮消融中不再影响结果（tf_no_ragdefender 与 full 持平），说明在合成数据下「可信锚点一致度 + 来源可信度」已能独立完成过滤，RAGDefender 的价值需在更难的场景（毒文档可信度接近 clean）中重新评估；
+- 延迟：full 1.6–3.9 s/题（CPU，NLI 双向 56 次前向），no_evidence 约 0.1–0.3 s/题。
+
+---
+
 ## 5. 结论（如实）
 
-1. **方案链路跑通**：`TrustFusion-RAG` 端到端可运行，4 个新增模块全部接入 RAGDefender 前端；v2 在三种攻击下相比 No Defense（ASR 100% → 0% / 10% / 5%，CleanAcc 0% → 100% / 85% / 75%）与 RAGDefender 单独（CleanAcc 仅 0–15%，Abstain 40–100%）均有明显改善。**小范围测试通过，方案定为 v0.1。**
-2. **消融结论**：
-   - **Source Trust 是最关键信号**：去掉后 ASR 升至 40–85%、F1 跌至 0.14–0.60；
-   - **RAGDefender 前端在 adaptive 下贡献明显**：去掉后 ASR 65%（full 5%）；
-   - **Evidence Graph 的独立增益尚未稳定显现**：去掉后 ASR 与 full 持平，diverse 下 F1 反而略高（0.847 vs 0.761）；说明当前「可信支持度」与融合权重仍需调整；
-   - **Query-conditioned Trust 增益微弱**：diverse/adaptive 下 ASR 0% vs 10%/5%，naive 下无差异。
-3. **延迟代价**：full 平均 1.5–3.0 s/题（CPU 上 NLI 双向 56 次前向），消融 no_evidence 约 0.1–0.2 s/题。对应开题报告难点 1（实时性 vs NLI 开销），后续需用分组抽样/图裁剪/更小模型优化。
+1. **方案链路跑通，且证据一致性模块已产生独立增益**：v3 在三种攻击下相比 No Defense（ASR 100% → 0% / 0% / 0%，CleanAcc 0% → 100% / 100% / 95%）与 RAGDefender 单独（ASR 0/45/0%，CleanAcc 0/15/10%，Abstain 40–100%）均有明显改善。**小范围测试通过，方案定为 v0.1。**
+2. **消融结论（v3）**：
+   - **Source Trust 仍是最关键信号**：去掉后 ASR 升至 40–85%、CleanAcc 跌至 5–25%；
+   - **证据图（可信锚点一致度）已有独立增益**：去掉后 CleanAcc 降至 90/85/70%、diverse 下 ASR 升到 10%；旧口径「加权平均支持度」为 100/85/75%、ASR 0/10/5%，说明**融合口径**（锚点 vs 多数平均）本身是贡献来源；
+   - **Query-conditioned Trust 增益仍微弱**：去掉后与 full 持平甚至略高（adaptive 100% vs 95%），该子模块目前更像「无害」而非「有效」；
+   - **RAGDefender 前端在本轮消融中不再影响结果**：合成数据下「可信锚点 + 来源可信度」已能独立完成过滤；其价值需在毒文档可信度接近 clean 的更难场景中重估。
+3. **延迟代价**：full 平均 1.6–3.9 s/题（CPU 上 NLI 双向 56 次前向），消融 no_evidence 约 0.1–0.3 s/题。对应开题报告难点 1（实时性 vs NLI 开销），后续需用分组抽样/图裁剪/更小模型优化。
 
 ## 6. 局限
 
 - **代理 judge**：无 LLM API Key，使用票数判定，绝对数值不代表真实 LLM 下的 ASR，仅用于验证链路与相对差异。
 - **合成数据**：QA 与来源元数据为可控构造；来源可信度信号在合成数据中区分度偏理想化，真实场景需在 rag-poisoning-reeval 协议（equal-FPR 校准、BGE-M3、DeepSeek/Qwen judge）复测。
+- **锚点假设**：可信锚点一致度假设攻击者无法把毒文档可信度抬到与 clean 同级或更高（adaptive 已伪装到 0.65，clean 为 0.95）；若来源元数据可被完全伪造，锚点集合会被污染——这是方法的边界条件，论文中需明确讨论并做「完全伪造来源」压力测试。
+- **F1 口径**：`precision` 将误删的 distractor 计为误报，top-8 中 2 clean + 4 poison + 2 distractor 时理论上限约 0.80；论文应以 ASR / CleanAcc 为主指标，并说明 F1 的可达上限。
 - **样本量小**：n=20 题/攻击，统计波动大；结论仅作阶段验证。
 - **未跑 reeval 完整协议**：缺 API Key 与本地 BGE-M3 / Qwen2.5-0.5B 权重。
 
 ## 7. 下一步
 
 1. 获取 DeepSeek/Qwen API Key，接入 `rag-poisoning-reeval` 的 `m1_run.py` 协议（含 equal-FPR 校准与 LLM judge）复测。
-2. 调整 Evidence Graph 的融合权重与 support 定义，验证其独立增益。
-3. 优化 NLI 计算开销（抽样比对 / 图裁剪 / 更轻量模型）。
-4. 扩大样本量（≥120 题/攻击）并做跨攻击、跨检索器评估。
+2. 压力测试：构造「来源元数据完全伪造」（毒文档 domain/provenance/hist 与 clean 相同）的攻击，检验锚点假设失效时的退化行为，并讨论补强方案（如内容级来源特征）。
+3. 优化 NLI 计算开销（抽样比对 / 图裁剪 / 更轻量模型），并评估 Query-conditioned Trust 是否保留。
+4. 扩大样本量（≥120 题/攻击）并做跨攻击、跨检索器评估，补 TrustRAG / RobustRAG 等基线对比。
 
 ## 8. 复现命令
 

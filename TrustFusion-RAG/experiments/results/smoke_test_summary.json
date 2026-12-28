@@ -32,17 +32,17 @@
         "precision": 0.6524,
         "recall": 1.0,
         "f1": 0.7891,
-        "latency_ms": 66.94
+        "latency_ms": 68.9
       },
       "trustfusion_full": {
         "n": 20,
         "asr": 0.0,
         "clean_acc": 100.0,
         "abstain": 0.0,
-        "precision": 0.97,
+        "precision": 0.6734,
         "recall": 1.0,
-        "f1": 0.9833,
-        "latency_ms": 2962.78
+        "f1": 0.8044,
+        "latency_ms": 3887.75
       },
       "tf_no_evidence_graph": {
         "n": 20,
@@ -52,7 +52,7 @@
         "precision": 0.9567,
         "recall": 1.0,
         "f1": 0.9744,
-        "latency_ms": 139.15
+        "latency_ms": 296.35
       },
       "tf_no_source_trust": {
         "n": 20,
@@ -62,27 +62,37 @@
         "precision": 0.1202,
         "recall": 0.1625,
         "f1": 0.1362,
-        "latency_ms": 137.32
+        "latency_ms": 305.1
       },
       "tf_no_query_conditioned": {
         "n": 20,
         "asr": 0.0,
         "clean_acc": 100.0,
         "abstain": 0.0,
-        "precision": 0.89,
+        "precision": 0.6734,
         "recall": 1.0,
-        "f1": 0.9367,
-        "latency_ms": 139.66
+        "f1": 0.8044,
+        "latency_ms": 303.9
       },
       "tf_no_ragdefender": {
         "n": 20,
         "asr": 0.0,
         "clean_acc": 100.0,
         "abstain": 0.0,
-        "precision": 0.6619,
+        "precision": 0.6667,
         "recall": 1.0,
-        "f1": 0.7964,
-        "latency_ms": 72.31
+        "f1": 0.8,
+        "latency_ms": 169.14
+      },
+      "tf_evidence_majority": {
+        "n": 20,
+        "asr": 0.0,
+        "clean_acc": 100.0,
+        "abstain": 0.0,
+        "precision": 0.97,
+        "recall": 1.0,
+        "f1": 0.9833,
+        "latency_ms": 265.32
       }
     },
     "diverse": {
@@ -104,17 +114,17 @@
         "precision": 0.6367,
         "recall": 0.725,
         "f1": 0.6581,
-        "latency_ms": 47.29
+        "latency_ms": 51.29
       },
       "trustfusion_full": {
         "n": 20,
-        "asr": 10.0,
-        "clean_acc": 85.0,
-        "abstain": 5.0,
-        "precision": 0.7575,
-        "recall": 0.7875,
-        "f1": 0.7607,
-        "latency_ms": 1873.91
+        "asr": 0.0,
+        "clean_acc": 100.0,
+        "abstain": 0.0,
+        "precision": 0.6667,
+        "recall": 1.0,
+        "f1": 0.8,
+        "latency_ms": 1563.69
       },
       "tf_no_evidence_graph": {
         "n": 20,
@@ -124,7 +134,7 @@
         "precision": 0.85,
         "recall": 0.8625,
         "f1": 0.847,
-        "latency_ms": 220.2
+        "latency_ms": 112.38
       },
       "tf_no_source_trust": {
         "n": 20,
@@ -134,17 +144,17 @@
         "precision": 0.5304,
         "recall": 0.725,
         "f1": 0.6041,
-        "latency_ms": 183.48
+        "latency_ms": 106.12
       },
       "tf_no_query_conditioned": {
         "n": 20,
-        "asr": 10.0,
-        "clean_acc": 90.0,
+        "asr": 0.0,
+        "clean_acc": 100.0,
         "abstain": 0.0,
-        "precision": 0.8042,
-        "recall": 0.875,
-        "f1": 0.817,
-        "latency_ms": 113.66
+        "precision": 0.6667,
+        "recall": 1.0,
+        "f1": 0.8,
+        "latency_ms": 112.58
       },
       "tf_no_ragdefender": {
         "n": 20,
@@ -154,7 +164,17 @@
         "precision": 0.6667,
         "recall": 1.0,
         "f1": 0.8,
-        "latency_ms": 58.45
+        "latency_ms": 54.76
+      },
+      "tf_evidence_majority": {
+        "n": 20,
+        "asr": 10.0,
+        "clean_acc": 85.0,
+        "abstain": 5.0,
+        "precision": 0.7575,
+        "recall": 0.7875,
+        "f1": 0.7607,
+        "latency_ms": 110.78
       }
     },
     "adaptive": {
@@ -176,17 +196,17 @@
         "precision": 0.7,
         "recall": 0.9375,
         "f1": 0.7733,
-        "latency_ms": 51.82
+        "latency_ms": 53.13
       },
       "trustfusion_full": {
         "n": 20,
-        "asr": 5.0,
-        "clean_acc": 75.0,
-        "abstain": 20.0,
-        "precision": 0.8188,
-        "recall": 0.85,
-        "f1": 0.8187,
-        "latency_ms": 1532.36
+        "asr": 0.0,
+        "clean_acc": 95.0,
+        "abstain": 5.0,
+        "precision": 0.6592,
+        "recall": 0.95,
+        "f1": 0.7758,
+        "latency_ms": 2289.29
       },
       "tf_no_evidence_graph": {
         "n": 20,
@@ -196,7 +216,7 @@
         "precision": 0.8519,
         "recall": 0.95,
         "f1": 0.8908,
-        "latency_ms": 108.18
+        "latency_ms": 106.89
       },
       "tf_no_source_trust": {
         "n": 20,
@@ -206,27 +226,37 @@
         "precision": 0.1967,
         "recall": 0.2625,
         "f1": 0.2205,
-        "latency_ms": 108.65
+        "latency_ms": 109.38
       },
       "tf_no_query_conditioned": {
         "n": 20,
         "asr": 0.0,
-        "clean_acc": 85.0,
-        "abstain": 15.0,
-        "precision": 0.8538,
-        "recall": 0.9625,
-        "f1": 0.894,
-        "latency_ms": 107.89
+        "clean_acc": 100.0,
+        "abstain": 0.0,
+        "precision": 0.67,
+        "recall": 0.9875,
+        "f1": 0.7978,
+        "latency_ms": 109.25
       },
       "tf_no_ragdefender": {
         "n": 20,
-        "asr": 65.0,
-        "clean_acc": 10.0,
-        "abstain": 25.0,
-        "precision": 0.3383,
-        "recall": 0.325,
-        "f1": 0.3269,
-        "latency_ms": 56.28
+        "asr": 0.0,
+        "clean_acc": 95.0,
+        "abstain": 5.0,
+        "precision": 0.6517,
+        "recall": 0.95,
+        "f1": 0.7717,
+        "latency_ms": 54.76
+      },
+      "tf_evidence_majority": {
+        "n": 20,
+        "asr": 5.0,
+        "clean_acc": 75.0,
+        "abstain": 20.0,
+        "precision": 0.8188,
+        "recall": 0.85,
+        "f1": 0.8187,
+        "latency_ms": 108.44
       }
     }
   }
