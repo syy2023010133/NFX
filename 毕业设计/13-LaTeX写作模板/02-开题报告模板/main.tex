@@ -1,0 +1,137 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,zihao=-4,fontset=none]{ctexart}
+\input{config}
+
+\usepackage[top=2.0cm,bottom=2.1cm,left=2.03cm,right=2.03cm]{geometry}
+\usepackage{fontspec,graphicx,array,multirow,setspace,indentfirst,enumitem}
+\usepackage[breakable]{tcolorbox}
+\usepackage[hidelinks]{hyperref}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{TeX Gyre Termes}}
+\IfFontExistsTF{Songti SC}{\setCJKmainfont[AutoFakeBold=2.5]{Songti SC}}{
+  \IfFontExistsTF{SimSun}{\setCJKmainfont[AutoFakeBold=2.5]{SimSun}}{\setCJKmainfont[AutoFakeBold=2.5]{FandolSong-Regular}}}
+\IfFontExistsTF{Heiti SC}{\setCJKsansfont{Heiti SC}}{\setCJKsansfont{FandolHei-Regular}}
+
+\hypersetup{pdftitle={\ReportTitle},pdfauthor={\StudentName},pdfsubject={本科毕业论文选题与开题报告}}
+\pagestyle{plain}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{2em}
+
+\newcommand{\FieldLine}[2]{\underline{\makebox[#1][c]{#2}}}
+\newcommand{\CoverLine}[1]{\FieldLine{7.83cm}{#1}}
+\newcommand{\CoverTitleLine}[1]{\underline{\makebox[7.83cm][l]{#1}}}
+\makeatletter
+\renewcommand{\l@section}{\@dottedtocline{1}{0pt}{0pt}}
+\makeatother
+\newcommand{\ReportSectionTitle}[2]{%
+  \clearpage
+  \phantomsection
+  \addcontentsline{toc}{section}{\UniversityName 毕业论文（设计）#1}%
+  \begin{center}{\bfseries\zihao{#2}\UniversityName 毕业论文（设计）#1}\end{center}
+}
+
+% 表头各列按版心宽度等比例计算；合并单元格仍与下面的边框对齐。
+\newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}}
+\newlength{\ReportFieldsWidth}
+\newcommand{\ReportFields}{%
+  \noindent\begingroup%
+  \setlength{\tabcolsep}{3pt}\setlength{\arrayrulewidth}{0.55pt}%
+  \setlength{\ReportFieldsWidth}{\dimexpr\linewidth-16\tabcolsep-9\arrayrulewidth\relax}%
+  \renewcommand{\arraystretch}{1.65}%
+  \begin{tabular}{|C{.13\ReportFieldsWidth}|C{.115\ReportFieldsWidth}|C{.13\ReportFieldsWidth}|C{.17\ReportFieldsWidth}|C{.18\ReportFieldsWidth}|C{.10\ReportFieldsWidth}|C{.07\ReportFieldsWidth}|C{.105\ReportFieldsWidth}|}
+  \hline
+  \multirow{2}{=}{\centering 学生姓名} & \multirow{2}{=}{\centering \StudentName} &
+  \multirow{2}{=}{\centering 专业班级} & \multirow{2}{=}{\centering \StudentClass} &
+  指导教师（校） & {\zihao{5}\TeacherName} & 职称 & {\zihao{5}\TeacherTitle} \\
+  \cline{5-8}
+  & & & & 指导教师（企） & {\zihao{5}\CompanyTeacher} & 职称 & {\zihao{5}\CompanyTitle} \\
+  \hline
+  论文题目 & \multicolumn{7}{C{\dimexpr.87\ReportFieldsWidth+12\tabcolsep+6\arrayrulewidth\relax}|}{\ReportTitle} \\
+  \hline
+  题目来源 & \multicolumn{3}{C{\dimexpr.415\ReportFieldsWidth+4\tabcolsep+2\arrayrulewidth\relax}|}{\TopicSource} &
+  题目类别 & \multicolumn{3}{C{\dimexpr.275\ReportFieldsWidth+4\tabcolsep+2\arrayrulewidth\relax}|}{\TopicCategory} \\
+  \hline
+  \end{tabular}\par\endgroup
+}
+
+% 正文栏随内容增高，允许自然分页，不依赖每页固定坐标。
+\newtcolorbox{ReportBox}[1]{%
+  breakable,sharp corners,colback=white,colframe=black,boxrule=.55pt,
+  width=\linewidth,boxsep=0pt,left=4pt,right=4pt,top=4pt,bottom=4pt,
+  before skip=0pt,after skip=0pt,
+  before upper={\setstretch{1.25}\setlength{\parindent}{2em}\noindent\textbf{#1}\par}
+}
+\newtcolorbox{OpinionBox}{%
+  sharp corners,colback=white,colframe=black,boxrule=.55pt,
+  boxsep=0pt,left=4pt,right=4pt,top=4pt,bottom=6pt,
+  before skip=0pt,after skip=0pt
+}
+\newcommand{\Opinion}[1]{%
+  \begin{OpinionBox}
+    \noindent #1\par
+    \vspace{1.55cm}
+    \noindent\hfill\makebox[6.5cm][l]{签名（章）：}\par
+    \smallskip
+    \noindent\hfill\makebox[5.0cm][c]{\hspace{.55cm}年\hspace{.65cm}月\hspace{.65cm}日}\par
+  \end{OpinionBox}
+}
+\newcommand{\ReportCite}[1]{\textsuperscript{\hyperref[#1]{[\ref*{#1}]}}}
+
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+  \thispagestyle{empty}
+  \begin{flushright}
+    编号：\FieldLine{1.45cm}{\GradeYear}级\FieldLine{2.85cm}{\StudentNumber}号
+  \end{flushright}
+  \vspace{1.35cm}
+  \begin{center}
+    \IfFileExists{figures/school-wordmark.jpeg}{%
+      \includegraphics[width=8.25cm]{figures/school-wordmark.jpeg}%
+    }{{\zihao{1}\bfseries\UniversityName}}
+    \par\vspace{1.10cm}
+    {\sffamily\bfseries\zihao{2}本科生毕业论文（设计）申请及答辩评审书\par}
+    \vspace{4.50cm}
+    \begingroup\sffamily\zihao{4}\renewcommand{\arraystretch}{1.47}
+    \makebox[\linewidth][l]{\hspace*{1.82cm}%
+    \begin{tabular}{@{}l@{\hspace{.2cm}}l@{}}
+      题\hspace{2em}目 & \CoverTitleLine{\ReportTitleFirst} \\
+      & \CoverTitleLine{\ReportTitleSecond} \\
+      学生姓名 & \CoverLine{\StudentName} \\
+      学\hspace{2em}号 & \CoverLine{\StudentNumber} \\
+      所属院系 & \CoverLine{\DepartmentName} \\
+      专业班级 & \CoverLine{\StudentClass} \\
+      指导教师 & \CoverLine{\TeacherName} \\
+      完成时间 & \CoverLine{\FinishDate}
+    \end{tabular}}
+    \endgroup
+  \end{center}
+\end{titlepage}
+
+% 扉页不显示页码，目录为第 1 页，选题报告从第 2 页开始。
+\pagenumbering{arabic}
+\hypersetup{pageanchor=true}
+\thispagestyle{empty}
+\begin{center}{\zihao{2}\bfseries 目\quad 录}\end{center}
+\vspace{.9cm}
+\begin{center}
+\begin{minipage}{.86\linewidth}
+\makeatletter
+\@starttoc{toc}
+\makeatother
+\end{minipage}
+\end{center}
+
+\ReportSectionTitle{选题报告}{-4}
+\ReportFields
+\input{content/selection}
+\Opinion{指导教师意见：}
+\Opinion{专业负责人意见：}
+
+\ReportSectionTitle{开题报告}{3}
+\vspace{.45cm}
+\ReportFields
+\input{content/proposal}
+\Opinion{指导教师意见}
+\Opinion{专业负责人意见}
+\end{document}
