@@ -1,0 +1,11 @@
+# TrustFusion-RAG 运行依赖（Python 3.11）
+# 基准底座：RAGDefender 官方库（本地以 -e ../baselines/RAGDefender 安装，或 pip install ragdefender）
+torch>=1.9.0
+transformers>=4.20.0
+sentence-transformers>=2.2.0
+numpy>=1.19.0
+pandas>=1.2.0
+scikit-learn>=0.24.0
+tqdm>=4.60.0
+pytest>=6.0
+rank-bm25
