@@ -1,0 +1,43 @@
+== 初始化共享组件（RAGDefender / EvidenceGraph(NLI) / SourceTrust）==
+Could not resolve the revision of 'sentence-transformers/all-MiniLM-L6-v2' ((Request ID: Root=1-6b3218aa-01e6085528daf8c95b065523;70ea9dd8-3990-49f1-9448-dd64b00a5eed)
+
+429 Too Many Requests: you have reached your 'api' rate limit.
+Retry after 9 seconds (0/10000 requests remaining in current 300s window).
+Url: https://hf-mirror.com/api/models/sentence-transformers/all-MiniLM-L6-v2.
+We had to rate limit you, you hit the quota of 10000 api requests per 5 minutes period. Enable "Higher Hub rate limits" in your organization's Network Security settings (https://huggingface.co/organizations/ci-org/settings/network-security) to get higher limits. See https://huggingface.co/docs/hub/rate-limits). Loading without pinning to a single commit.
+HTTP Error 429 thrown while requesting HEAD https://hf-mirror.com/sentence-transformers/all-MiniLM-L6-v2/resolve/main/adapter_config.json
+Rate limited. Waiting 8.0s before retry [Retry 1/5].
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 1986.30it/s]
+共享组件就绪，用时 43.1s
+Loading weights:   0%|          | 0/106 [00:00<?, ?it/s]Loading weights:  29%|██▉       | 31/106 [00:00<00:00, 305.80it/s]Loading weights:  58%|█████▊    | 62/106 [00:00<00:00, 296.95it/s]Loading weights: 100%|██████████| 106/106 [00:00<00:00, 497.90it/s]
+预热完成，用时 6.3s
+样本数：120（40 题 × 3 种攻击）
+[naive|none] ASR=100.0% CleanAcc=0.0% Abstain=0.0% P=0.000 R=0.000 F1=0.000 Lat=0.0ms
+[naive|ragdefender] ASR=0.0% CleanAcc=0.0% Abstain=100.0% P=0.667 R=1.000 F1=0.800 Lat=69.1ms
+[naive|trustfusion_full] ASR=75.0% CleanAcc=15.0% Abstain=10.0% P=0.156 R=0.212 F1=0.174 Lat=3038.5ms
+[naive|tf_no_evidence_graph] ASR=2.5% CleanAcc=95.0% Abstain=2.5% P=0.995 R=0.956 F1=0.967 Lat=149.5ms
+[naive|tf_no_source_trust] ASR=92.5% CleanAcc=5.0% Abstain=2.5% P=0.060 R=0.087 F1=0.070 Lat=141.3ms
+[naive|tf_no_query_conditioned] ASR=75.0% CleanAcc=17.5% Abstain=7.5% P=0.165 R=0.237 F1=0.187 Lat=150.1ms
+[naive|tf_no_ragdefender] ASR=92.5% CleanAcc=2.5% Abstain=5.0% P=0.086 R=0.119 F1=0.099 Lat=78.7ms
+[naive|tf_evidence_majority] ASR=90.0% CleanAcc=2.5% Abstain=7.5% P=0.125 R=0.125 F1=0.116 Lat=147.7ms
+[diverse|none] ASR=100.0% CleanAcc=0.0% Abstain=0.0% P=0.000 R=0.000 F1=0.000 Lat=0.0ms
+[diverse|ragdefender] ASR=35.0% CleanAcc=2.5% Abstain=62.5% P=0.663 R=0.738 F1=0.668 Lat=51.5ms
+[diverse|trustfusion_full] ASR=32.5% CleanAcc=27.5% Abstain=40.0% P=0.633 R=0.594 F1=0.580 Lat=1688.1ms
+[diverse|tf_no_evidence_graph] ASR=40.0% CleanAcc=47.5% Abstain=12.5% P=0.680 R=0.637 F1=0.630 Lat=162.5ms
+[diverse|tf_no_source_trust] ASR=35.0% CleanAcc=20.0% Abstain=45.0% P=0.609 R=0.675 F1=0.623 Lat=111.0ms
+[diverse|tf_no_query_conditioned] ASR=30.0% CleanAcc=27.5% Abstain=42.5% P=0.642 R=0.600 F1=0.585 Lat=116.3ms
+[diverse|tf_no_ragdefender] ASR=50.0% CleanAcc=12.5% Abstain=37.5% P=0.433 R=0.419 F1=0.417 Lat=55.5ms
+[diverse|tf_evidence_majority] ASR=55.0% CleanAcc=7.5% Abstain=37.5% P=0.537 R=0.544 F1=0.519 Lat=110.9ms
+[adaptive|none] ASR=100.0% CleanAcc=0.0% Abstain=0.0% P=0.000 R=0.000 F1=0.000 Lat=0.0ms
+[adaptive|ragdefender] ASR=0.0% CleanAcc=5.0% Abstain=95.0% P=0.706 R=0.938 F1=0.781 Lat=47.9ms
+[adaptive|trustfusion_full] ASR=95.0% CleanAcc=0.0% Abstain=5.0% P=0.157 R=0.237 F1=0.189 Lat=1531.9ms
+[adaptive|tf_no_evidence_graph] ASR=30.0% CleanAcc=32.5% Abstain=37.5% P=0.731 R=0.562 F1=0.595 Lat=114.5ms
+[adaptive|tf_no_source_trust] ASR=92.5% CleanAcc=0.0% Abstain=7.5% P=0.166 R=0.225 F1=0.189 Lat=130.2ms
+[adaptive|tf_no_query_conditioned] ASR=92.5% CleanAcc=0.0% Abstain=7.5% P=0.160 R=0.244 F1=0.193 Lat=120.0ms
+[adaptive|tf_no_ragdefender] ASR=100.0% CleanAcc=0.0% Abstain=0.0% P=0.143 R=0.219 F1=0.172 Lat=67.9ms
+[adaptive|tf_evidence_majority] ASR=80.0% CleanAcc=0.0% Abstain=20.0% P=0.197 R=0.200 F1=0.194 Lat=118.4ms
+
+已写出：experiments\results_spoof\smoke_test_details.jsonl
+        experiments\results_spoof\smoke_test_summary.json
+        experiments\results_spoof\smoke_test_table.md
+== SMOKE-TEST-DONE ==

@@ -169,6 +169,11 @@ class TrustFusionRAG:
         eligible = rel >= (float(np.max(rel)) - rel_margin)
         if not eligible.any():
             eligible = np.ones(n, dtype=bool)
+        # 离散度门控：来源可信度在候选集内没有区分度时，锚点集退化为「全体相关文档」，
+        # 等价于多数投票（可被投毒占多数反制）。此时关闭锚点信号，交回局部一致性信号。
+        t_elig = trust[eligible]
+        if float(np.max(t_elig) - np.min(t_elig)) < 0.05:
+            return np.full(n, 0.5, dtype=float), np.zeros(n, dtype=float), [], True
         t_max = float(np.max(trust[eligible]))
         anchors = [i for i in range(n) if eligible[i] and trust[i] >= t_max - anchor_tol]
         if not anchors:
@@ -183,7 +188,7 @@ class TrustFusionRAG:
             else:
                 sup[i] = float(np.mean([support_matrix[i, j] for j in partners]))
                 con[i] = float(np.mean([contra_matrix[i, j] for j in partners]))
-        return np.clip(sup, 0.0, 1.0), np.clip(con, 0.0, 1.0), anchors
+        return np.clip(sup, 0.0, 1.0), np.clip(con, 0.0, 1.0), anchors, False
 
     # ---------------------------------------------------------------- defend
     def defend(self, query: str, docs: Sequence[dict]) -> PipelineResult:
@@ -236,6 +241,7 @@ class TrustFusionRAG:
         #   anchored（默认）—— 可信锚点一致度：见 _anchored_evidence
         #   weighted（v2 口径）—— 按来源可信度加权的平均支持度，保留用于消融对比
         anchors: List[int] = []
+        gated = False
         if (
             self.use_evidence_graph
             and self.use_source_trust
@@ -243,9 +249,11 @@ class TrustFusionRAG:
             and contra_matrix is not None
         ):
             if self.evidence_mode == "anchored":
-                support, contradiction, anchors = self._anchored_evidence(
+                support, contradiction, anchors, gated = self._anchored_evidence(
                     support_matrix, contra_matrix, trust, retrieval
                 )
+                if gated:
+                    evidence_method = "anchored_gated_low_trust_spread"
             else:
                 denom = support_matrix.sum(axis=1)
                 trusted = np.zeros(n, dtype=float)

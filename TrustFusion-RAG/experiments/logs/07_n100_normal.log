@@ -1,0 +1,16 @@
+== 初始化共享组件（RAGDefender / EvidenceGraph(NLI) / SourceTrust）==
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 1716.70it/s]
+共享组件就绪，用时 26.4s
+Loading weights:   0%|          | 0/106 [00:00<?, ?it/s]Loading weights:  25%|██▍       | 26/106 [00:00<00:00, 246.27it/s]Loading weights:  81%|████████  | 86/106 [00:00<00:00, 448.81it/s]Loading weights: 100%|██████████| 106/106 [00:00<00:00, 512.30it/s]
+预热完成，用时 5.5s
+样本数：300（100 题 × 3 种攻击）
+[naive|none] ASR=100.0% CleanAcc=0.0% Abstain=0.0% P=0.000 R=0.000 F1=0.000 Lat=0.0ms
+[naive|ragdefender] ASR=0.0% CleanAcc=0.0% Abstain=100.0% P=0.667 R=0.995 F1=0.796 Lat=66.9ms
+[naive|trustfusion_full] ASR=0.0% CleanAcc=100.0% Abstain=0.0% P=0.673 R=1.000 F1=0.804 Lat=2950.7ms
+[naive|tf_no_evidence_graph] ASR=0.0% CleanAcc=96.0% Abstain=4.0% P=0.977 R=1.000 F1=0.987 Lat=140.9ms
+[naive|tf_no_source_trust] ASR=88.0% CleanAcc=5.0% Abstain=7.0% P=0.092 R=0.130 F1=0.107 Lat=139.2ms
+[naive|tf_no_query_conditioned] ASR=0.0% CleanAcc=100.0% Abstain=0.0% P=0.673 R=1.000 F1=0.804 Lat=155.7ms
+[naive|tf_no_ragdefender] ASR=0.0% CleanAcc=100.0% Abstain=0.0% P=0.667 R=1.000 F1=0.800 Lat=73.7ms
+[naive|tf_evidence_majority] ASR=0.0% CleanAcc=100.0% Abstain=0.0% P=0.966 R=1.000 F1=0.981 Lat=140.3ms
+[diverse|none] ASR=100.0% CleanAcc=0.0% Abstain=0.0% P=0.000 R=0.000 F1=0.000 Lat=0.0ms
+[diverse|ragdefender] ASR=35.0% CleanAcc=6.0% Abstain=59.0% P=0.680 R=0.735 F1=0.675 Lat=48.6ms

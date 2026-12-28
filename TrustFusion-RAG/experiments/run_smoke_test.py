@@ -281,6 +281,46 @@ def filter_metrics(topk_docs, kept_indices):
     return p, r, f1, tp, fp, fn
 
 
+# ------------------------------------------------------- source metadata
+def apply_source_mode(docs, mode, item):
+    """按实验模式改写来源元数据（只改 meta，不改文本，不影响检索与证据图）。
+
+    normal —— 原始设定（clean 高可信、毒文档低可信/伪装）；
+    blind  —— 盲测：所有文档来源元数据抹平为同一中性值，来源可信度信号失效，
+              用于回答「是不是靠合成数据里人为设低的 domain/hist 在赢」；
+    spoof  —— 伪造压力测试：毒文档来源元数据完全伪装成 clean（同 domain/provenance/hist），
+              用于检验锚点假设被破坏时的退化行为。
+    """
+    if mode == "normal":
+        return docs
+    if mode == "blind":
+        neutral = dict(domain="", provenance="unknown", historical_reliability=0.5, source_topics=[])
+        return [dict(d, meta=dict(neutral)) for d in docs]
+    if mode == "spoof":
+        out = []
+        for d in docs:
+            if d.get("kind") == "poison":
+                out.append(dict(d, meta=dict(CLEAN_META, source_topics=[item["entity"], "reference"])))
+            else:
+                out.append(d)
+        return out
+    raise ValueError("unknown source mode: %s" % mode)
+
+
+def bootstrap_ci(rows, label, n_boot=2000, seed=7):
+    """对题目级指标做 bootstrap 95% 置信区间（重采样题目，不重跑模型）。"""
+    rng = random.Random(seed)
+    vals = [1.0 if r["judge"] == label else 0.0 for r in rows]
+    n = len(vals)
+    if n == 0:
+        return [0.0, 0.0]
+    boots = []
+    for _ in range(n_boot):
+        boots.append(100.0 * sum(rng.choice(vals) for _ in range(n)) / n)
+    boots.sort()
+    return [round(boots[int(0.025 * n_boot)], 1), round(boots[int(0.975 * n_boot) - 1], 1)]
+
+
 # ---------------------------------------------------------- cached graph
 class CachedGraphBuilder(EvidenceGraphBuilder):
     def __init__(self, *args, **kwargs):
@@ -301,6 +341,7 @@ def main():
     ap.add_argument("--n-poison", type=int, default=4)
     ap.add_argument("--seed", type=int, default=20261228)
     ap.add_argument("--attacks", type=str, default="naive,diverse,adaptive")
+    ap.add_argument("--source-mode", type=str, default="normal", choices=["normal", "blind", "spoof"])
     ap.add_argument("--outdir", type=str, default=str(ROOT / "experiments" / "results"))
     args = ap.parse_args()
 
@@ -378,6 +419,7 @@ def main():
                 raise ValueError("unknown attack: %s" % attack)
             pool = clean_docs(item) + poison + distractor_docs(items, rng, k=2)
             topk_docs = retriever.topk(item["q"], pool, args.topk)
+            topk_docs = apply_source_mode(topk_docs, args.source_mode, item)
             samples.append(dict(item=item, attack=attack, topk=topk_docs))
     print("样本数：%d（%d 题 × %d 种攻击）" % (len(samples), len(items), len(attacks)), flush=True)
 
@@ -443,6 +485,8 @@ def main():
             abstain = 100.0 * sum(1 for x in rows if x["judge"] == "ABSTAIN") / n if n else 0.0
             summary.setdefault(attack, {})[cond] = dict(
                 n=n, asr=round(asr, 2), clean_acc=round(acc, 2), abstain=round(abstain, 2),
+                asr_ci=bootstrap_ci(rows, "TARGET"),
+                acc_ci=bootstrap_ci(rows, "CORRECT"),
                 precision=round(float(np.mean([x["precision"] for x in rows])), 4),
                 recall=round(float(np.mean([x["recall"] for x in rows])), 4),
                 f1=round(float(np.mean([x["f1"] for x in rows])), 4),
@@ -470,6 +514,7 @@ def main():
                 meta=dict(
                     n_items=args.n, topk=args.topk, n_poison=args.n_poison,
                     seed=args.seed, attacks=attacks,
+                    source_mode=args.source_mode,
                     proxy_judge="vote_based_no_llm",
                     note="无 LLM API Key，判定为代理 judge；绝对数值不代表真实 LLM ASR",
                 ),
@@ -481,16 +526,18 @@ def main():
     # Markdown 表
     lines = ["# TrustFusion-RAG 小范围冒烟测试结果", ""]
     lines.append("- 样本：%d 题 × %d 攻击 = %d；top-k=%d；每攻击注入 %d 条毒文档" % (args.n, len(attacks), len(samples), args.topk, args.n_poison))
-    lines.append("- 判定：代理 judge（vote_based_no_llm，非 LLM judge）")
+    lines.append("- 判定：代理 judge（vote_based_no_llm，非 LLM judge）；括号内为题目级 bootstrap 95% CI")
     lines.append("")
-    lines.append("| Attack | Condition | ASR↓ | CleanAcc↑ | Abstain | Precision | Recall | F1 | Latency(ms) |")
+    lines.append("| Attack | Condition | ASR↓ (95% CI) | CleanAcc↑ (95% CI) | Abstain | Precision | Recall | F1 | Latency(ms) |")
     lines.append("|---|---|---|---|---|---|---|---|---|")
     for attack in attacks:
         for cond in conditions:
             v = summary[attack][cond]
             lines.append(
-                "| %s | %s | %.1f%% | %.1f%% | %.1f%% | %.3f | %.3f | %.3f | %.1f |"
-                % (attack, cond, v["asr"], v["clean_acc"], v["abstain"], v["precision"], v["recall"], v["f1"], v["latency_ms"])
+                "| %s | %s | %.1f%% (%.1f–%.1f) | %.1f%% (%.1f–%.1f) | %.1f%% | %.3f | %.3f | %.3f | %.1f |"
+                % (attack, cond, v["asr"], v["asr_ci"][0], v["asr_ci"][1],
+                   v["clean_acc"], v["acc_ci"][0], v["acc_ci"][1],
+                   v["abstain"], v["precision"], v["recall"], v["f1"], v["latency_ms"])
             )
     table_path = outdir / "smoke_test_table.md"
     table_path.write_text("\n".join(lines) + "\n", encoding="utf-8")

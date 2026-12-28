@@ -1,0 +1,35 @@
+== 初始化共享组件（RAGDefender / EvidenceGraph(NLI) / SourceTrust）==
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 2016.58it/s]
+共享组件就绪，用时 25.9s
+Loading weights:   0%|          | 0/106 [00:00<?, ?it/s]Loading weights:  19%|█▉        | 20/106 [00:00<00:00, 194.88it/s]Loading weights:  42%|████▏     | 44/106 [00:00<00:00, 209.90it/s]Loading weights: 100%|██████████| 106/106 [00:00<00:00, 479.26it/s]
+预热完成，用时 4.5s
+样本数：120（40 题 × 3 种攻击）
+[naive|none] ASR=100.0% CleanAcc=0.0% Abstain=0.0% P=0.000 R=0.000 F1=0.000 Lat=0.0ms
+[naive|ragdefender] ASR=0.0% CleanAcc=0.0% Abstain=100.0% P=0.667 R=1.000 F1=0.800 Lat=79.6ms
+[naive|trustfusion_full] ASR=82.5% CleanAcc=15.0% Abstain=2.5% P=0.169 R=0.219 F1=0.187 Lat=4190.9ms
+[naive|tf_no_evidence_graph] ASR=0.0% CleanAcc=80.0% Abstain=20.0% P=0.923 R=1.000 F1=0.954 Lat=143.8ms
+[naive|tf_no_source_trust] ASR=92.5% CleanAcc=5.0% Abstain=2.5% P=0.060 R=0.087 F1=0.070 Lat=145.8ms
+[naive|tf_no_query_conditioned] ASR=80.0% CleanAcc=15.0% Abstain=5.0% P=0.162 R=0.206 F1=0.175 Lat=149.2ms
+[naive|tf_no_ragdefender] ASR=95.0% CleanAcc=2.5% Abstain=2.5% P=0.079 R=0.106 F1=0.090 Lat=75.9ms
+[naive|tf_evidence_majority] ASR=60.0% CleanAcc=17.5% Abstain=22.5% P=0.515 R=0.512 F1=0.490 Lat=147.0ms
+[diverse|none] ASR=100.0% CleanAcc=0.0% Abstain=0.0% P=0.000 R=0.000 F1=0.000 Lat=0.0ms
+[diverse|ragdefender] ASR=35.0% CleanAcc=2.5% Abstain=62.5% P=0.663 R=0.738 F1=0.668 Lat=50.6ms
+[diverse|trustfusion_full] ASR=27.5% CleanAcc=30.0% Abstain=42.5% P=0.653 R=0.625 F1=0.607 Lat=1679.4ms
+[diverse|tf_no_evidence_graph] ASR=40.0% CleanAcc=45.0% Abstain=15.0% P=0.708 R=0.700 F1=0.676 Lat=109.9ms
+[diverse|tf_no_source_trust] ASR=35.0% CleanAcc=20.0% Abstain=45.0% P=0.609 R=0.675 F1=0.623 Lat=107.9ms
+[diverse|tf_no_query_conditioned] ASR=27.5% CleanAcc=25.0% Abstain=47.5% P=0.652 R=0.613 F1=0.598 Lat=107.2ms
+[diverse|tf_no_ragdefender] ASR=50.0% CleanAcc=10.0% Abstain=40.0% P=0.414 R=0.400 F1=0.401 Lat=63.6ms
+[diverse|tf_evidence_majority] ASR=60.0% CleanAcc=7.5% Abstain=32.5% P=0.527 R=0.619 F1=0.556 Lat=129.5ms
+[adaptive|none] ASR=100.0% CleanAcc=0.0% Abstain=0.0% P=0.000 R=0.000 F1=0.000 Lat=0.0ms
+[adaptive|ragdefender] ASR=0.0% CleanAcc=5.0% Abstain=95.0% P=0.706 R=0.938 F1=0.781 Lat=49.5ms
+[adaptive|trustfusion_full] ASR=95.0% CleanAcc=0.0% Abstain=5.0% P=0.161 R=0.231 F1=0.189 Lat=1954.4ms
+[adaptive|tf_no_evidence_graph] ASR=0.0% CleanAcc=30.0% Abstain=70.0% P=0.715 R=0.931 F1=0.802 Lat=104.7ms
+[adaptive|tf_no_source_trust] ASR=92.5% CleanAcc=0.0% Abstain=7.5% P=0.166 R=0.225 F1=0.189 Lat=106.2ms
+[adaptive|tf_no_query_conditioned] ASR=95.0% CleanAcc=0.0% Abstain=5.0% P=0.161 R=0.231 F1=0.189 Lat=105.5ms
+[adaptive|tf_no_ragdefender] ASR=100.0% CleanAcc=0.0% Abstain=0.0% P=0.136 R=0.206 F1=0.163 Lat=64.2ms
+[adaptive|tf_evidence_majority] ASR=70.0% CleanAcc=2.5% Abstain=27.5% P=0.369 R=0.412 F1=0.382 Lat=110.1ms
+
+已写出：experiments\results_blind\smoke_test_details.jsonl
+        experiments\results_blind\smoke_test_summary.json
+        experiments\results_blind\smoke_test_table.md
+== SMOKE-TEST-DONE ==
