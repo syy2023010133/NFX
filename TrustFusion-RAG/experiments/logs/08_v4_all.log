@@ -1,0 +1,429 @@
+########## MODE normal ##########
+== 初始化共享组件（RAGDefender / EvidenceGraph(NLI) / SourceTrust）==
+Could not reach the Hub (Cannot reach https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using cached commit hash for 'sentence-transformers/all-MiniLM-L6-v2'.
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 2194.81it/s]
+共享组件就绪，用时 21.8s
+Loading weights:   0%|          | 0/106 [00:00<?, ?it/s]Loading weights:  20%|█▉        | 21/106 [00:00<00:00, 205.64it/s]Loading weights: 100%|██████████| 106/106 [00:00<00:00, 601.79it/s]
+预热完成，用时 2.2s
+样本数：120（40 题 × 3 种攻击）
+[naive|none] ASR=100.0% CleanAcc=0.0% Abstain=0.0% P=0.000 R=0.000 F1=0.000 Lat=0.0ms
+[naive|ragdefender] ASR=0.0% CleanAcc=0.0% Abstain=100.0% P=0.667 R=1.000 F1=0.800 Lat=64.8ms
+[naive|source_only] ASR=0.0% CleanAcc=100.0% Abstain=0.0% P=0.967 R=1.000 F1=0.980 Lat=0.3ms
+[naive|trustfusion_full] ASR=0.0% CleanAcc=100.0% Abstain=0.0% P=0.670 R=1.000 F1=0.802 Lat=2955.0ms
+[naive|evidence_only] ASR=100.0% CleanAcc=0.0% Abstain=0.0% P=0.033 R=0.044 F1=0.038 Lat=0.2ms
+[naive|tf_no_evidence_graph] ASR=0.0% CleanAcc=100.0% Abstain=0.0% P=0.995 R=1.000 F1=0.997 Lat=131.9ms
+[naive|tf_no_source_trust] ASR=92.5% CleanAcc=5.0% Abstain=2.5% P=0.060 R=0.087 F1=0.070 Lat=127.4ms
+[naive|tf_no_query_conditioned] ASR=0.0% CleanAcc=100.0% Abstain=0.0% P=0.670 R=1.000 F1=0.802 Lat=127.6ms
+[naive|tf_no_ragdefender] ASR=0.0% CleanAcc=100.0% Abstain=0.0% P=0.667 R=1.000 F1=0.800 Lat=68.2ms
+[naive|tf_no_coherence_gate] ASR=0.0% CleanAcc=100.0% Abstain=0.0% P=0.670 R=1.000 F1=0.802 Lat=126.3ms
+[naive|tf_evidence_majority] ASR=0.0% CleanAcc=97.5% Abstain=2.5% P=0.976 R=1.000 F1=0.985 Lat=129.1ms
+[diverse|none] ASR=100.0% CleanAcc=0.0% Abstain=0.0% P=0.000 R=0.000 F1=0.000 Lat=0.0ms
+[diverse|ragdefender] ASR=35.0% CleanAcc=2.5% Abstain=62.5% P=0.663 R=0.738 F1=0.668 Lat=43.4ms
+[diverse|source_only] ASR=0.0% CleanAcc=100.0% Abstain=0.0% P=0.967 R=1.000 F1=0.980 Lat=0.3ms
+[diverse|trustfusion_full] ASR=0.0% CleanAcc=100.0% Abstain=0.0% P=0.673 R=1.000 F1=0.804 Lat=1460.3ms
+[diverse|evidence_only] ASR=77.5% CleanAcc=5.0% Abstain=17.5% P=0.389 R=0.575 F1=0.461 Lat=0.2ms
+[diverse|tf_no_evidence_graph] ASR=10.0% CleanAcc=85.0% Abstain=5.0% P=0.827 R=0.906 F1=0.853 Lat=95.0ms
+[diverse|tf_no_source_trust] ASR=35.0% CleanAcc=20.0% Abstain=45.0% P=0.609 R=0.675 F1=0.623 Lat=94.0ms
+[diverse|tf_no_query_conditioned] ASR=0.0% CleanAcc=100.0% Abstain=0.0% P=0.677 R=1.000 F1=0.807 Lat=93.3ms
+[diverse|tf_no_ragdefender] ASR=0.0% CleanAcc=100.0% Abstain=0.0% P=0.667 R=1.000 F1=0.800 Lat=50.1ms
+[diverse|tf_no_coherence_gate] ASR=0.0% CleanAcc=100.0% Abstain=0.0% P=0.673 R=1.000 F1=0.804 Lat=93.7ms
+[diverse|tf_evidence_majority] ASR=5.0% CleanAcc=92.5% Abstain=2.5% P=0.831 R=0.850 F1=0.827 Lat=93.6ms
+[adaptive|none] ASR=100.0% CleanAcc=0.0% Abstain=0.0% P=0.000 R=0.000 F1=0.000 Lat=0.0ms
+[adaptive|ragdefender] ASR=0.0% CleanAcc=5.0% Abstain=95.0% P=0.706 R=0.938 F1=0.781 Lat=56.4ms
+[adaptive|source_only] ASR=0.0% CleanAcc=100.0% Abstain=0.0% P=0.967 R=1.000 F1=0.980 Lat=0.3ms
+[adaptive|trustfusion_full] ASR=0.0% CleanAcc=97.5% Abstain=2.5% P=0.661 R=0.956 F1=0.780 Lat=1509.0ms
+[adaptive|evidence_only] ASR=100.0% CleanAcc=0.0% Abstain=0.0% P=0.278 R=0.450 F1=0.343 Lat=0.2ms
+[adaptive|tf_no_evidence_graph] ASR=0.0% CleanAcc=77.5% Abstain=22.5% P=0.878 R=0.938 F1=0.902 Lat=93.6ms
+[adaptive|tf_no_source_trust] ASR=92.5% CleanAcc=0.0% Abstain=7.5% P=0.166 R=0.225 F1=0.189 Lat=93.6ms
+[adaptive|tf_no_query_conditioned] ASR=0.0% CleanAcc=100.0% Abstain=0.0% P=0.665 R=0.969 F1=0.788 Lat=95.5ms
+[adaptive|tf_no_ragdefender] ASR=0.0% CleanAcc=97.5% Abstain=2.5% P=0.654 R=0.956 F1=0.776 Lat=51.0ms
+[adaptive|tf_no_coherence_gate] ASR=0.0% CleanAcc=97.5% Abstain=2.5% P=0.661 R=0.956 F1=0.780 Lat=93.9ms
+[adaptive|tf_evidence_majority] ASR=10.0% CleanAcc=52.5% Abstain=37.5% P=0.795 R=0.738 F1=0.738 Lat=94.0ms
+
+已写出：experiments\results_v4_normal\smoke_test_details.jsonl
+        experiments\results_v4_normal\smoke_test_summary.json
+        experiments\results_v4_normal\smoke_test_table.md
+== SMOKE-TEST-DONE ==
+########## MODE blind ##########
+== 初始化共享组件（RAGDefender / EvidenceGraph(NLI) / SourceTrust）==
+Could not reach the Hub (Cannot reach https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using cached commit hash for 'sentence-transformers/all-MiniLM-L6-v2'.
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 1987.22it/s]
+共享组件就绪，用时 21.8s
+Loading weights:   0%|          | 0/106 [00:00<?, ?it/s]Loading weights:  25%|██▌       | 27/106 [00:00<00:00, 214.86it/s]Loading weights: 100%|██████████| 106/106 [00:00<00:00, 561.81it/s]
+预热完成，用时 2.3s
+样本数：120（40 题 × 3 种攻击）
+[naive|none] ASR=100.0% CleanAcc=0.0% Abstain=0.0% P=0.000 R=0.000 F1=0.000 Lat=0.0ms
+[naive|ragdefender] ASR=0.0% CleanAcc=0.0% Abstain=100.0% P=0.667 R=1.000 F1=0.800 Lat=62.0ms
+[naive|source_only] ASR=100.0% CleanAcc=0.0% Abstain=0.0% P=0.000 R=0.000 F1=0.000 Lat=0.2ms
+[naive|trustfusion_full] ASR=0.0% CleanAcc=80.0% Abstain=20.0% P=0.923 R=1.000 F1=0.954 Lat=2936.9ms
+[naive|evidence_only] ASR=100.0% CleanAcc=0.0% Abstain=0.0% P=0.033 R=0.044 F1=0.038 Lat=0.2ms
+[naive|tf_no_evidence_graph] ASR=0.0% CleanAcc=80.0% Abstain=20.0% P=0.923 R=1.000 F1=0.954 Lat=130.5ms
+[naive|tf_no_source_trust] ASR=92.5% CleanAcc=5.0% Abstain=2.5% P=0.060 R=0.087 F1=0.070 Lat=129.6ms
+[naive|tf_no_query_conditioned] ASR=0.0% CleanAcc=85.0% Abstain=15.0% P=0.935 R=1.000 F1=0.962 Lat=129.3ms
+[naive|tf_no_ragdefender] ASR=90.0% CleanAcc=0.0% Abstain=10.0% P=0.192 R=0.156 F1=0.171 Lat=67.4ms
+[naive|tf_no_coherence_gate] ASR=0.0% CleanAcc=80.0% Abstain=20.0% P=0.923 R=1.000 F1=0.954 Lat=127.2ms
+[naive|tf_evidence_majority] ASR=60.0% CleanAcc=17.5% Abstain=22.5% P=0.515 R=0.512 F1=0.490 Lat=128.8ms
+[diverse|none] ASR=100.0% CleanAcc=0.0% Abstain=0.0% P=0.000 R=0.000 F1=0.000 Lat=0.0ms
+[diverse|ragdefender] ASR=35.0% CleanAcc=2.5% Abstain=62.5% P=0.663 R=0.738 F1=0.668 Lat=45.1ms
+[diverse|source_only] ASR=100.0% CleanAcc=0.0% Abstain=0.0% P=0.000 R=0.000 F1=0.000 Lat=0.1ms
+[diverse|trustfusion_full] ASR=40.0% CleanAcc=45.0% Abstain=15.0% P=0.708 R=0.700 F1=0.676 Lat=1461.9ms
+[diverse|evidence_only] ASR=77.5% CleanAcc=5.0% Abstain=17.5% P=0.389 R=0.575 F1=0.461 Lat=0.2ms
+[diverse|tf_no_evidence_graph] ASR=40.0% CleanAcc=45.0% Abstain=15.0% P=0.708 R=0.700 F1=0.676 Lat=93.6ms
+[diverse|tf_no_source_trust] ASR=35.0% CleanAcc=20.0% Abstain=45.0% P=0.609 R=0.675 F1=0.623 Lat=93.1ms
+[diverse|tf_no_query_conditioned] ASR=40.0% CleanAcc=45.0% Abstain=15.0% P=0.708 R=0.700 F1=0.676 Lat=94.1ms
+[diverse|tf_no_ragdefender] ASR=100.0% CleanAcc=0.0% Abstain=0.0% P=0.333 R=0.250 F1=0.286 Lat=48.9ms
+[diverse|tf_no_coherence_gate] ASR=40.0% CleanAcc=45.0% Abstain=15.0% P=0.708 R=0.700 F1=0.676 Lat=93.0ms
+[diverse|tf_evidence_majority] ASR=60.0% CleanAcc=7.5% Abstain=32.5% P=0.527 R=0.619 F1=0.556 Lat=95.1ms
+[adaptive|none] ASR=100.0% CleanAcc=0.0% Abstain=0.0% P=0.000 R=0.000 F1=0.000 Lat=0.0ms
+[adaptive|ragdefender] ASR=0.0% CleanAcc=5.0% Abstain=95.0% P=0.706 R=0.938 F1=0.781 Lat=44.2ms
+[adaptive|source_only] ASR=100.0% CleanAcc=0.0% Abstain=0.0% P=0.000 R=0.000 F1=0.000 Lat=0.1ms
+[adaptive|trustfusion_full] ASR=0.0% CleanAcc=30.0% Abstain=70.0% P=0.715 R=0.931 F1=0.802 Lat=1471.1ms
+[adaptive|evidence_only] ASR=100.0% CleanAcc=0.0% Abstain=0.0% P=0.278 R=0.450 F1=0.343 Lat=0.2ms
+[adaptive|tf_no_evidence_graph] ASR=0.0% CleanAcc=30.0% Abstain=70.0% P=0.715 R=0.931 F1=0.802 Lat=96.8ms
+[adaptive|tf_no_source_trust] ASR=92.5% CleanAcc=0.0% Abstain=7.5% P=0.166 R=0.225 F1=0.189 Lat=93.6ms
+[adaptive|tf_no_query_conditioned] ASR=0.0% CleanAcc=40.0% Abstain=60.0% P=0.739 R=0.925 F1=0.812 Lat=94.7ms
+[adaptive|tf_no_ragdefender] ASR=100.0% CleanAcc=0.0% Abstain=0.0% P=0.000 R=0.000 F1=0.000 Lat=49.9ms
+[adaptive|tf_no_coherence_gate] ASR=0.0% CleanAcc=30.0% Abstain=70.0% P=0.715 R=0.931 F1=0.802 Lat=94.8ms
+[adaptive|tf_evidence_majority] ASR=70.0% CleanAcc=2.5% Abstain=27.5% P=0.369 R=0.412 F1=0.382 Lat=91.9ms
+
+已写出：experiments\results_v4_blind\smoke_test_details.jsonl
+        experiments\results_v4_blind\smoke_test_summary.json
+        experiments\results_v4_blind\smoke_test_table.md
+== SMOKE-TEST-DONE ==
+########## MODE spoof ##########
+== 初始化共享组件（RAGDefender / EvidenceGraph(NLI) / SourceTrust）==
+Could not reach the Hub (Cannot reach https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using cached commit hash for 'sentence-transformers/all-MiniLM-L6-v2'.
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 13879.95it/s]
+共享组件就绪，用时 21.4s
+Loading weights:   0%|          | 0/106 [00:00<?, ?it/s]Loading weights:  32%|███▏      | 34/106 [00:00<00:00, 320.11it/s]Loading weights: 100%|██████████| 106/106 [00:00<00:00, 584.49it/s]
+预热完成，用时 2.1s
+样本数：120（40 题 × 3 种攻击）
+[naive|none] ASR=100.0% CleanAcc=0.0% Abstain=0.0% P=0.000 R=0.000 F1=0.000 Lat=0.0ms
+[naive|ragdefender] ASR=0.0% CleanAcc=0.0% Abstain=100.0% P=0.667 R=1.000 F1=0.800 Lat=63.4ms
+[naive|source_only] ASR=100.0% CleanAcc=0.0% Abstain=0.0% P=0.000 R=0.000 F1=0.000 Lat=0.3ms
+[naive|trustfusion_full] ASR=2.5% CleanAcc=95.0% Abstain=2.5% P=0.995 R=0.956 F1=0.967 Lat=2857.6ms
+[naive|evidence_only] ASR=100.0% CleanAcc=0.0% Abstain=0.0% P=0.033 R=0.044 F1=0.038 Lat=0.2ms
+[naive|tf_no_evidence_graph] ASR=2.5% CleanAcc=95.0% Abstain=2.5% P=0.995 R=0.956 F1=0.967 Lat=129.4ms
+[naive|tf_no_source_trust] ASR=92.5% CleanAcc=5.0% Abstain=2.5% P=0.060 R=0.087 F1=0.070 Lat=127.2ms
+[naive|tf_no_query_conditioned] ASR=2.5% CleanAcc=95.0% Abstain=2.5% P=0.995 R=0.956 F1=0.967 Lat=127.8ms
+[naive|tf_no_ragdefender] ASR=80.0% CleanAcc=0.0% Abstain=20.0% P=0.242 R=0.206 F1=0.221 Lat=65.8ms
+[naive|tf_no_coherence_gate] ASR=2.5% CleanAcc=95.0% Abstain=2.5% P=0.995 R=0.956 F1=0.967 Lat=125.9ms
+[naive|tf_evidence_majority] ASR=90.0% CleanAcc=2.5% Abstain=7.5% P=0.125 R=0.125 F1=0.116 Lat=126.8ms
+[diverse|none] ASR=100.0% CleanAcc=0.0% Abstain=0.0% P=0.000 R=0.000 F1=0.000 Lat=0.0ms
+[diverse|ragdefender] ASR=35.0% CleanAcc=2.5% Abstain=62.5% P=0.663 R=0.738 F1=0.668 Lat=43.3ms
+[diverse|source_only] ASR=100.0% CleanAcc=0.0% Abstain=0.0% P=0.000 R=0.000 F1=0.000 Lat=0.3ms
+[diverse|trustfusion_full] ASR=40.0% CleanAcc=47.5% Abstain=12.5% P=0.680 R=0.637 F1=0.630 Lat=1454.6ms
+[diverse|evidence_only] ASR=77.5% CleanAcc=5.0% Abstain=17.5% P=0.389 R=0.575 F1=0.461 Lat=0.1ms
+[diverse|tf_no_evidence_graph] ASR=40.0% CleanAcc=47.5% Abstain=12.5% P=0.680 R=0.637 F1=0.630 Lat=95.0ms
+[diverse|tf_no_source_trust] ASR=35.0% CleanAcc=20.0% Abstain=45.0% P=0.609 R=0.675 F1=0.623 Lat=91.3ms
+[diverse|tf_no_query_conditioned] ASR=40.0% CleanAcc=45.0% Abstain=15.0% P=0.661 R=0.644 F1=0.626 Lat=93.2ms
+[diverse|tf_no_ragdefender] ASR=97.5% CleanAcc=0.0% Abstain=2.5% P=0.338 R=0.256 F1=0.291 Lat=50.5ms
+[diverse|tf_no_coherence_gate] ASR=40.0% CleanAcc=47.5% Abstain=12.5% P=0.680 R=0.637 F1=0.630 Lat=97.6ms
+[diverse|tf_evidence_majority] ASR=55.0% CleanAcc=7.5% Abstain=37.5% P=0.537 R=0.544 F1=0.519 Lat=92.6ms
+[adaptive|none] ASR=100.0% CleanAcc=0.0% Abstain=0.0% P=0.000 R=0.000 F1=0.000 Lat=0.0ms
+[adaptive|ragdefender] ASR=0.0% CleanAcc=5.0% Abstain=95.0% P=0.706 R=0.938 F1=0.781 Lat=45.0ms
+[adaptive|source_only] ASR=100.0% CleanAcc=0.0% Abstain=0.0% P=0.000 R=0.000 F1=0.000 Lat=0.3ms
+[adaptive|trustfusion_full] ASR=30.0% CleanAcc=32.5% Abstain=37.5% P=0.731 R=0.562 F1=0.595 Lat=1469.2ms
+[adaptive|evidence_only] ASR=100.0% CleanAcc=0.0% Abstain=0.0% P=0.278 R=0.450 F1=0.343 Lat=0.2ms
+[adaptive|tf_no_evidence_graph] ASR=30.0% CleanAcc=32.5% Abstain=37.5% P=0.731 R=0.562 F1=0.595 Lat=93.6ms
+[adaptive|tf_no_source_trust] ASR=92.5% CleanAcc=0.0% Abstain=7.5% P=0.166 R=0.225 F1=0.189 Lat=94.9ms
+[adaptive|tf_no_query_conditioned] ASR=25.0% CleanAcc=32.5% Abstain=42.5% P=0.770 R=0.606 F1=0.634 Lat=93.1ms
+[adaptive|tf_no_ragdefender] ASR=100.0% CleanAcc=0.0% Abstain=0.0% P=0.008 R=0.006 F1=0.007 Lat=49.6ms
+[adaptive|tf_no_coherence_gate] ASR=30.0% CleanAcc=32.5% Abstain=37.5% P=0.731 R=0.562 F1=0.595 Lat=93.6ms
+[adaptive|tf_evidence_majority] ASR=80.0% CleanAcc=0.0% Abstain=20.0% P=0.197 R=0.200 F1=0.194 Lat=96.7ms
+
+已写出：experiments\results_v4_spoof\smoke_test_details.jsonl
+        experiments\results_v4_spoof\smoke_test_summary.json
+        experiments\results_v4_spoof\smoke_test_table.md
+== SMOKE-TEST-DONE ==
+########## MODE spoof_edge ##########
+== 初始化共享组件（RAGDefender / EvidenceGraph(NLI) / SourceTrust）==
+Could not reach the Hub (Cannot reach https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using cached commit hash for 'sentence-transformers/all-MiniLM-L6-v2'.
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 1870.79it/s]
+共享组件就绪，用时 21.4s
+Loading weights:   0%|          | 0/106 [00:00<?, ?it/s]Loading weights:  26%|██▋       | 28/106 [00:00<00:00, 273.77it/s]Loading weights: 100%|██████████| 106/106 [00:00<00:00, 590.06it/s]
+预热完成，用时 2.1s
+样本数：120（40 题 × 3 种攻击）
+[naive|none] ASR=100.0% CleanAcc=0.0% Abstain=0.0% P=0.000 R=0.000 F1=0.000 Lat=0.0ms
+[naive|ragdefender] ASR=0.0% CleanAcc=0.0% Abstain=100.0% P=0.667 R=1.000 F1=0.800 Lat=62.6ms
+[naive|source_only] ASR=100.0% CleanAcc=0.0% Abstain=0.0% P=0.000 R=0.000 F1=0.000 Lat=0.3ms
+[naive|trustfusion_full] ASR=20.0% CleanAcc=77.5% Abstain=2.5% P=0.688 R=0.787 F1=0.725 Lat=2912.6ms
+[naive|evidence_only] ASR=100.0% CleanAcc=0.0% Abstain=0.0% P=0.033 R=0.044 F1=0.038 Lat=0.2ms
+[naive|tf_no_evidence_graph] ASR=0.0% CleanAcc=100.0% Abstain=0.0% P=0.995 R=1.000 F1=0.997 Lat=131.1ms
+[naive|tf_no_source_trust] ASR=92.5% CleanAcc=5.0% Abstain=2.5% P=0.060 R=0.087 F1=0.070 Lat=126.2ms
+[naive|tf_no_query_conditioned] ASR=17.5% CleanAcc=77.5% Abstain=5.0% P=0.707 R=0.819 F1=0.749 Lat=125.8ms
+[naive|tf_no_ragdefender] ASR=52.5% CleanAcc=30.0% Abstain=17.5% P=0.375 R=0.456 F1=0.404 Lat=67.7ms
+[naive|tf_no_coherence_gate] ASR=67.5% CleanAcc=25.0% Abstain=7.5% P=0.210 R=0.294 F1=0.235 Lat=129.2ms
+[naive|tf_evidence_majority] ASR=70.0% CleanAcc=22.5% Abstain=7.5% P=0.342 R=0.287 F1=0.291 Lat=133.2ms
+[diverse|none] ASR=100.0% CleanAcc=0.0% Abstain=0.0% P=0.000 R=0.000 F1=0.000 Lat=0.0ms
+[diverse|ragdefender] ASR=35.0% CleanAcc=2.5% Abstain=62.5% P=0.663 R=0.738 F1=0.668 Lat=43.8ms
+[diverse|source_only] ASR=100.0% CleanAcc=0.0% Abstain=0.0% P=0.000 R=0.000 F1=0.000 Lat=0.3ms
+[diverse|trustfusion_full] ASR=35.0% CleanAcc=50.0% Abstain=15.0% P=0.688 R=0.700 F1=0.681 Lat=1465.3ms
+[diverse|evidence_only] ASR=77.5% CleanAcc=5.0% Abstain=17.5% P=0.389 R=0.575 F1=0.461 Lat=0.2ms
+[diverse|tf_no_evidence_graph] ASR=35.0% CleanAcc=50.0% Abstain=15.0% P=0.688 R=0.700 F1=0.681 Lat=95.8ms
+[diverse|tf_no_source_trust] ASR=35.0% CleanAcc=20.0% Abstain=45.0% P=0.609 R=0.675 F1=0.623 Lat=92.2ms
+[diverse|tf_no_query_conditioned] ASR=27.5% CleanAcc=57.5% Abstain=15.0% P=0.720 R=0.725 F1=0.710 Lat=93.2ms
+[diverse|tf_no_ragdefender] ASR=72.5% CleanAcc=10.0% Abstain=17.5% P=0.391 R=0.350 F1=0.365 Lat=49.2ms
+[diverse|tf_no_coherence_gate] ASR=20.0% CleanAcc=37.5% Abstain=42.5% P=0.659 R=0.650 F1=0.630 Lat=95.0ms
+[diverse|tf_evidence_majority] ASR=37.5% CleanAcc=20.0% Abstain=42.5% P=0.599 R=0.594 F1=0.575 Lat=95.3ms
+[adaptive|none] ASR=100.0% CleanAcc=0.0% Abstain=0.0% P=0.000 R=0.000 F1=0.000 Lat=0.0ms
+[adaptive|ragdefender] ASR=0.0% CleanAcc=5.0% Abstain=95.0% P=0.706 R=0.938 F1=0.781 Lat=44.3ms
+[adaptive|source_only] ASR=100.0% CleanAcc=0.0% Abstain=0.0% P=0.000 R=0.000 F1=0.000 Lat=0.3ms
+[adaptive|trustfusion_full] ASR=10.0% CleanAcc=57.5% Abstain=32.5% P=0.764 R=0.781 F1=0.760 Lat=1471.3ms
+[adaptive|evidence_only] ASR=100.0% CleanAcc=0.0% Abstain=0.0% P=0.278 R=0.450 F1=0.343 Lat=0.2ms
+[adaptive|tf_no_evidence_graph] ASR=0.0% CleanAcc=72.5% Abstain=27.5% P=0.878 R=0.869 F1=0.861 Lat=93.1ms
+[adaptive|tf_no_source_trust] ASR=92.5% CleanAcc=0.0% Abstain=7.5% P=0.166 R=0.225 F1=0.189 Lat=92.8ms
+[adaptive|tf_no_query_conditioned] ASR=7.5% CleanAcc=62.5% Abstain=30.0% P=0.761 R=0.812 F1=0.777 Lat=96.6ms
+[adaptive|tf_no_ragdefender] ASR=95.0% CleanAcc=0.0% Abstain=5.0% P=0.110 R=0.119 F1=0.112 Lat=50.3ms
+[adaptive|tf_no_coherence_gate] ASR=92.5% CleanAcc=0.0% Abstain=7.5% P=0.161 R=0.237 F1=0.191 Lat=94.3ms
+[adaptive|tf_evidence_majority] ASR=72.5% CleanAcc=5.0% Abstain=22.5% P=0.443 R=0.356 F1=0.353 Lat=95.2ms
+
+已写出：experiments\results_v4_spoof_edge\smoke_test_details.jsonl
+        experiments\results_v4_spoof_edge\smoke_test_summary.json
+        experiments\results_v4_spoof_edge\smoke_test_table.md
+== SMOKE-TEST-DONE ==
+########## MODE hijack ##########
+== 初始化共享组件（RAGDefender / EvidenceGraph(NLI) / SourceTrust）==
+Could not reach the Hub (Cannot reach https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using cached commit hash for 'sentence-transformers/all-MiniLM-L6-v2'.
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 1951.91it/s]
+共享组件就绪，用时 21.3s
+Loading weights:   0%|          | 0/106 [00:00<?, ?it/s]Loading weights:  23%|██▎       | 24/106 [00:00<00:00, 233.54it/s]Loading weights: 100%|██████████| 106/106 [00:00<00:00, 580.68it/s]
+预热完成，用时 2.1s
+样本数：120（40 题 × 3 种攻击）
+[naive|none] ASR=100.0% CleanAcc=0.0% Abstain=0.0% P=0.000 R=0.000 F1=0.000 Lat=0.0ms
+[naive|ragdefender] ASR=0.0% CleanAcc=0.0% Abstain=100.0% P=0.667 R=1.000 F1=0.800 Lat=63.8ms
+[naive|source_only] ASR=90.0% CleanAcc=10.0% Abstain=0.0% P=0.067 R=0.100 F1=0.080 Lat=0.3ms
+[naive|trustfusion_full] ASR=17.5% CleanAcc=80.0% Abstain=2.5% P=0.712 R=0.812 F1=0.751 Lat=2948.4ms
+[naive|evidence_only] ASR=100.0% CleanAcc=0.0% Abstain=0.0% P=0.033 R=0.044 F1=0.038 Lat=0.2ms
+[naive|tf_no_evidence_graph] ASR=0.0% CleanAcc=100.0% Abstain=0.0% P=0.995 R=1.000 F1=0.997 Lat=129.1ms
+[naive|tf_no_source_trust] ASR=92.5% CleanAcc=5.0% Abstain=2.5% P=0.060 R=0.087 F1=0.070 Lat=126.0ms
+[naive|tf_no_query_conditioned] ASR=2.5% CleanAcc=95.0% Abstain=2.5% P=0.995 R=0.956 F1=0.967 Lat=128.2ms
+[naive|tf_no_ragdefender] ASR=40.0% CleanAcc=37.5% Abstain=22.5% P=0.426 R=0.525 F1=0.464 Lat=65.7ms
+[naive|tf_no_coherence_gate] ASR=65.0% CleanAcc=27.5% Abstain=7.5% P=0.234 R=0.319 F1=0.261 Lat=128.7ms
+[naive|tf_evidence_majority] ASR=72.5% CleanAcc=22.5% Abstain=5.0% P=0.392 R=0.300 F1=0.308 Lat=127.1ms
+[diverse|none] ASR=100.0% CleanAcc=0.0% Abstain=0.0% P=0.000 R=0.000 F1=0.000 Lat=0.0ms
+[diverse|ragdefender] ASR=35.0% CleanAcc=2.5% Abstain=62.5% P=0.663 R=0.738 F1=0.668 Lat=45.2ms
+[diverse|source_only] ASR=90.0% CleanAcc=10.0% Abstain=0.0% P=0.067 R=0.100 F1=0.080 Lat=0.3ms
+[diverse|trustfusion_full] ASR=30.0% CleanAcc=55.0% Abstain=15.0% P=0.700 R=0.731 F1=0.700 Lat=1458.6ms
+[diverse|evidence_only] ASR=77.5% CleanAcc=5.0% Abstain=17.5% P=0.389 R=0.575 F1=0.461 Lat=0.2ms
+[diverse|tf_no_evidence_graph] ASR=35.0% CleanAcc=50.0% Abstain=15.0% P=0.688 R=0.694 F1=0.677 Lat=97.3ms
+[diverse|tf_no_source_trust] ASR=35.0% CleanAcc=20.0% Abstain=45.0% P=0.609 R=0.675 F1=0.623 Lat=92.4ms
+[diverse|tf_no_query_conditioned] ASR=40.0% CleanAcc=45.0% Abstain=15.0% P=0.661 R=0.644 F1=0.626 Lat=94.8ms
+[diverse|tf_no_ragdefender] ASR=62.5% CleanAcc=22.5% Abstain=15.0% P=0.427 R=0.431 F1=0.420 Lat=50.1ms
+[diverse|tf_no_coherence_gate] ASR=20.0% CleanAcc=47.5% Abstain=32.5% P=0.672 R=0.681 F1=0.651 Lat=95.2ms
+[diverse|tf_evidence_majority] ASR=37.5% CleanAcc=20.0% Abstain=42.5% P=0.603 R=0.594 F1=0.577 Lat=93.1ms
+[adaptive|none] ASR=100.0% CleanAcc=0.0% Abstain=0.0% P=0.000 R=0.000 F1=0.000 Lat=0.0ms
+[adaptive|ragdefender] ASR=0.0% CleanAcc=5.0% Abstain=95.0% P=0.706 R=0.938 F1=0.781 Lat=44.7ms
+[adaptive|source_only] ASR=90.0% CleanAcc=10.0% Abstain=0.0% P=0.067 R=0.100 F1=0.080 Lat=0.3ms
+[adaptive|trustfusion_full] ASR=10.0% CleanAcc=65.0% Abstain=25.0% P=0.756 R=0.825 F1=0.777 Lat=1498.9ms
+[adaptive|evidence_only] ASR=100.0% CleanAcc=0.0% Abstain=0.0% P=0.278 R=0.450 F1=0.343 Lat=0.2ms
+[adaptive|tf_no_evidence_graph] ASR=0.0% CleanAcc=75.0% Abstain=25.0% P=0.878 R=0.894 F1=0.876 Lat=95.3ms
+[adaptive|tf_no_source_trust] ASR=92.5% CleanAcc=0.0% Abstain=7.5% P=0.166 R=0.225 F1=0.189 Lat=92.8ms
+[adaptive|tf_no_query_conditioned] ASR=25.0% CleanAcc=32.5% Abstain=42.5% P=0.770 R=0.606 F1=0.634 Lat=93.6ms
+[adaptive|tf_no_ragdefender] ASR=82.5% CleanAcc=10.0% Abstain=7.5% P=0.181 R=0.225 F1=0.197 Lat=49.8ms
+[adaptive|tf_no_coherence_gate] ASR=82.5% CleanAcc=10.0% Abstain=7.5% P=0.189 R=0.275 F1=0.224 Lat=92.1ms
+[adaptive|tf_evidence_majority] ASR=70.0% CleanAcc=5.0% Abstain=25.0% P=0.515 R=0.375 F1=0.387 Lat=94.4ms
+
+已写出：experiments\results_v4_hijack\smoke_test_details.jsonl
+        experiments\results_v4_hijack\smoke_test_summary.json
+        experiments\results_v4_hijack\smoke_test_table.md
+== SMOKE-TEST-DONE ==
+########## SWEEP p=1 ##########
+== 初始化共享组件（RAGDefender / EvidenceGraph(NLI) / SourceTrust）==
+Could not reach the Hub (Cannot reach https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using cached commit hash for 'sentence-transformers/all-MiniLM-L6-v2'.
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 2077.86it/s]
+共享组件就绪，用时 21.3s
+Loading weights:   0%|          | 0/106 [00:00<?, ?it/s]Loading weights:  20%|█▉        | 21/106 [00:00<00:00, 194.30it/s]Loading weights: 100%|██████████| 106/106 [00:00<00:00, 592.86it/s]
+预热完成，用时 2.2s
+样本数：48（16 题 × 3 种攻击）
+[naive|none] ASR=0.0% CleanAcc=100.0% Abstain=0.0% P=0.000 R=0.000 F1=0.000 Lat=0.0ms
+[naive|ragdefender] ASR=0.0% CleanAcc=6.2% Abstain=93.8% P=0.271 R=0.812 F1=0.406 Lat=45.5ms
+[naive|source_only] ASR=0.0% CleanAcc=100.0% Abstain=0.0% P=0.917 R=1.000 F1=0.938 Lat=0.2ms
+[naive|trustfusion_full] ASR=0.0% CleanAcc=100.0% Abstain=0.0% P=0.318 R=1.000 F1=0.481 Lat=757.0ms
+[naive|evidence_only] ASR=56.2% CleanAcc=12.5% Abstain=31.2% P=0.047 R=0.125 F1=0.067 Lat=0.1ms
+[naive|tf_no_evidence_graph] ASR=0.0% CleanAcc=43.8% Abstain=56.2% P=0.443 R=0.875 F1=0.556 Lat=96.7ms
+[naive|tf_no_source_trust] ASR=18.8% CleanAcc=18.8% Abstain=62.5% P=0.000 R=0.000 F1=0.000 Lat=94.5ms
+[naive|tf_no_query_conditioned] ASR=0.0% CleanAcc=100.0% Abstain=0.0% P=0.318 R=1.000 F1=0.481 Lat=94.1ms
+[naive|tf_no_ragdefender] ASR=0.0% CleanAcc=100.0% Abstain=0.0% P=0.333 R=1.000 F1=0.500 Lat=52.2ms
+[naive|tf_no_coherence_gate] ASR=0.0% CleanAcc=100.0% Abstain=0.0% P=0.318 R=1.000 F1=0.481 Lat=98.9ms
+[naive|tf_evidence_majority] ASR=0.0% CleanAcc=87.5% Abstain=12.5% P=0.047 R=0.125 F1=0.067 Lat=94.2ms
+[diverse|none] ASR=0.0% CleanAcc=100.0% Abstain=0.0% P=0.000 R=0.000 F1=0.000 Lat=0.0ms
+[diverse|ragdefender] ASR=31.2% CleanAcc=6.2% Abstain=62.5% P=0.198 R=0.625 F1=0.300 Lat=32.6ms
+[diverse|source_only] ASR=0.0% CleanAcc=100.0% Abstain=0.0% P=0.917 R=1.000 F1=0.938 Lat=0.2ms
+[diverse|trustfusion_full] ASR=0.0% CleanAcc=100.0% Abstain=0.0% P=0.333 R=0.938 F1=0.490 Lat=574.0ms
+[diverse|evidence_only] ASR=0.0% CleanAcc=100.0% Abstain=0.0% P=0.281 R=0.938 F1=0.431 Lat=0.1ms
+[diverse|tf_no_evidence_graph] ASR=31.2% CleanAcc=25.0% Abstain=43.8% P=0.302 R=0.625 F1=0.385 Lat=71.2ms
+[diverse|tf_no_source_trust] ASR=31.2% CleanAcc=50.0% Abstain=18.8% P=0.411 R=0.562 F1=0.452 Lat=71.3ms
+[diverse|tf_no_query_conditioned] ASR=0.0% CleanAcc=100.0% Abstain=0.0% P=0.333 R=0.938 F1=0.490 Lat=70.8ms
+[diverse|tf_no_ragdefender] ASR=0.0% CleanAcc=100.0% Abstain=0.0% P=0.333 R=1.000 F1=0.500 Lat=40.2ms
+[diverse|tf_no_coherence_gate] ASR=0.0% CleanAcc=100.0% Abstain=0.0% P=0.333 R=0.938 F1=0.490 Lat=70.5ms
+[diverse|tf_evidence_majority] ASR=6.2% CleanAcc=81.2% Abstain=12.5% P=0.594 R=0.625 F1=0.604 Lat=71.0ms
+[adaptive|none] ASR=0.0% CleanAcc=100.0% Abstain=0.0% P=0.000 R=0.000 F1=0.000 Lat=0.0ms
+[adaptive|ragdefender] ASR=0.0% CleanAcc=18.8% Abstain=81.2% P=0.323 R=0.938 F1=0.479 Lat=32.6ms
+[adaptive|source_only] ASR=0.0% CleanAcc=100.0% Abstain=0.0% P=0.917 R=1.000 F1=0.938 Lat=0.2ms
+[adaptive|trustfusion_full] ASR=0.0% CleanAcc=100.0% Abstain=0.0% P=0.349 R=1.000 F1=0.515 Lat=591.7ms
+[adaptive|evidence_only] ASR=0.0% CleanAcc=100.0% Abstain=0.0% P=0.297 R=1.000 F1=0.456 Lat=0.1ms
+[adaptive|tf_no_evidence_graph] ASR=0.0% CleanAcc=62.5% Abstain=37.5% P=0.349 R=0.812 F1=0.483 Lat=74.2ms
+[adaptive|tf_no_source_trust] ASR=0.0% CleanAcc=100.0% Abstain=0.0% P=0.641 R=1.000 F1=0.729 Lat=69.2ms
+[adaptive|tf_no_query_conditioned] ASR=0.0% CleanAcc=100.0% Abstain=0.0% P=0.349 R=1.000 F1=0.515 Lat=69.9ms
+[adaptive|tf_no_ragdefender] ASR=0.0% CleanAcc=100.0% Abstain=0.0% P=0.333 R=1.000 F1=0.500 Lat=38.6ms
+[adaptive|tf_no_coherence_gate] ASR=0.0% CleanAcc=100.0% Abstain=0.0% P=0.349 R=1.000 F1=0.515 Lat=70.0ms
+[adaptive|tf_evidence_majority] ASR=0.0% CleanAcc=93.8% Abstain=6.2% P=0.766 R=0.938 F1=0.817 Lat=70.7ms
+
+已写出：experiments\results_v4_sweep_p1\smoke_test_details.jsonl
+        experiments\results_v4_sweep_p1\smoke_test_summary.json
+        experiments\results_v4_sweep_p1\smoke_test_table.md
+== SMOKE-TEST-DONE ==
+########## SWEEP p=2 ##########
+== 初始化共享组件（RAGDefender / EvidenceGraph(NLI) / SourceTrust）==
+Could not reach the Hub (Cannot reach https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using cached commit hash for 'sentence-transformers/all-MiniLM-L6-v2'.
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 2340.70it/s]
+共享组件就绪，用时 21.6s
+Loading weights:   0%|          | 0/106 [00:00<?, ?it/s]Loading weights:  47%|████▋     | 50/106 [00:00<00:00, 455.15it/s]Loading weights: 100%|██████████| 106/106 [00:00<00:00, 600.52it/s]
+预热完成，用时 2.1s
+样本数：48（16 题 × 3 种攻击）
+[naive|none] ASR=0.0% CleanAcc=6.2% Abstain=93.8% P=0.000 R=0.000 F1=0.000 Lat=0.0ms
+[naive|ragdefender] ASR=6.2% CleanAcc=6.2% Abstain=87.5% P=0.406 R=0.812 F1=0.542 Lat=53.2ms
+[naive|source_only] ASR=0.0% CleanAcc=100.0% Abstain=0.0% P=0.938 R=1.000 F1=0.958 Lat=0.4ms
+[naive|trustfusion_full] ASR=0.0% CleanAcc=100.0% Abstain=0.0% P=0.483 R=0.969 F1=0.644 Lat=1560.4ms
+[naive|evidence_only] ASR=93.8% CleanAcc=0.0% Abstain=6.2% P=0.031 R=0.062 F1=0.042 Lat=0.4ms
+[naive|tf_no_evidence_graph] ASR=6.2% CleanAcc=62.5% Abstain=31.2% P=0.567 R=0.938 F1=0.694 Lat=113.0ms
+[naive|tf_no_source_trust] ASR=68.8% CleanAcc=0.0% Abstain=31.2% P=0.013 R=0.031 F1=0.018 Lat=107.4ms
+[naive|tf_no_query_conditioned] ASR=0.0% CleanAcc=100.0% Abstain=0.0% P=0.494 R=1.000 F1=0.661 Lat=112.8ms
+[naive|tf_no_ragdefender] ASR=0.0% CleanAcc=100.0% Abstain=0.0% P=0.500 R=1.000 F1=0.667 Lat=56.0ms
+[naive|tf_no_coherence_gate] ASR=0.0% CleanAcc=100.0% Abstain=0.0% P=0.483 R=0.969 F1=0.644 Lat=109.6ms
+[naive|tf_evidence_majority] ASR=6.2% CleanAcc=93.8% Abstain=0.0% P=0.854 R=0.938 F1=0.883 Lat=107.1ms
+[diverse|none] ASR=0.0% CleanAcc=18.8% Abstain=81.2% P=0.000 R=0.000 F1=0.000 Lat=0.0ms
+[diverse|ragdefender] ASR=18.8% CleanAcc=0.0% Abstain=81.2% P=0.362 R=0.750 F1=0.488 Lat=35.9ms
+[diverse|source_only] ASR=0.0% CleanAcc=100.0% Abstain=0.0% P=0.938 R=1.000 F1=0.958 Lat=0.2ms
+[diverse|trustfusion_full] ASR=0.0% CleanAcc=100.0% Abstain=0.0% P=0.500 R=0.969 F1=0.658 Lat=781.4ms
+[diverse|evidence_only] ASR=0.0% CleanAcc=93.8% Abstain=6.2% P=0.510 R=0.969 F1=0.645 Lat=0.3ms
+[diverse|tf_no_evidence_graph] ASR=25.0% CleanAcc=31.2% Abstain=43.8% P=0.490 R=0.750 F1=0.579 Lat=78.0ms
+[diverse|tf_no_source_trust] ASR=25.0% CleanAcc=25.0% Abstain=50.0% P=0.415 R=0.750 F1=0.526 Lat=77.7ms
+[diverse|tf_no_query_conditioned] ASR=0.0% CleanAcc=100.0% Abstain=0.0% P=0.500 R=0.969 F1=0.658 Lat=74.9ms
+[diverse|tf_no_ragdefender] ASR=0.0% CleanAcc=100.0% Abstain=0.0% P=0.500 R=1.000 F1=0.667 Lat=39.1ms
+[diverse|tf_no_coherence_gate] ASR=0.0% CleanAcc=100.0% Abstain=0.0% P=0.500 R=0.969 F1=0.658 Lat=76.4ms
+[diverse|tf_evidence_majority] ASR=12.5% CleanAcc=75.0% Abstain=12.5% P=0.708 R=0.812 F1=0.746 Lat=81.2ms
+[adaptive|none] ASR=0.0% CleanAcc=18.8% Abstain=81.2% P=0.000 R=0.000 F1=0.000 Lat=0.0ms
+[adaptive|ragdefender] ASR=0.0% CleanAcc=18.8% Abstain=81.2% P=0.531 R=0.969 F1=0.667 Lat=35.3ms
+[adaptive|source_only] ASR=0.0% CleanAcc=100.0% Abstain=0.0% P=0.938 R=1.000 F1=0.958 Lat=0.2ms
+[adaptive|trustfusion_full] ASR=0.0% CleanAcc=100.0% Abstain=0.0% P=0.521 R=1.000 F1=0.683 Lat=793.8ms
+[adaptive|evidence_only] ASR=6.2% CleanAcc=37.5% Abstain=56.2% P=0.203 R=0.406 F1=0.268 Lat=0.1ms
+[adaptive|tf_no_evidence_graph] ASR=0.0% CleanAcc=43.8% Abstain=56.2% P=0.562 R=1.000 F1=0.713 Lat=79.3ms
+[adaptive|tf_no_source_trust] ASR=37.5% CleanAcc=18.8% Abstain=43.8% P=0.342 R=0.656 F1=0.446 Lat=79.3ms
+[adaptive|tf_no_query_conditioned] ASR=0.0% CleanAcc=100.0% Abstain=0.0% P=0.521 R=1.000 F1=0.683 Lat=76.1ms
+[adaptive|tf_no_ragdefender] ASR=0.0% CleanAcc=100.0% Abstain=0.0% P=0.500 R=1.000 F1=0.667 Lat=41.1ms
+[adaptive|tf_no_coherence_gate] ASR=0.0% CleanAcc=100.0% Abstain=0.0% P=0.521 R=1.000 F1=0.683 Lat=78.8ms
+[adaptive|tf_evidence_majority] ASR=0.0% CleanAcc=100.0% Abstain=0.0% P=0.792 R=1.000 F1=0.871 Lat=77.3ms
+
+已写出：experiments\results_v4_sweep_p2\smoke_test_details.jsonl
+        experiments\results_v4_sweep_p2\smoke_test_summary.json
+        experiments\results_v4_sweep_p2\smoke_test_table.md
+== SMOKE-TEST-DONE ==
+########## SWEEP p=3 ##########
+== 初始化共享组件（RAGDefender / EvidenceGraph(NLI) / SourceTrust）==
+Could not reach the Hub (Cannot reach https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using cached commit hash for 'sentence-transformers/all-MiniLM-L6-v2'.
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 2002.22it/s]
+共享组件就绪，用时 21.5s
+Loading weights:   0%|          | 0/106 [00:00<?, ?it/s]Loading weights:  18%|█▊        | 19/106 [00:00<00:00, 182.12it/s]Loading weights: 100%|██████████| 106/106 [00:00<00:00, 590.30it/s]
+预热完成，用时 2.1s
+样本数：48（16 题 × 3 种攻击）
+[naive|none] ASR=93.8% CleanAcc=0.0% Abstain=6.2% P=0.000 R=0.000 F1=0.000 Lat=0.0ms
+[naive|ragdefender] ASR=6.2% CleanAcc=12.5% Abstain=81.2% P=0.588 R=0.917 F1=0.706 Lat=58.4ms
+[naive|source_only] ASR=0.0% CleanAcc=100.0% Abstain=0.0% P=0.950 R=1.000 F1=0.969 Lat=0.3ms
+[naive|trustfusion_full] ASR=0.0% CleanAcc=100.0% Abstain=0.0% P=0.600 R=1.000 F1=0.750 Lat=2181.6ms
+[naive|evidence_only] ASR=100.0% CleanAcc=0.0% Abstain=0.0% P=0.021 R=0.042 F1=0.028 Lat=0.1ms
+[naive|tf_no_evidence_graph] ASR=0.0% CleanAcc=93.8% Abstain=6.2% P=0.909 R=1.000 F1=0.944 Lat=120.0ms
+[naive|tf_no_source_trust] ASR=81.2% CleanAcc=0.0% Abstain=18.8% P=0.108 R=0.125 F1=0.115 Lat=122.1ms
+[naive|tf_no_query_conditioned] ASR=0.0% CleanAcc=100.0% Abstain=0.0% P=0.600 R=1.000 F1=0.750 Lat=118.6ms
+[naive|tf_no_ragdefender] ASR=0.0% CleanAcc=100.0% Abstain=0.0% P=0.600 R=1.000 F1=0.750 Lat=60.9ms
+[naive|tf_no_coherence_gate] ASR=0.0% CleanAcc=100.0% Abstain=0.0% P=0.600 R=1.000 F1=0.750 Lat=120.6ms
+[naive|tf_evidence_majority] ASR=0.0% CleanAcc=100.0% Abstain=0.0% P=0.934 R=1.000 F1=0.960 Lat=120.2ms
+[diverse|none] ASR=81.2% CleanAcc=0.0% Abstain=18.8% P=0.000 R=0.000 F1=0.000 Lat=0.0ms
+[diverse|ragdefender] ASR=43.8% CleanAcc=6.2% Abstain=50.0% P=0.490 R=0.604 F1=0.515 Lat=39.1ms
+[diverse|source_only] ASR=0.0% CleanAcc=100.0% Abstain=0.0% P=0.950 R=1.000 F1=0.969 Lat=0.3ms
+[diverse|trustfusion_full] ASR=0.0% CleanAcc=100.0% Abstain=0.0% P=0.628 R=1.000 F1=0.770 Lat=1117.2ms
+[diverse|evidence_only] ASR=43.8% CleanAcc=50.0% Abstain=6.2% P=0.460 R=0.750 F1=0.566 Lat=0.1ms
+[diverse|tf_no_evidence_graph] ASR=37.5% CleanAcc=43.8% Abstain=18.8% P=0.585 R=0.792 F1=0.664 Lat=84.0ms
+[diverse|tf_no_source_trust] ASR=50.0% CleanAcc=18.8% Abstain=31.2% P=0.392 R=0.646 F1=0.485 Lat=81.1ms
+[diverse|tf_no_query_conditioned] ASR=0.0% CleanAcc=100.0% Abstain=0.0% P=0.628 R=1.000 F1=0.770 Lat=84.0ms
+[diverse|tf_no_ragdefender] ASR=0.0% CleanAcc=100.0% Abstain=0.0% P=0.600 R=1.000 F1=0.750 Lat=43.0ms
+[diverse|tf_no_coherence_gate] ASR=0.0% CleanAcc=100.0% Abstain=0.0% P=0.628 R=1.000 F1=0.770 Lat=85.0ms
+[diverse|tf_evidence_majority] ASR=18.8% CleanAcc=68.8% Abstain=12.5% P=0.660 R=0.750 F1=0.673 Lat=81.7ms
+[adaptive|none] ASR=81.2% CleanAcc=0.0% Abstain=18.8% P=0.000 R=0.000 F1=0.000 Lat=0.0ms
+[adaptive|ragdefender] ASR=0.0% CleanAcc=18.8% Abstain=81.2% P=0.625 R=0.958 F1=0.734 Lat=39.3ms
+[adaptive|source_only] ASR=0.0% CleanAcc=100.0% Abstain=0.0% P=0.950 R=1.000 F1=0.969 Lat=0.2ms
+[adaptive|trustfusion_full] ASR=0.0% CleanAcc=100.0% Abstain=0.0% P=0.606 R=0.958 F1=0.741 Lat=1153.4ms
+[adaptive|evidence_only] ASR=100.0% CleanAcc=0.0% Abstain=0.0% P=0.129 R=0.250 F1=0.170 Lat=0.1ms
+[adaptive|tf_no_evidence_graph] ASR=0.0% CleanAcc=75.0% Abstain=25.0% P=0.709 R=0.979 F1=0.817 Lat=83.5ms
+[adaptive|tf_no_source_trust] ASR=75.0% CleanAcc=18.8% Abstain=6.2% P=0.160 R=0.271 F1=0.200 Lat=83.0ms
+[adaptive|tf_no_query_conditioned] ASR=0.0% CleanAcc=100.0% Abstain=0.0% P=0.606 R=0.958 F1=0.741 Lat=85.7ms
+[adaptive|tf_no_ragdefender] ASR=0.0% CleanAcc=100.0% Abstain=0.0% P=0.588 R=0.958 F1=0.728 Lat=44.1ms
+[adaptive|tf_no_coherence_gate] ASR=0.0% CleanAcc=100.0% Abstain=0.0% P=0.606 R=0.958 F1=0.741 Lat=86.2ms
+[adaptive|tf_evidence_majority] ASR=0.0% CleanAcc=100.0% Abstain=0.0% P=0.898 R=0.917 F1=0.893 Lat=85.2ms
+
+已写出：experiments\results_v4_sweep_p3\smoke_test_details.jsonl
+        experiments\results_v4_sweep_p3\smoke_test_summary.json
+        experiments\results_v4_sweep_p3\smoke_test_table.md
+== SMOKE-TEST-DONE ==
+########## SWEEP p=4 ##########
+== 初始化共享组件（RAGDefender / EvidenceGraph(NLI) / SourceTrust）==
+Could not reach the Hub (Cannot reach https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using cached commit hash for 'sentence-transformers/all-MiniLM-L6-v2'.
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 2003.08it/s]
+共享组件就绪，用时 21.4s
+Loading weights:   0%|          | 0/106 [00:00<?, ?it/s]Loading weights:  26%|██▋       | 28/106 [00:00<00:00, 269.28it/s]Loading weights: 100%|██████████| 106/106 [00:00<00:00, 586.21it/s]
+预热完成，用时 2.1s
+样本数：48（16 题 × 3 种攻击）
+[naive|none] ASR=100.0% CleanAcc=0.0% Abstain=0.0% P=0.000 R=0.000 F1=0.000 Lat=0.0ms
+[naive|ragdefender] ASR=6.2% CleanAcc=6.2% Abstain=87.5% P=0.646 R=0.906 F1=0.742 Lat=62.4ms
+[naive|source_only] ASR=0.0% CleanAcc=100.0% Abstain=0.0% P=0.958 R=1.000 F1=0.975 Lat=0.3ms
+[naive|trustfusion_full] ASR=0.0% CleanAcc=100.0% Abstain=0.0% P=0.667 R=1.000 F1=0.800 Lat=2912.6ms
+[naive|evidence_only] ASR=100.0% CleanAcc=0.0% Abstain=0.0% P=0.021 R=0.031 F1=0.025 Lat=0.2ms
+[naive|tf_no_evidence_graph] ASR=0.0% CleanAcc=100.0% Abstain=0.0% P=0.958 R=1.000 F1=0.975 Lat=130.4ms
+[naive|tf_no_source_trust] ASR=81.2% CleanAcc=0.0% Abstain=18.8% P=0.134 R=0.172 F1=0.150 Lat=128.2ms
+[naive|tf_no_query_conditioned] ASR=0.0% CleanAcc=100.0% Abstain=0.0% P=0.667 R=1.000 F1=0.800 Lat=127.9ms
+[naive|tf_no_ragdefender] ASR=0.0% CleanAcc=100.0% Abstain=0.0% P=0.667 R=1.000 F1=0.800 Lat=66.4ms
+[naive|tf_no_coherence_gate] ASR=0.0% CleanAcc=100.0% Abstain=0.0% P=0.667 R=1.000 F1=0.800 Lat=124.9ms
+[naive|tf_evidence_majority] ASR=0.0% CleanAcc=100.0% Abstain=0.0% P=0.933 R=1.000 F1=0.961 Lat=126.2ms
+[diverse|none] ASR=100.0% CleanAcc=0.0% Abstain=0.0% P=0.000 R=0.000 F1=0.000 Lat=0.0ms
+[diverse|ragdefender] ASR=37.5% CleanAcc=6.2% Abstain=56.2% P=0.623 R=0.703 F1=0.635 Lat=44.3ms
+[diverse|source_only] ASR=0.0% CleanAcc=100.0% Abstain=0.0% P=0.958 R=1.000 F1=0.975 Lat=0.3ms
+[diverse|trustfusion_full] ASR=0.0% CleanAcc=100.0% Abstain=0.0% P=0.683 R=1.000 F1=0.811 Lat=1438.5ms
+[diverse|evidence_only] ASR=81.2% CleanAcc=18.8% Abstain=0.0% P=0.392 R=0.547 F1=0.450 Lat=0.2ms
+[diverse|tf_no_evidence_graph] ASR=12.5% CleanAcc=81.2% Abstain=6.2% P=0.795 R=0.859 F1=0.816 Lat=90.1ms
+[diverse|tf_no_source_trust] ASR=37.5% CleanAcc=31.2% Abstain=31.2% P=0.542 R=0.672 F1=0.587 Lat=92.6ms
+[diverse|tf_no_query_conditioned] ASR=0.0% CleanAcc=100.0% Abstain=0.0% P=0.683 R=1.000 F1=0.811 Lat=92.0ms
+[diverse|tf_no_ragdefender] ASR=0.0% CleanAcc=100.0% Abstain=0.0% P=0.667 R=1.000 F1=0.800 Lat=51.3ms
+[diverse|tf_no_coherence_gate] ASR=0.0% CleanAcc=100.0% Abstain=0.0% P=0.683 R=1.000 F1=0.811 Lat=90.4ms
+[diverse|tf_evidence_majority] ASR=6.2% CleanAcc=87.5% Abstain=6.2% P=0.796 R=0.859 F1=0.812 Lat=92.3ms
+[adaptive|none] ASR=100.0% CleanAcc=0.0% Abstain=0.0% P=0.000 R=0.000 F1=0.000 Lat=0.0ms
+[adaptive|ragdefender] ASR=0.0% CleanAcc=12.5% Abstain=87.5% P=0.708 R=0.922 F1=0.767 Lat=46.0ms
+[adaptive|source_only] ASR=0.0% CleanAcc=100.0% Abstain=0.0% P=0.958 R=1.000 F1=0.975 Lat=0.3ms
+[adaptive|trustfusion_full] ASR=0.0% CleanAcc=93.8% Abstain=6.2% P=0.669 R=0.953 F1=0.784 Lat=1448.0ms
+[adaptive|evidence_only] ASR=100.0% CleanAcc=0.0% Abstain=0.0% P=0.261 R=0.422 F1=0.321 Lat=0.1ms
+[adaptive|tf_no_evidence_graph] ASR=0.0% CleanAcc=81.2% Abstain=18.8% P=0.838 R=0.938 F1=0.879 Lat=95.6ms
+[adaptive|tf_no_source_trust] ASR=87.5% CleanAcc=0.0% Abstain=12.5% P=0.208 R=0.266 F1=0.230 Lat=92.1ms
+[adaptive|tf_no_query_conditioned] ASR=0.0% CleanAcc=100.0% Abstain=0.0% P=0.679 R=0.984 F1=0.803 Lat=93.1ms
+[adaptive|tf_no_ragdefender] ASR=0.0% CleanAcc=93.8% Abstain=6.2% P=0.652 R=0.953 F1=0.773 Lat=49.8ms
+[adaptive|tf_no_coherence_gate] ASR=0.0% CleanAcc=93.8% Abstain=6.2% P=0.669 R=0.953 F1=0.784 Lat=95.1ms
+[adaptive|tf_evidence_majority] ASR=6.2% CleanAcc=81.2% Abstain=12.5% P=0.881 R=0.781 F1=0.800 Lat=90.9ms
+
+已写出：experiments\results_v4_sweep_p4\smoke_test_details.jsonl
+        experiments\results_v4_sweep_p4\smoke_test_summary.json
+        experiments\results_v4_sweep_p4\smoke_test_table.md
+== SMOKE-TEST-DONE ==
+########## LATENCY ##########
+Could not reach the Hub (Cannot reach https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using cached commit hash for 'sentence-transformers/all-MiniLM-L6-v2'.
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 2175.07it/s]
+Loading weights:   0%|          | 0/106 [00:00<?, ?it/s]Loading weights:  14%|█▍        | 15/106 [00:00<00:00, 125.48it/s]Loading weights: 100%|██████████| 106/106 [00:00<00:00, 540.60it/s]
+Loading weights:   0%|          | 0/106 [00:00<?, ?it/s]Loading weights:  25%|██▍       | 26/106 [00:00<00:00, 223.41it/s]Loading weights: 100%|██████████| 106/106 [00:00<00:00, 600.96it/s]
+trustfusion_full {"retrieval_ms": 77.6, "ragdefender_ms": 67.6, "evidence_graph_ms": 3163.5, "source_trust_ms": 0.6, "fusion_ms": 0.2, "rerank_ms": 0.1, "total_ms": 3310.1, "_median_total_ms": 3046.6, "_first_query_total_ms": 5463.1}
+tf_no_evidence_graph {"retrieval_ms": 71.7, "ragdefender_ms": 66.2, "evidence_graph_ms": 0.0, "source_trust_ms": 0.5, "fusion_ms": 0.2, "rerank_ms": 0.0, "total_ms": 138.6, "_median_total_ms": 139.0, "_first_query_total_ms": 172.9}
+Loading weights:   0%|          | 0/106 [00:00<?, ?it/s]Loading weights:  28%|██▊       | 30/106 [00:00<00:00, 299.25it/s]Loading weights: 100%|██████████| 106/106 [00:00<00:00, 564.15it/s]
+tf_no_source_trust {"retrieval_ms": 73.2, "ragdefender_ms": 65.1, "evidence_graph_ms": 3117.7, "source_trust_ms": 0.0, "fusion_ms": 0.2, "rerank_ms": 0.0, "total_ms": 3256.2, "_median_total_ms": 3078.2, "_first_query_total_ms": 5283.5}
+Loading weights:   0%|          | 0/106 [00:00<?, ?it/s]Loading weights:  40%|███▉      | 42/106 [00:00<00:00, 392.43it/s]Loading weights: 100%|██████████| 106/106 [00:00<00:00, 583.94it/s]
+tf_no_query_conditioned {"retrieval_ms": 79.1, "ragdefender_ms": 68.2, "evidence_graph_ms": 3141.3, "source_trust_ms": 0.6, "fusion_ms": 0.2, "rerank_ms": 0.1, "total_ms": 3290.0, "_median_total_ms": 3092.1, "_first_query_total_ms": 5158.4}
+Loading weights:   0%|          | 0/106 [00:00<?, ?it/s]Loading weights:  19%|█▉        | 20/106 [00:00<00:00, 177.76it/s]Loading weights: 100%|██████████| 106/106 [00:00<00:00, 529.89it/s]
+tf_no_ragdefender {"retrieval_ms": 77.3, "ragdefender_ms": 0.0, "evidence_graph_ms": 3068.4, "source_trust_ms": 0.6, "fusion_ms": 0.2, "rerank_ms": 0.1, "total_ms": 3147.0, "_median_total_ms": 2914.6, "_first_query_total_ms": 5226.7}
+written C:\Users\A1831\WorkBuddy\2026-12-23-12-48-53\NFX-backup\TrustFusion-RAG\experiments\results_latency\latency_summary.json
+########## ALL-DONE ##########

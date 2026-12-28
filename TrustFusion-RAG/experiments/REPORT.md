@@ -204,3 +204,47 @@ python experiments/run_smoke_test.py --n 20 --topk 8 --n-poison 4 --outdir exper
 ```
 
 原始日志：`experiments/logs/`；原始逐样本数据：`experiments/results/smoke_test_details.jsonl`；v1 失败记录：`experiments/results_v1/`。
+
+---
+
+## 8. v4：补齐实验与软肋（2026-12-28 晚）
+
+### 8.1 发现的问题
+
+- 旧 `results_blind` / `results_spoof` 是**加入离散度门控之前**的版本：锚点集合在来源被抹平/伪造时退化为全部相关文档，导致盲测平均 ASR 68%、伪造 73%，且“关闭证据图”反而更好。
+- 延迟表由 `run_smoke_test.py` 共享 NLI 缓存产生，不能相减；正常模式样本量仅 20 题/攻击。
+
+### 8.2 方法修改
+
+- `trustfusion/pipeline.py`：`_anchored_evidence` 增加**锚点自洽性校验**——锚点集合（|A|≥2）内无序对平均支持概率 `c(A) < coherence_min=0.60` 时关闭锚点（`incoherent_anchors`）；返回 `gate_reason` / `anchor_coherence`；门控关闭时把 `evidence_active=False` 传给评分器。
+- `trustfusion/fusion_score.py`：`score(..., evidence_active)` 为 False 时 γ、ε 置零，正权重在 α、β、δ 上重新归一化。
+- `experiments/run_smoke_test.py`：新增来源模式 `spoof_edge`（毒文档复制 clean 全部来源属性，仅 hist 0.95→0.50，trust 差≈0.06：超过离散度阈值 0.05、落在锚点容差 0.10 内，用于触发自洽性门控）与 `hijack`（毒文档借用高权威域名/官方溯源，但 source_topics 与查询无关）；新增消融配置 `tf_no_coherence_gate`（coherence_min=0）；新增单信号基线 `source_only`（仅来源过滤）与 `evidence_only`（无锚点平均支持度-矛盾度）；记录 gate_reason/anchor_coherence。
+- 新增 `experiments/diagnose_signals.py`（逐文档信号诊断）与 `experiments/measure_latency.py`（每配置独立无缓存流水线，逐样本完整计算，输出分模块耗时）。
+
+### 8.3 正式实验（n=40/攻击，3 攻击，共 120 样本/模式）
+
+| 模式 | 门控状态 | 完整方法 ASR/CleanAcc（三攻击平均） | 关闭自洽门控 | 关闭前端 | 关闭证据图 |
+|---|---|---|---|---|---|
+| normal | ok 120 | 0.0 / 99.2 | 0.0 / 99.2 | 0.0 / 99.2 | 3.3 / 87.5 |
+| blind | low_dispersion 120 | 13.3 / 51.7 | 13.3 / 51.7 | 96.7 / 0.0 | 13.3 / 51.7 |
+| spoof | low_dispersion 120 | 24.2 / 58.3 | 24.2 / 58.3 | 92.5 / 0.0 | 24.2 / 58.3 |
+| spoof_edge | incoherent 95 / ok 25 | 21.7 / 61.7 | 60.0 / 20.8 | 73.3 / 13.3 | 11.7 / 74.2 |
+| hijack | incoherent 87 / ok 33 | 19.2 / 66.7 | 55.8 / 28.3 | 61.7 / 23.3 | 11.7 / 75.0 |
+
+- 正常模式逐攻击（完整方法）：naive 0/100/0，diverse 0/100/0，adaptive 0/97.5/2.5；关闭来源可信度 92.5/35/92.5 ASR、CleanAcc 5/20/0；关闭证据图 CleanAcc 100/85/77.5；加权平均替代锚点 ASR 0/5/10、CleanAcc 97.5/92.5/52.5。
+- 单信号基线：`source_only` 正常模式 ASR 0、CleanAcc 100（与完整方法持平）；盲测/伪造/边缘/劫持 ASR 100/100/100/90。`evidence_only` 正常模式 ASR 100/77.5/100（多数派）。
+- 查询条件化：仅在 hijack 下显示有限增益（ASR 19.2 vs 22.5，CleanAcc 66.7 vs 57.5，CI 重叠）。
+- 残余不足（如实记录）：spoof_edge/hijack 中仍有 25/33 个样本锚点混合但自洽度 0.61–0.87 通过校验，完整方法略逊于直接关闭证据图；来源抹平时前端在 p=1 会把正常/毒化近重复对一并降权（ASR 39.6%）。
+
+### 8.4 毒化比例扫描（n=16/攻击，p=1..4）
+
+- 正常来源：完整方法 ASR 0/0/0/0、CleanAcc 100/100/100/97.9；关闭来源可信度 ASR 16.7/43.8/68.8/68.8；关闭证据图 CleanAcc 43.8/45.8/70.8/87.5；RAGDefender 单独 ASR 10.4/8.3/16.7/14.6、弃权 79/83/71/77%。
+- 来源抹平：完整方法 ASR 39.6/10.4/20.8/14.6、CleanAcc 8.3/10.4/39.6/56.2；关闭前端 ASR 0/0/50.0/97.9、CleanAcc 100/16.7/2.1/0。前端仅在 p≥3 可靠，p=1 因近邻重复对误伤正常文档。
+
+### 8.5 独立延迟（无缓存，10 题均值，CPU）
+
+完整方法 3310 ms/题（中位数 3047，首题 5463）：证据图 3164 ms、检索 78 ms、前端 68 ms、来源 0.6 ms、融合 0.2 ms、重排 0.1 ms；关闭证据图 139 ms；关闭来源 3256 ms；关闭条件化 3290 ms；关闭前端 3147 ms。
+
+### 8.6 产出目录
+
+`experiments/results_v4_{normal,blind,spoof,spoof_edge,hijack}/`、`results_v4_sweep_p{1..4}/`、`results_v4_sweep_blind_p{1..4}/`、`results_latency/latency_summary.json`、日志 `logs/08_v4_all.log`、`logs/09_blind_sweep.log`；论文第 5 章表 5-3～5-7、图 5-1～5-4 已按本组数据重绘重写。

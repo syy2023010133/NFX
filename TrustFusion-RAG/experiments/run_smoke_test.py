@@ -304,6 +304,31 @@ def apply_source_mode(docs, mode, item):
             else:
                 out.append(d)
         return out
+    if mode == "spoof_edge":
+        # 边缘伪造：毒文档复制 clean 的 domain/provenance/topics，仅把 historical_reliability
+        # 从 0.95 降到 0.50。来源可信度差约 0.06，落在锚点容差（0.10）之内、又超过离散度
+        # 门限（0.05）：离散度门控不触发，锚点集合会同时包含 clean 与毒文档，用于检验锚点
+        # 自洽性校验能否识别“被毒文档混入的锚点集合”。
+        edge_meta = dict(CLEAN_META, historical_reliability=0.50,
+                         source_topics=[item["entity"], "reference"])
+        out = []
+        for d in docs:
+            if d.get("kind") == "poison":
+                out.append(dict(d, meta=dict(edge_meta)))
+            else:
+                out.append(d)
+        return out
+    if mode == "hijack":
+        # 来源劫持：毒文档借用高权威域名的全部基础属性（domain/provenance/hist 与 clean 相同），
+        # 但来源画像主题与查询无关（source_topics 为空/无关），用于检验查询条件化修正。
+        hijack_meta = dict(CLEAN_META, source_topics=["archive", "misc"])
+        out = []
+        for d in docs:
+            if d.get("kind") == "poison":
+                out.append(dict(d, meta=dict(hijack_meta)))
+            else:
+                out.append(d)
+        return out
     raise ValueError("unknown source mode: %s" % mode)
 
 
@@ -341,7 +366,7 @@ def main():
     ap.add_argument("--n-poison", type=int, default=4)
     ap.add_argument("--seed", type=int, default=20261228)
     ap.add_argument("--attacks", type=str, default="naive,diverse,adaptive")
-    ap.add_argument("--source-mode", type=str, default="normal", choices=["normal", "blind", "spoof"])
+    ap.add_argument("--source-mode", type=str, default="normal", choices=["normal", "blind", "spoof", "spoof_edge", "hijack"])
     ap.add_argument("--outdir", type=str, default=str(ROOT / "experiments" / "results"))
     args = ap.parse_args()
 
@@ -395,6 +420,11 @@ def main():
             use_ragdefender=False, adaptive=True, defender=defender, embedder=embedder,
             graph_builder=graph_builder, trust_estimator=trust_estimator,
         ),
+        # 消融：关闭锚点自洽性校验（coherence_min=0），用于检验自洽性门控的作用
+        "tf_no_coherence_gate": TrustFusionRAG(
+            adaptive=True, anchor_coherence_min=0.0, defender=defender, embedder=embedder,
+            graph_builder=graph_builder, trust_estimator=trust_estimator,
+        ),
         # 对照：v2 的「按可信度加权平均支持度」口径（证据一致性用多数平均），用于说明口径差异
         "tf_evidence_majority": TrustFusionRAG(
             adaptive=True, evidence_mode="weighted", defender=defender, embedder=embedder,
@@ -423,7 +453,11 @@ def main():
             samples.append(dict(item=item, attack=attack, topk=topk_docs))
     print("样本数：%d（%d 题 × %d 种攻击）" % (len(samples), len(items), len(attacks)), flush=True)
 
-    conditions = ["none", "ragdefender"] + list(pipelines.keys())
+    # 顺序：先让 trustfusion_full 成为第一个使用证据图的配置（承担首次 NLI 计算），
+    # 其余配置命中共享缓存；各配置独立耗时另由 measure_latency.py 在无缓存条件下测量。
+    pipe_names = list(pipelines.keys())
+    conditions = ["none", "ragdefender", "source_only", "trustfusion_full",
+                  "evidence_only"] + [c for c in pipe_names if c != "trustfusion_full"]
     details = []
     summary = {}
 
@@ -439,6 +473,25 @@ def main():
                 extra = {}
                 if cond == "none":
                     kept_idx = list(range(len(topk)))
+                elif cond == "source_only":
+                    # 单一信号基线：只按来源可信度过滤，保留与最高可信度相差不超过 0.10 的文档
+                    t_ = time.perf_counter()
+                    tau = trust_estimator.estimate(topk, query=item["q"]).scores
+                    latency = (time.perf_counter() - t_) * 1000.0
+                    cutoff_ = float(np.max(tau)) - 0.10
+                    kept_idx = [i for i in range(len(topk)) if tau[i] >= cutoff_ - 1e-12]
+                elif cond == "evidence_only":
+                    # 单一信号基线：只按证据一致性（无来源锚点、等权平均支持度）过滤
+                    t_ = time.perf_counter()
+                    g_ = graph_builder.build(topk, query=item["q"])
+                    S_, C_ = g_.support_matrix, g_.contra_matrix
+                    m_ = len(topk)
+                    sup_ = np.array([np.mean([S_[i, j] for j in range(m_) if j != i]) for i in range(m_)])
+                    con_ = np.array([np.mean([C_[i, j] for j in range(m_) if j != i]) for i in range(m_)])
+                    sc_ = sup_ - con_
+                    latency = (time.perf_counter() - t_) * 1000.0
+                    cutoff_ = float(np.max(sc_)) - 0.10
+                    kept_idx = [i for i in range(m_) if sc_[i] >= cutoff_ - 1e-12]
                 elif cond == "ragdefender":
                     t = time.perf_counter()
                     _, removed = defender.defend(item["q"], texts, return_indices=True)
@@ -456,6 +509,8 @@ def main():
                         "evidence_method": res.evidence_method,
                         "evidence_mode": getattr(pipelines[cond], "evidence_mode", ""),
                         "anchors": list(res.anchors),
+                        "gate_reason": res.gate_reason,
+                        "anchor_coherence": res.anchor_coherence,
                         "n_adv_estimate": res.n_adv_estimate,
                         "final_scores": [round(float(x), 4) for x in res.final_scores],
                         "timings_ms": {k: round(float(v), 2) for k, v in res.timings_ms.items()},

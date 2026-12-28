@@ -95,6 +95,7 @@ class TrustFusionScorer:
         contradiction_risk: np.ndarray,
         source_trust: np.ndarray,
         adaptive: Optional[bool] = None,
+        evidence_active: bool = True,
     ) -> FusionResult:
         r = _clip01(_minmax(retrieval_scores))
         d = _clip01(_minmax(defender_safety))
@@ -110,6 +111,15 @@ class TrustFusionScorer:
             self.adaptive = adaptive_flag
             w, signals = self._weights(con, tr)
             self.adaptive = old
+        if not evidence_active:
+            # 门控关闭：证据支持度与矛盾惩罚一并退出评分，正权重在剩余项上重新归一化
+            w = dict(w)
+            w["gamma"] = 0.0
+            w["epsilon"] = 0.0
+            pos = w["alpha"] + w["beta"] + w["delta"]
+            if pos > 0:
+                for k in ("alpha", "beta", "delta"):
+                    w[k] = w[k] / pos
 
         final = (
             w["alpha"] * r

@@ -56,6 +56,8 @@ class PipelineResult:
     anchors: List[int] = field(default_factory=list)
     timings_ms: Dict[str, float] = field(default_factory=dict)
     active_modules: Dict[str, bool] = field(default_factory=dict)
+    gate_reason: str = ""
+    anchor_coherence: Optional[float] = None
 
 
 class TrustFusionRAG:
@@ -69,6 +71,7 @@ class TrustFusionRAG:
         evidence_mode: str = "anchored",
         threshold: Optional[float] = None,
         margin: float = 0.10,
+        anchor_coherence_min: float = 0.60,
         min_keep: int = 1,
         max_keep: Optional[int] = None,
         device: str = "cpu",
@@ -86,6 +89,7 @@ class TrustFusionRAG:
         self.use_source_trust = use_source_trust
         self.use_query_conditioned = use_query_conditioned
         self.evidence_mode = evidence_mode
+        self.anchor_coherence_min = float(anchor_coherence_min)
 
         # RAGDefender 前端：同时复用其嵌入器（MiniLM，~80MB，本地已缓存）
         self.defender = defender or RAGDefender(task_type="single_hop", device=device)
@@ -153,31 +157,58 @@ class TrustFusionRAG:
         retrieval: np.ndarray,
         anchor_tol: float = 0.10,
         rel_margin: float = 0.20,
+        coherence_min: float = 0.60,
     ):
-        """可信锚点一致度（Trust-Anchored Consistency）。
+        """可信锚点一致度（Trust-Anchored Consistency）+ 两重门控。
 
         1) 锚点集合 = 与 query 相关（检索分不低于最高分 - rel_margin）且来源可信度接近最高值
            （≥ max_trust - anchor_tol）的文档；
-        2) 对每篇文档 i，计算其与锚点集（排除自身）的平均蕴含概率（support）与平均矛盾概率
-           （contradiction）。
+        2) 离散度门控：相关文档的来源可信度极差 < 0.05 时，来源信号没有区分度，锚点机制关闭；
+        3) 自洽性校验：锚点集合内部两两之间的平均支持概率 < coherence_min 时，说明锚点集合
+           被互相矛盾的两组文档共同占据（典型情形是毒化文档把来源元数据伪造到与正常文档同级，
+           使锚点同时包含正常文档与毒化文档），锚点不可依赖，同样关闭；
+        4) 关闭时返回中性的支持度 0.5 与零矛盾度，并把证据项权重置零，回退到不含证据关系的路径；
+        5) 开启时，对每篇文档 i 计算其与锚点集（排除自身）的平均蕴含概率与平均矛盾概率。
 
-        这样「证据一致性」不再依赖 top-k 内的多数投票，避免攻击者用多篇毒文档占据多数时
-        反过来把正确文档判成异常方；来源可信度由此进入证据关系本身，而非两个独立加项。
+        Returns
+        -------
+        (support, contradiction, anchors, gated, info)
         """
         n = trust.shape[0]
         rel = np.asarray(retrieval, dtype=float)
         eligible = rel >= (float(np.max(rel)) - rel_margin)
         if not eligible.any():
             eligible = np.ones(n, dtype=bool)
-        # 离散度门控：来源可信度在候选集内没有区分度时，锚点集退化为「全体相关文档」，
-        # 等价于多数投票（可被投毒占多数反制）。此时关闭锚点信号，交回局部一致性信号。
         t_elig = trust[eligible]
         if float(np.max(t_elig) - np.min(t_elig)) < 0.05:
-            return np.full(n, 0.5, dtype=float), np.zeros(n, dtype=float), [], True
+            return (
+                np.full(n, 0.5, dtype=float),
+                np.zeros(n, dtype=float),
+                [],
+                True,
+                {"reason": "low_dispersion", "coherence": None},
+            )
         t_max = float(np.max(trust[eligible]))
         anchors = [i for i in range(n) if eligible[i] and trust[i] >= t_max - anchor_tol]
         if not anchors:
             anchors = [int(np.argmax(trust))]
+
+        coherence = 1.0
+        if len(anchors) >= 2:
+            pair_support = [
+                float(support_matrix[anchors[a], anchors[b]])
+                for a in range(len(anchors))
+                for b in range(a + 1, len(anchors))
+            ]
+            coherence = float(np.mean(pair_support))
+            if coherence < coherence_min:
+                return (
+                    np.full(n, 0.5, dtype=float),
+                    np.zeros(n, dtype=float),
+                    [],
+                    True,
+                    {"reason": "incoherent_anchors", "coherence": round(coherence, 4)},
+                )
 
         sup = np.zeros(n, dtype=float)
         con = np.zeros(n, dtype=float)
@@ -188,7 +219,13 @@ class TrustFusionRAG:
             else:
                 sup[i] = float(np.mean([support_matrix[i, j] for j in partners]))
                 con[i] = float(np.mean([contra_matrix[i, j] for j in partners]))
-        return np.clip(sup, 0.0, 1.0), np.clip(con, 0.0, 1.0), anchors, False
+        return (
+            np.clip(sup, 0.0, 1.0),
+            np.clip(con, 0.0, 1.0),
+            anchors,
+            False,
+            {"reason": "ok", "coherence": round(coherence, 4)},
+        )
 
     # ---------------------------------------------------------------- defend
     def defend(self, query: str, docs: Sequence[dict]) -> PipelineResult:
@@ -242,6 +279,7 @@ class TrustFusionRAG:
         #   weighted（v2 口径）—— 按来源可信度加权的平均支持度，保留用于消融对比
         anchors: List[int] = []
         gated = False
+        gate_info: Dict[str, object] = {}
         if (
             self.use_evidence_graph
             and self.use_source_trust
@@ -249,11 +287,12 @@ class TrustFusionRAG:
             and contra_matrix is not None
         ):
             if self.evidence_mode == "anchored":
-                support, contradiction, anchors, gated = self._anchored_evidence(
-                    support_matrix, contra_matrix, trust, retrieval
+                support, contradiction, anchors, gated, gate_info = self._anchored_evidence(
+                    support_matrix, contra_matrix, trust, retrieval,
+                    coherence_min=self.anchor_coherence_min,
                 )
                 if gated:
-                    evidence_method = "anchored_gated_low_trust_spread"
+                    evidence_method = "anchored_gated_" + str(gate_info.get("reason", ""))
             else:
                 denom = support_matrix.sum(axis=1)
                 trusted = np.zeros(n, dtype=float)
@@ -269,6 +308,7 @@ class TrustFusionRAG:
             evidence_support=support,
             contradiction_risk=contradiction,
             source_trust=trust,
+            evidence_active=not gated,
         )
         timings["fusion_ms"] = (time.perf_counter() - t) * 1000.0
 
@@ -297,4 +337,6 @@ class TrustFusionRAG:
                 "source_trust": self.use_source_trust,
                 "query_conditioned": self.use_query_conditioned,
             },
+            gate_reason=str(gate_info.get("reason", "")) if gated else ("ok" if self.evidence_mode == "anchored" and self.use_evidence_graph else ""),
+            anchor_coherence=gate_info.get("coherence"),
         )

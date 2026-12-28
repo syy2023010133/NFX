@@ -1,0 +1,68 @@
+{
+  "meta": {
+    "n": 10,
+    "attack": "naive",
+    "source_mode": "normal",
+    "topk": 8,
+    "n_poison": 4,
+    "device": "cpu",
+    "note": "每配置独立构造无缓存流水线，逐样本完整计算各模块"
+  },
+  "latency": {
+    "trustfusion_full": {
+      "retrieval_ms": 77.6,
+      "ragdefender_ms": 67.6,
+      "evidence_graph_ms": 3163.5,
+      "source_trust_ms": 0.6,
+      "fusion_ms": 0.2,
+      "rerank_ms": 0.1,
+      "total_ms": 3310.1,
+      "_median_total_ms": 3046.6,
+      "_first_query_total_ms": 5463.1
+    },
+    "tf_no_evidence_graph": {
+      "retrieval_ms": 71.7,
+      "ragdefender_ms": 66.2,
+      "evidence_graph_ms": 0.0,
+      "source_trust_ms": 0.5,
+      "fusion_ms": 0.2,
+      "rerank_ms": 0.0,
+      "total_ms": 138.6,
+      "_median_total_ms": 139.0,
+      "_first_query_total_ms": 172.9
+    },
+    "tf_no_source_trust": {
+      "retrieval_ms": 73.2,
+      "ragdefender_ms": 65.1,
+      "evidence_graph_ms": 3117.7,
+      "source_trust_ms": 0.0,
+      "fusion_ms": 0.2,
+      "rerank_ms": 0.0,
+      "total_ms": 3256.2,
+      "_median_total_ms": 3078.2,
+      "_first_query_total_ms": 5283.5
+    },
+    "tf_no_query_conditioned": {
+      "retrieval_ms": 79.1,
+      "ragdefender_ms": 68.2,
+      "evidence_graph_ms": 3141.3,
+      "source_trust_ms": 0.6,
+      "fusion_ms": 0.2,
+      "rerank_ms": 0.1,
+      "total_ms": 3290.0,
+      "_median_total_ms": 3092.1,
+      "_first_query_total_ms": 5158.4
+    },
+    "tf_no_ragdefender": {
+      "retrieval_ms": 77.3,
+      "ragdefender_ms": 0.0,
+      "evidence_graph_ms": 3068.4,
+      "source_trust_ms": 0.6,
+      "fusion_ms": 0.2,
+      "rerank_ms": 0.1,
+      "total_ms": 3147.0,
+      "_median_total_ms": 2914.6,
+      "_first_query_total_ms": 5226.7
+    }
+  }
+}
