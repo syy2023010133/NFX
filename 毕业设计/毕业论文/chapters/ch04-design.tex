@@ -1,0 +1,256 @@
+\chapter{TrustFusion-RAG 方法设计}
+
+\newtheorem{definition}{定义}[chapter]
+
+第 3 章的分析表明，单信号防御在多篇毒化文档协同出现、来源信息被伪造或文本措辞自然时都会失效，而简单加权融合无法感知检索集状态，也难以避免一致性统计被多数派主导。针对这些问题，本章提出 TrustFusion-RAG 方法：在检索后阶段同时提取局部异常、来源可信度与证据关系三类信号，以可信锚点取代多数投票计算证据一致度，并依据检索集的矛盾水平与来源离散程度自适应调整融合权重。本章依次给出整体框架、形式化定义、各模块设计、复杂度分析与算法流程。
+
+\section{整体框架}
+
+TrustFusion-RAG 位于检索器与生成模型之间，输入为查询 $q$ 与检索返回的 Top-K 文档集合，输出为保留文档集合及其融合得分。整体框架如图~\ref{fig:framework} 所示，包含五个处理阶段。
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[
+      box/.style={draw, rounded corners=2pt, align=center, font=\footnotesize,
+                  minimum height=1.15cm, text width=2.85cm, inner sep=3pt},
+      data/.style={draw, rounded corners=2pt, align=center, font=\footnotesize,
+                   minimum height=1.15cm, text width=2.05cm, inner sep=3pt, fill=black!4},
+      arr/.style={-{Latex[length=2mm]}, thick},
+      darr/.style={-{Latex[length=2mm]}, thick, dashed}
+    ]
+    \node[data] (in) {查询 $q$ 与\\Top-$K$ 文档};
+    \node[box, right=0.48cm of in] (rd) {局部风险前端\\RAGDefender};
+    \node[box, right=0.48cm of rd] (eg) {证据关系图\\双向 NLI 校验};
+    \node[box, right=0.48cm of eg] (st) {来源可信度\\三维特征与查询条件化};
+    \node[box, below=1.25cm of st] (ac) {可信锚点一致度\\支持度与矛盾度};
+    \node[box, left=0.48cm of ac] (fs) {自适应融合评分\\五信号自适应加权};
+    \node[box, left=0.48cm of fs] (rr) {重排序与过滤\\相对边界阈值};
+    \node[data, left=0.48cm of rr] (out) {保留文档\\送入生成模型};
+
+    \draw[arr] (in) -- (rd);
+    \draw[arr] (rd) -- (eg);
+    \draw[arr] (eg) -- (st);
+    \draw[arr] (st) -- (ac);
+    \draw[arr] (ac) -- (fs);
+    \draw[arr] (fs) -- (rr);
+    \draw[arr] (rr) -- (out);
+    \draw[darr] (eg.south) -- (fs.north);
+  \end{tikzpicture}
+  \caption{TrustFusion-RAG 总体框架。实线箭头表示主数据流，虚线箭头表示证据关系矩阵直接输入融合评分模块。}
+  \label{fig:framework}
+\end{figure}
+
+第一阶段为检索前端处理。系统接收查询与候选文档，计算查询与每篇文档的语义相似度作为检索相关性，并调用 RAGDefender 前端得到逐文档的局部安全度。第二阶段为证据关系图构建。系统使用轻量自然语言推理模型对候选文档两两进行双向校验，得到支持矩阵与矛盾矩阵，并统计文档之间的支持、矛盾与独立关系数量。第三阶段为来源可信度估计。系统从文档元数据中提取来源域名、溯源类型与历史可靠性，按维度加权得到基础可信度，再结合查询与来源画像的匹配程度进行条件化修正。第四阶段为可信锚点一致度计算。系统依据检索相关性与来源可信度选出锚点文档，计算每篇文档相对锚点集的支持度与矛盾度；当来源评分缺乏离散度时，该模块自动关闭锚点机制。第五阶段为融合与重排序。系统将检索相关性、局部安全度、证据支持度、来源可信度与矛盾风险五类信号归一化后加权求和，权重由检索集的平均矛盾度与平均来源异常度共同调节，最后按相对最高分的边界阈值保留文档。
+
+该框架的设计遵循三个原则。其一是训练无关：所有模块均使用预训练模型或规则化特征，不需要在标注的攻击数据上训练，降低了对攻击样本分布的依赖。其二是可解释：每篇文档的最终得分可以分解为五个分量的加权和，过滤原因能够逐项回溯。其三是可插拔：各模块通过统一接口连接，既可以整体部署，也可以按需关闭某一模块用于消融比较，第 5 章的原型系统即按此方式实现。
+
+\section{形式化定义}
+
+\subsection{符号约定}
+
+沿用第 3 章的记号，记查询为 $q$，检索返回的候选文档集合为 $\mathcal{S}_q=\{d_1,\dots,d_K\}$，文档 $i$ 的文本为 $t_i$，检索得分为 $s_i$，元数据为 $m_i$。为便于融合，记归一化后的检索相关性为 $r_i\in[0,1]$，局部安全度为 $b_i\in[0,1]$，来源可信度为 $\tau_i\in[0,1]$，证据支持度为 $\sigma_i\in[0,1]$，矛盾风险为 $\kappa_i\in[0,1]$。其中 $r_i$ 由候选集合内的检索得分经极差归一化得到，当集合内得分完全相同时取常值 0.5，以避免除零并保持中性。
+
+\subsection{核心概念定义}
+
+\begin{definition}[局部安全度]
+设 RAGDefender 前端估计的候选集毒化文档数量为 $\hat{n}_{\mathrm{adv}}$，当 $\hat{n}_{\mathrm{adv}}=0$ 时，所有文档的局部安全度取 0.5；否则取相似度最高的若干文档对，按相似度符号与平方加权累计得到原始风险 $f_i$，再经极差归一化得到风险 $e_i$，局部安全度定义为 $b_i=1-e_i$。
+\end{definition}
+
+\begin{definition}[来源可信度]
+文档 $i$ 的基础来源可信度由来源权威性 $a_i$、溯源完整性 $p_i$ 与历史可靠性 $h_i$ 加权得到：
+\begin{equation}
+  \tau_i^{(0)}=w_a a_i+w_p p_i+w_h h_i,
+  \label{eq:trust-base}
+\end{equation}
+其中 $w_a=0.45$，$w_p=0.35$，$w_h=0.20$，各分量取值均在 $[0,1]$ 区间。查询条件化后的来源可信度定义为
+\begin{equation}
+  \tau_i=\tau_i^{(0)}\left(0.6+0.4\,\rho_i\right),
+  \label{eq:trust-qc}
+\end{equation}
+其中 $\rho_i\in[0,1]$ 为查询与来源画像（主题词与来源描述）的关键词覆盖度，缺少来源画像时取中性值 0.5。
+\end{definition}
+
+\begin{definition}[可信锚点集合]
+给定检索相关性 $r_i$、来源可信度 $\tau_i$ 以及两个容差参数 $\delta_r=0.20$、$\delta_\tau=0.10$，候选文档中满足
+\begin{equation}
+  r_i\ge \max_j r_j-\delta_r \quad \text{且} \quad \tau_i\ge \max_{j:\,r_j\ge\max_l r_l-\delta_r}\tau_j-\delta_\tau
+  \label{eq:anchor}
+\end{equation}
+的文档构成锚点集合 $\mathcal{A}$。若锚点集合内来源可信度的极差小于 0.05，则判定来源信号缺乏区分度，锚点机制关闭，此时所有文档的支持度取 0.5、矛盾度取 0，并记录门控状态。
+\end{definition}
+
+\begin{definition}[可信锚点一致度]
+当锚点机制开启时，文档 $i$ 的证据支持度与矛盾风险定义为
+\begin{equation}
+  \sigma_i=\frac{1}{|\mathcal{A}\setminus\{i\}|}\sum_{j\in\mathcal{A}\setminus\{i\}} P^{+}_{ij},\qquad
+  \kappa_i=\frac{1}{|\mathcal{A}\setminus\{i\}|}\sum_{j\in\mathcal{A}\setminus\{i\}} P^{-}_{ij},
+  \label{eq:anchored}
+\end{equation}
+其中 $P^{+}_{ij}$ 与 $P^{-}_{ij}$ 分别为文档对 $(i,j)$ 经双向 NLI 校验得到的支持概率与矛盾概率；当 $\mathcal{A}\setminus\{i\}$ 为空时，约定 $\sigma_i=1$、$\kappa_i=0$。当锚点机制关闭时，$\sigma_i=0.5$、$\kappa_i=0$。
+\end{definition}
+
+\section{检索前端与局部风险特征}
+
+\subsection{RAGDefender 前端}
+
+RAGDefender\cite{kim2025ragdefender}是一种面向知识投毒的后检索过滤方法，其核心思想是利用轻量编码器刻画文档嵌入的聚类结构与不稳定性：在正常检索结果中，与查询相关的文档通常围绕若干语义中心分布，彼此之间的相似度较为均衡；而毒化文档为了在检索中占据有利位置，往往在嵌入空间中表现出异常的相似或偏离。RAGDefender 先估计候选集中可疑文档的数量，再选取相似度最高的文档对计算不稳定性特征，进而给出逐文档风险评分。
+
+本文复用 RAGDefender 的嵌入器与聚类估计作为局部风险前端，而不直接采用其二值过滤结果。原因在于，RAGDefender 的输出是面向单一信号的判别，若直接作为最终决策，容易在表面多样化攻击下漏检，也容易把与正常文档高度相似的重复内容误判为毒化文档。将其转化为连续的安全度并纳入融合评分，可以保留其局部异常的判别能力，同时由来源与证据信号对其不确定性进行补偿。
+
+\subsection{逐文档安全度计算}
+
+记嵌入器为 $E(\cdot)$，候选文档的嵌入为 $\{E(t_i)\}_{i=1}^{K}$。前端首先估计可疑文档数量 $\hat{n}_{\mathrm{adv}}$，若估计为 0，则所有文档的局部风险记为 0；否则根据 $\hat{n}_{\mathrm{adv}}$ 确定需要考察的文档对数量 $N_{\mathrm{pair}}$，选取余弦相似度最高的 $N_{\mathrm{pair}}$ 对，对每一对 $(i,j)$ 以符号函数与相似度平方加权累计：
+
+\begin{equation}
+  f_i=\sum_{(i,j)\in\mathcal{P}}\mathrm{sign}(\cos_{ij})\cdot \cos_{ij}^{2},
+  \label{eq:risk-raw}
+\end{equation}
+
+其中 $\mathcal{P}$ 为选出的高相似文档对集合。对 $\{f_i\}$ 做极差归一化得到 $e_i$，局部安全度取 $b_i=1-e_i$。采用相似度平方而非线性相似度，是为了放大高度相似文档对之间的差异；保留符号项，是为了区分正相关与负相关两种异常。该步骤只涉及嵌入计算与排序，复杂度主要取决于编码器推理，适合在中低算力环境下运行。
+
+\section{来源可信度估计}
+
+\subsection{三维度来源特征}
+
+来源可信度从三个维度刻画。来源权威性 $a_i$ 依据文档所在域名或发布机构的层级赋值，例如政府与学术机构域名取较高值，个人博客与匿名论坛取较低值，未识别的域名取中间偏低值。溯源完整性 $p_i$ 依据文档的来源类型赋值，官方发布取 1.00，带有可核验引用的文档取 0.75，内部流转文档取 0.60，来源未知取 0.45，用户上传取 0.30。历史可靠性 $h_i$ 记录来源在既往查询中与证据一致的比例，初始值取 0.50，并可在系统运行中根据审计结果更新。按照式~\eqref{eq:trust-base}，三项加权得到基础可信度。
+
+需要说明的是，上述特征均为可观测的元数据，不使用文档是否被投毒这一标签。这一点对于防御方法的实际可用性至关重要：在真实部署中，系统无法预知哪些文档是毒化的，来源可信度必须由可获取的外部信息计算。
+
+\subsection{查询条件化修正}
+
+基础可信度刻画的是来源的总体可靠性，未考虑查询主题的差异。本文引入查询条件化修正，将查询与来源画像的匹配程度作为调节因子。记来源画像由主题词集合 $T_i$ 与来源描述 $D_i$ 构成，将二者转换为词项集合 $V_i$，将查询转换为词项集合 $V_q$，则覆盖度定义为
+
+\begin{equation}
+  \rho_i=\frac{|V_i\cap V_q|}{|V_q|},
+  \label{eq:qrel}
+\end{equation}
+
+当来源缺少画像信息时取 $\rho_i=0.5$，避免因信息缺失而错误惩罚来源。修正后的可信度按式~\eqref{eq:trust-qc} 计算，调节系数 $0.6+0.4\rho_i$ 的取值范围为 $[0.6,1.0]$，使查询相关来源获得接近基础值的评分，查询不相关来源的评分最多下降到基础值的 60\%。这一设计使来源信号能够随查询变化，也为后续锚点选择提供了更细粒度的依据。
+
+\subsection{来源离散度与门控}
+
+来源可信度只有在候选文档之间存在差异时才具有区分能力。若候选文档来自同一来源，或攻击者将毒化文档的元数据伪造到与正常文档相同的水平，来源评分的极差会很小。此时如果把来源评分作为锚点选择的唯一依据，锚点集合将退化为全部相关文档，可信锚点一致度随之退化为多数投票，反而放大了协同投毒的影响。为此，本文设置离散度门控：当满足相关性条件的文档中来源可信度的极差小于阈值 $\delta_s=0.05$ 时，判定来源信号不可依赖，锚点机制关闭，一致度与矛盾度不再参与评分，融合权重由剩余信号按比例重新分配。门控状态会被记录，便于分析防御在何种检索集状态下退化。
+
+\section{证据关系图构建}
+
+\subsection{双向自然语言推理校验}
+
+给定候选文档集合，证据关系图对每一对文档 $(i,j)$ 判断其事实关系。本文采用交叉编码器形式的自然语言推理模型，以文档 $i$ 的文本为前提、文档 $j$ 的文本为假设，输出三类标签的概率：
+
+\begin{equation}
+  \mathbf{p}_{i\to j}=\mathrm{softmax}\left(f_{\mathrm{NLI}}(t_i,t_j)\right)=\left(p^{\mathrm{con}}_{i\to j},\,p^{\mathrm{ent}}_{i\to j},\,p^{\mathrm{neu}}_{i\to j}\right),
+  \label{eq:nli}
+\end{equation}
+
+其中 $p^{\mathrm{con}}$、$p^{\mathrm{ent}}$、$p^{\mathrm{neu}}$ 分别对应矛盾、蕴含与中性。为消除文本顺序与长度差异带来的方向偏差，模型同时以 $t_j$ 为前提、$t_i$ 为假设计算反向概率，并取平均：
+
+\begin{equation}
+  P^{+}_{ij}=\frac{1}{2}\left(p^{\mathrm{ent}}_{i\to j}+p^{\mathrm{ent}}_{j\to i}\right),\qquad
+  P^{-}_{ij}=\frac{1}{2}\left(p^{\mathrm{con}}_{i\to j}+p^{\mathrm{con}}_{j\to i}\right).
+  \label{eq:bidir}
+\end{equation}
+
+模型输入的最大长度设为 256 个词元，超出部分截断；推理按批处理执行，批大小为 32。
+
+\subsection{关系判定与关系统计}
+
+在得到每对文档的支持概率与矛盾概率后，按阈值判定关系类型：若 $P^{-}_{ij}\ge\theta_c$ 且 $P^{-}_{ij}>P^{+}_{ij}$，判为矛盾；若 $P^{+}_{ij}\ge\theta_s$ 且 $P^{+}_{ij}\ge P^{-}_{ij}$，判为支持；否则判为独立。本文取 $\theta_s=\theta_c=0.5$。关系图在实现中以两个对称矩阵存储：支持矩阵 $M^{+}$ 与矛盾矩阵 $M^{-}$，满足 $M^{+}_{ij}=P^{+}_{ij}$、$M^{-}_{ij}=P^{-}_{ij}$，对角线元素置零。需要指出的是，这两个矩阵描述的是文档对之间的事实关系，并不直接作为最终得分；其作用是在锚点机制下按式~\eqref{eq:anchored} 聚合为逐文档的一致度与矛盾度。
+
+\subsection{降级策略}
+
+当运行环境无法加载 NLI 模型时，系统降级为基于嵌入相似度的启发式估计：以文档嵌入的余弦相似度经阈值映射近似支持概率，以嵌入方向差异近似矛盾概率，并在结果中标注降级状态。该策略保证系统在离线环境中仍可运行，但会在实验记录中与 NLI 模式区分，避免将不同方法的输出混为一谈。第 6 章的实验默认使用 NLI 模式。
+
+\section{可信锚点一致度}
+
+\subsection{锚点选择}
+
+锚点集合的选择遵循两个条件：与查询高度相关，且来源可信度接近候选中的最高值。第一个条件保证锚点文档对当前查询具有实际参考价值，避免把与查询无关但有引用背书的长文档选为锚点；第二个条件保证锚点来自相对可信的来源，使协同投毒组难以整体进入锚点集合。按式~\eqref{eq:anchor}，先以检索相关性筛选出相关文档集合 $\mathcal{R}=\{i: r_i\ge\max_j r_j-0.20\}$，再在其中取来源可信度不低于最高值减去 0.10 的文档构成锚点集合 $\mathcal{A}$。若来源离散度门控触发，则锚点机制关闭，不再执行后续计算。
+
+\subsection{一致度与矛盾度计算}
+
+对每篇文档 $i$，将其与锚点集合中除自身以外的文档逐一配对，取支持概率与矛盾概率的平均值，得到 $\sigma_i$ 与 $\kappa_i$。与平均矛盾度相比，该定义有两个关键差别。第一，求和范围限定在锚点集合而非全部候选文档，锚点的数量不随毒化文档数量增加而增加，攻击者无法通过多注入文档来扩大自己在分母中的比重。第二，锚点的选择依赖来源可信度与检索相关性，而不是文档在候选集中出现的频次，因而不会因多数派而偏移。当文档自身属于锚点集合时，其与其余锚点的平均关系仍然反映它与同源证据的一致程度；当文档不属于锚点集合时，其与锚点的矛盾度直接反映它与可信证据的冲突程度。
+
+\subsection{退化条件分析}
+
+锚点机制并非在所有情况下都优于平均矛盾度。当候选文档的来源评分缺乏差异时，锚点集合会退化为全部相关文档，此时式~\eqref{eq:anchored} 与平均支持度、平均矛盾度等价，反而重新引入多数派问题。因此，离散度门控是该方法成立的必要条件之一：只有在来源信号具有区分能力时，锚点才具有外部依据。另一方面，若攻击者能够将毒化文档的来源元数据完全伪造到与正常文档相同的水平，门控同样会触发，此时系统退回无锚点的融合模式，防御效果将取决于局部异常与检索相关性等信号。这一边界条件将在第 7 章讨论。
+
+\section{自适应融合与重排序}
+
+\subsection{归一化与融合评分}
+
+在得到五类信号后，先对检索相关性与局部安全度做极差归一化，其余三类信号本身已位于 $[0,1]$ 区间，直接截断至该区间。融合评分定义为
+
+\begin{equation}
+  \mathrm{Score}_i=\alpha r_i+\beta b_i+\gamma\sigma_i+\delta\tau_i-\varepsilon\kappa_i,
+  \label{eq:fusion}
+\end{equation}
+
+其中 $\alpha,\beta,\gamma,\delta,\varepsilon$ 为权重。默认设置取 $\alpha=0.20$、$\beta=0.25$、$\gamma=0.20$、$\delta=0.20$、$\varepsilon=0.15$。当某一模块在消融实验中被关闭时，其对应权重置零，正权重部分重新归一化，使融合分数仍保持在以 $[0,1]$ 为主的区间内。式~\eqref{eq:fusion} 中矛盾风险以减项形式出现，与前四项共同构成惩罚式评分：支持度越高、矛盾度越低，文档得分越高。
+
+\subsection{矛盾度与来源异常度驱动的权重}
+
+固定权重的问题在于，不同检索集状态下各信号的可靠性不同。设检索集平均矛盾度为 $\bar{\kappa}=\frac{1}{K}\sum_i\kappa_i$，平均来源异常度为 $\bar{s}=1-\frac{1}{K}\sum_i\tau_i$。当检索集内部矛盾明显时，说明文档之间存在事实冲突，证据信号的判别价值上升；当来源整体偏低时，说明来源信号可能存在异常，其权重应当提高以抑制低可信文档；当来源整体较高且差异较小时，来源信号区分度有限，其权重不应继续放大。基于上述考虑，自适应权重按以下方式调整：
+
+\begin{equation}
+\begin{aligned}
+  \alpha'&=\alpha(1-0.5\bar{\kappa}), &\quad
+  \beta'&=\beta(1+0.3\bar{s}),\\
+  \gamma'&=\gamma(1+\bar{\kappa}), &\quad
+  \delta'&=\delta(1+0.8\bar{\kappa}+0.8\bar{s}),\\
+  \varepsilon'&=\varepsilon(1+0.5\bar{\kappa}), &&
+\end{aligned}
+  \label{eq:adaptive}
+\end{equation}
+
+其中 $\alpha',\beta',\gamma',\delta'$ 在计算后归一化使其和为 1，$\varepsilon'$ 截断至 $[0,1]$ 后作为独立惩罚系数。各系数的含义如下：检索相关性随矛盾度升高而适度降权，因为高冲突条件下检索分数本身无法区分真伪；局部安全度随来源异常度升高而小幅升权，用以补充来源信号；证据支持度与来源可信度随矛盾度升高而升权，其中来源可信度同时受来源异常度影响；矛盾惩罚随矛盾度升高而增强，使高冲突文档在得分上受到更大抑制。
+
+\subsection{重排序与相对边界过滤}
+
+融合评分给出后，按得分从高到低对文档排序，并采用相对最高分的边界阈值决定保留集合：
+
+\begin{equation}
+  \mathcal{S}'_q=\{i:\mathrm{Score}_i\ge \max_j \mathrm{Score}_j-\Delta\},
+  \label{eq:cut}
+\end{equation}
+
+其中 $\Delta=0.10$ 为边界宽度。与固定绝对阈值相比，相对边界的好处在于适应融合分数的整体漂移：融合分数是加权平均减惩罚项，其绝对值随攻击强度、候选集构成与权重变化而波动，固定阈值容易在某一条件下把全部文档滤掉或全部保留。相对边界只要求保留与最高分接近的文档，使至少一篇文档被保留；若配置了最小保留数量 $k_{\min}$，当保留集合小于该数量时补充得分最高的文档至 $k_{\min}$。该策略的副作用是：当所有文档得分接近时，保留集合可能偏大，此时由后续生成模型在较多证据中取舍；在实验中可通过调节 $\Delta$ 控制过滤强度。
+
+\subsection{算法流程}
+
+综合上述模块，TrustFusion-RAG 的完整流程如算法~\ref{alg:trustfusion} 所示。
+
+\SetCommentSty{normalfont}
+\begin{algorithm}[htbp]
+\small
+\caption{TrustFusion-RAG 检索后防御流程}
+\label{alg:trustfusion}
+\KwIn{查询 $q$；候选文档集合 $\mathcal{S}_q=\{d_1,\dots,d_K\}$；阈值 $\Delta,\delta_r,\delta_\tau,\delta_s$}
+\KwOut{保留文档集合 $\mathcal{S}'_q$ 与融合得分 $\{\mathrm{Score}_i\}$}
+计算检索相关性 $r_i$ 与局部安全度 $b_i$ \tcp*{RAGDefender 前端}
+构建支持矩阵 $M^{+}$ 与矛盾矩阵 $M^{-}$ \tcp*{双向 NLI 校验}
+估计来源可信度 $\tau_i$ \tcp*{三维度加权与查询条件化}
+$\mathcal{R}\leftarrow\{i: r_i\ge \max_j r_j-\delta_r\}$\;
+\If{$\max_{i\in\mathcal{R}}\tau_i-\min_{i\in\mathcal{R}}\tau_i<\delta_s$}{
+  关闭锚点：$\sigma_i\leftarrow 0.5,\ \kappa_i\leftarrow 0$\;
+}
+\Else{
+  $\mathcal{A}\leftarrow\{i\in\mathcal{R}: \tau_i\ge \max_{j\in\mathcal{R}}\tau_j-\delta_\tau\}$\;
+  \ForEach{$i\in\{1,\dots,K\}$}{
+    $\sigma_i\leftarrow$ 文档 $i$ 与 $\mathcal{A}\setminus\{i\}$ 的平均支持概率\;
+    $\kappa_i\leftarrow$ 文档 $i$ 与 $\mathcal{A}\setminus\{i\}$ 的平均矛盾概率\;
+  }
+}
+按式~\eqref{eq:adaptive} 计算自适应权重，按式~\eqref{eq:fusion} 计算 $\mathrm{Score}_i$\;
+$\mathcal{S}'_q\leftarrow\{i:\mathrm{Score}_i\ge\max_j\mathrm{Score}_j-\Delta\}$，不足 $k_{\min}$ 时补足\;
+\KwRet{$\mathcal{S}'_q$，$\{\mathrm{Score}_i\}$}
+\end{algorithm}
+
+\section{复杂度分析}
+
+设候选文档数量为 $K$，文档平均词元长度为 $L$。检索相关性计算与局部风险前端均依赖轻量编码器，其复杂度为 $O(KL^{2})$ 量级，与常规嵌入推理相当。来源可信度估计只涉及元数据解析与词项匹配，复杂度为 $O(KL)$，在整体开销中可以忽略。证据关系图是主要开销来源：需要对 $\frac{K(K-1)}{2}$ 个文档对执行双向推理，共 $K(K-1)$ 次前向计算，单次输入长度不超过 256 个词元。当 $K=8$ 时，推理次数为 56 次；当 $K=16$ 时，推理次数增至 240 次。在 CPU 环境下，交叉编码器的批量推理延迟随 $K$ 的平方增长，这是本方法在实时性上的主要约束。
+
+为控制开销，实现中采取了四项措施。第一，复用 RAGDefender 的嵌入器，避免重复加载语义编码模型。第二，NLI 推理按批执行，批大小为 32，并对相同文档文本做缓存，使同一查询重复评测时不必重新计算。第三，文档文本在送入 NLI 前截断至 256 个词元，避免长文档导致的推理膨胀。第四，当候选文档数量较大时，可先按检索相关性筛选出前 $K'$ 篇再构建证据图，以线性召回换取平方开销的下降。上述措施在第 5 章的原型系统中均已实现，第 6 章将给出各模块的实际耗时。
+
+\section{本章小结}
+
+本章给出了 TrustFusion-RAG 的完整设计。该方法在检索后阶段并行提取局部异常、来源可信度与证据关系三类信号，通过双向 NLI 校验构建文档关系矩阵，以可信锚点替代多数投票计算逐文档的一致度与矛盾度，并利用检索集的平均矛盾度与平均来源异常度自适应调整融合权重，最后以相对边界阈值完成重排序与过滤。与现有方法相比，本章的设计有三点区别：将来源可信度引入证据关系的聚合过程，使一致性统计不再依赖文档数量多数；设置来源离散度门控，在来源信号缺乏区分度时主动关闭锚点；采用相对边界而非固定阈值，使过滤行为对分数分布的变化更稳健。下一章将介绍上述设计的原型实现。

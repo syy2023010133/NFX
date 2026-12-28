@@ -1,0 +1,3495 @@
+[
+  {
+    "entry": {
+      "key": "lewis2020rag",
+      "type": "inproceedings",
+      "author": "Lewis, Patrick and Perez, Ethan and Piktus, Aleksandra and Petroni, Fabio and Karpukhin, Vladimir and Goyal, Naman and K{\\\"u}ttler, Heinrich and Lewis, Mike and Yih, Wen-tau and Rockt{\\\"a}schel, Tim and Riedel, Sebastian and Kiela, Douwe",
+      "title": "Retrieval-Augmented Generation for Knowledge-Intensive {NLP} Tasks",
+      "venue": "Advances in Neural Information Processing Systems 33",
+      "year": "2020"
+    },
+    "dblp": [],
+    "openalex": [
+      {
+        "source": "openalex",
+        "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+        "authors": [
+          "Patrick Lewis",
+          "Ethan Perez",
+          "Aleksandra Piktus",
+          "Fabio Petroni",
+          "Vladimir Karpukhin",
+          "Naman Goyal",
+          "Heinrich Küttler",
+          "Mike Lewis",
+          "Wen-tau Yih",
+          "Tim Rocktäschel",
+          "Sebastian Riedel",
+          "Douwe Kiela"
+        ],
+        "venue": "neural information processing systems",
+        "year": "2020",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+        "authors": [
+          "Anirudh Gannarapu"
+        ],
+        "venue": "Mathematics for Applications",
+        "year": "2026",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "Retrieval-augmented Generation across Heterogeneous Knowledge",
+        "authors": [
+          "Wenhao Yu"
+        ],
+        "venue": "Conference of the North American Chapter of the Association for Computational Linguistics: Student Research Workshop (NAACL SRW)",
+        "year": "2022",
+        "sim": 0.688
+      },
+      {
+        "source": "openalex",
+        "title": "Evidentiality-guided Generation for Knowledge-Intensive NLP Tasks",
+        "authors": [
+          "Akari Asai",
+          "Matt Gardner",
+          "Hannaneh Hajishirzi"
+        ],
+        "venue": "Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (NAACL-HLT)",
+        "year": "2022",
+        "sim": 0.8062015503875969
+      },
+      {
+        "source": "openalex",
+        "title": "ragR: Retrieval-Augmented Generation and RAG Evaluation Tools in R",
+        "authors": [
+          "Muhammad Aimal Rehman",
+          "Zhili Lu",
+          "Seoyoung Kim",
+          "Chi-Kuang Yeh"
+        ],
+        "venue": "",
+        "year": "2026",
+        "sim": 0.6046511627906976
+      }
+    ],
+    "arxiv": null,
+    "flags": []
+  },
+  {
+    "entry": {
+      "key": "karpukhin2020dpr",
+      "type": "inproceedings",
+      "author": "Karpukhin, Vladimir and O{\\u{g}}uz, Barlas and Min, Sewon and Lewis, Patrick and Wu, Ledell and Edunov, Sergey and Chen, Danqi and Yih, Wen-tau",
+      "title": "Dense Passage Retrieval for Open-Domain Question Answering",
+      "venue": "Proceedings of the 2020 Conference on Empirical Methods in Natural Language Processing",
+      "year": "2020"
+    },
+    "dblp": [],
+    "openalex": [
+      {
+        "source": "openalex",
+        "title": "Dense Passage Retrieval for Open-Domain Question Answering",
+        "authors": [
+          "Vladimir Karpukhin",
+          "Barlas Oğuz",
+          "Sewon Min",
+          "Patrick Lewis",
+          "Ledell Wu",
+          "Sergey Edunov",
+          "Danqi Chen",
+          "Wen-tau Yih"
+        ],
+        "venue": "Conference on Empirical Methods in Natural Language Processing (EMNLP)",
+        "year": "2020",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "RocketQA: An Optimized Training Approach to Dense Passage Retrieval for Open-Domain Question Answering",
+        "authors": [
+          "Yingqi Qu",
+          "Yuchen Ding",
+          "Jing Liu",
+          "Kai Liu",
+          "Ruiyang Ren",
+          "Wayne Xin Zhao",
+          "Daxiang Dong",
+          "Hua Ren Wu",
+          "Haifeng Wang"
+        ],
+        "venue": "Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (NAACL-HLT)",
+        "year": "2021",
+        "sim": 0.7295597484276729
+      },
+      {
+        "source": "openalex",
+        "title": "Encoder Adaptation of Dense Passage Retrieval for Open-Domain Question Answering",
+        "authors": [
+          "Minghan Li",
+          "Jimmy Lin"
+        ],
+        "venue": "arXiv",
+        "year": "2021",
+        "sim": 0.8405797101449275
+      },
+      {
+        "source": "openalex",
+        "title": "Span prompt dense passage retrieval for Chinese open domain question answering",
+        "authors": [
+          "Chunxiao Fan",
+          "Zhen Yan",
+          "Yuexin Wu",
+          "Bing Qian"
+        ],
+        "venue": "Journal of Intelligent & Fuzzy Systems",
+        "year": "2023",
+        "sim": 0.8529411764705882
+      },
+      {
+        "source": "openalex",
+        "title": "Learning Contrastive Representations for Dense Passage Retrieval in Open-Domain Conversational Question Answering",
+        "authors": [
+          "Munazza Zaib",
+          "Quan Z. Sheng",
+          "Wei Emma Zhang",
+          "Elaf Alhazmi",
+          "Adnan Mahmood"
+        ],
+        "venue": "Lecture Notes in Computer Science",
+        "year": "2024",
+        "sim": 0.6432748538011696
+      }
+    ],
+    "arxiv": null,
+    "flags": []
+  },
+  {
+    "entry": {
+      "key": "robertson2009bm25",
+      "type": "article",
+      "author": "Robertson, Stephen and Zaragoza, Hugo",
+      "title": "The Probabilistic Relevance Framework: {BM25} and Beyond",
+      "venue": "Foundations and Trends in Information Retrieval",
+      "year": "2009"
+    },
+    "dblp": [],
+    "openalex": [
+      {
+        "source": "openalex",
+        "title": "The Probabilistic Relevance Framework: BM25 and Beyond",
+        "authors": [
+          "Stephen E. Robertson",
+          "Hugo Zaragoza"
+        ],
+        "venue": "Foundations and Trends® in Information Retrieval",
+        "year": "2009",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "Integrating the Probabilistic Models BM25/BM25F into Lucene",
+        "authors": [
+          "Joaquín Pérez-Iglesias",
+          "José R. Pérez-Agüera",
+          "Víctor Fresno",
+          "Yuval Z. Feinstein"
+        ],
+        "venue": "arXiv",
+        "year": "2009",
+        "sim": 0.5357142857142857
+      },
+      {
+        "source": "openalex",
+        "title": "Bayesian BM25 - A Probabilistic Framework for Hybrid Text and Vector Search",
+        "authors": [
+          "Jaepil Jeong"
+        ],
+        "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+        "year": "2026",
+        "sim": 0.5396825396825397
+      },
+      {
+        "source": "openalex",
+        "title": "Pathway to Relevance: How Cross-Encoders Implement a Semantic Variant of BM25",
+        "authors": [
+          "Meng Lu",
+          "Catherine Chen",
+          "Carsten Eickhoff"
+        ],
+        "venue": "Conference on Empirical Methods in Natural Language Processing (EMNLP)",
+        "year": "2025",
+        "sim": 0.37209302325581395
+      },
+      {
+        "source": "openalex",
+        "title": "Fine-Hybrid: Integration of BM25 And Finetuned SBERT to Enhance Search Relevance",
+        "authors": [
+          "Wan Ahmad Gazali Kodri",
+          "Muhammad Haris",
+          "Rifqi Fitriadi"
+        ],
+        "venue": "Teknika",
+        "year": "2025",
+        "sim": 0.25757575757575757
+      }
+    ],
+    "arxiv": null,
+    "flags": []
+  },
+  {
+    "entry": {
+      "key": "guu2020realm",
+      "type": "inproceedings",
+      "author": "Guu, Kelvin and Lee, Kenton and Tung, Zora and Pasupat, Panupong and Chang, Ming-Wei",
+      "title": "{REALM}: Retrieval-Augmented Language Model Pre-Training",
+      "venue": "Proceedings of the 37th International Conference on Machine Learning",
+      "year": "2020"
+    },
+    "dblp": [],
+    "openalex": [
+      {
+        "source": "openalex",
+        "title": "REALM: Retrieval-Augmented Language Model Pre-Training",
+        "authors": [
+          "Kelvin Guu",
+          "Kenton Lee",
+          "Zora Tung",
+          "Panupong Pasupat",
+          "Ming-Wei Chang"
+        ],
+        "venue": "arXiv",
+        "year": "2020",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "Retrieval Augmented Language Model Pre-Training",
+        "authors": [
+          "Kelvin Guu",
+          "Kenton Lee",
+          "Zora Tung",
+          "Panupong Pasupat",
+          "Ming-Wei Chang"
+        ],
+        "venue": "International Conference on Machine Learning",
+        "year": "2020",
+        "sim": 0.94
+      },
+      {
+        "source": "openalex",
+        "title": "In-Context Retrieval-Augmented Language Models",
+        "authors": [
+          "Ori Ram",
+          "Yoav Levine",
+          "Itay Dalmedigos",
+          "Dor Muhlgay",
+          "Amnon Shashua",
+          "Kevin Leyton‐Brown",
+          "Yoav Shoham"
+        ],
+        "venue": "Transactions of the Association for Computational Linguistics",
+        "year": "2023",
+        "sim": 0.7272727272727273
+      },
+      {
+        "source": "openalex",
+        "title": "Retrieval-Augmented Multimodal Language Modeling",
+        "authors": [
+          "Michihiro Yasunaga",
+          "Armen Aghajanyan",
+          "Weijia Shi",
+          "Rich James",
+          "Jure Leskovec",
+          "Percy Liang",
+          "Lewis, Mike",
+          "Luke S. Zettlemoyer",
+          "Wen-tau Yih"
+        ],
+        "venue": "International Conference on Machine Learning",
+        "year": "2023",
+        "sim": 0.7326732673267327
+      },
+      {
+        "source": "openalex",
+        "title": "Retrieval-Augmented Generation for Large Language Models: A Survey",
+        "authors": [
+          "Yunfan Gao",
+          "Yun Xiong",
+          "Xinyu Gao",
+          "Kangxiang Jia",
+          "Jinliu Pan",
+          "Yuxi Bi",
+          "Yi Qi Dai",
+          "Jiawei Sun",
+          "Meng Wang",
+          "Haofen Wang"
+        ],
+        "venue": "arXiv",
+        "year": "2023",
+        "sim": 0.6271186440677966
+      }
+    ],
+    "arxiv": null,
+    "flags": []
+  },
+  {
+    "entry": {
+      "key": "gao2023ragsurvey",
+      "type": "misc",
+      "author": "Gao, Yunfan and Xiong, Yun and Gao, Xinyu and Jia, Kangxiang and Pan, Jinliu and Bi, Yuxi and Dai, Yi and Sun, Jiawei and Wang, Meng and Wang, Haofen",
+      "title": "Retrieval-Augmented Generation for Large Language Models: A Survey",
+      "venue": "",
+      "year": "2023"
+    },
+    "dblp": [],
+    "openalex": [
+      {
+        "source": "openalex",
+        "title": "Retrieval-Augmented Generation for Large Language Models: A Survey",
+        "authors": [
+          "Yunfan Gao",
+          "Yun Xiong",
+          "Xinyu Gao",
+          "Kangxiang Jia",
+          "Jinliu Pan",
+          "Yuxi Bi",
+          "Yi Qi Dai",
+          "Jiawei Sun",
+          "Meng Wang",
+          "Haofen Wang"
+        ],
+        "venue": "arXiv",
+        "year": "2023",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "Graph Retrieval-Augmented Generation for Large Language Models: A Survey",
+        "authors": [
+          "Tyler Thomas Procko",
+          "Omar Ochoa"
+        ],
+        "venue": "Conference on AI, Science, Engineering, and Technology (AIxSET)",
+        "year": "2024",
+        "sim": 0.9558823529411765
+      },
+      {
+        "source": "openalex",
+        "title": "Towards Trustworthy Retrieval Augmented Generation for Large Language Models: A Survey",
+        "authors": [
+          "Bo Ni",
+          "Zheyuan Liu",
+          "Yongjia Lei",
+          "Leyao Wang",
+          "Yuying Zhao",
+          "Xueqi Cheng",
+          "Qingkai Zeng",
+          "Luna Dong",
+          "Yinglong Xia",
+          "Krishnaram Kenthapadi",
+          "Ryan A. Rossi",
+          "Franck Dernoncourt",
+          "Md Mehrab Tanjim",
+          "Nesreen K. Ahmed",
+          "Xiaorui Liu",
+          "Wenqi Fan",
+          "Erik Blasch",
+          "Yu Wang",
+          "Meng Jiang",
+          "Tyler Derr"
+        ],
+        "venue": "ACM Computing Surveys",
+        "year": "2026",
+        "sim": 0.8666666666666667
+      },
+      {
+        "source": "openalex",
+        "title": "Contextual Compression in Retrieval-Augmented Generation for Large Language Models: A Survey",
+        "authors": [
+          "Sourav Verma"
+        ],
+        "venue": "arXiv",
+        "year": "2024",
+        "sim": 0.8333333333333334
+      },
+      {
+        "source": "openalex",
+        "title": "A Survey of Graph Retrieval-Augmented Generation for Customized Large Language Models",
+        "authors": [
+          "Qinggang Zhang",
+          "Shengyuan Chen",
+          "Yuanchen Bei",
+          "Zheng Yuan",
+          "Huachi Zhou",
+          "Zijin Hong",
+          "Chen, Hao",
+          "Yilin Xiao",
+          "Chuang Zhou",
+          "Junnan Dong",
+          "Yi Chang",
+          "Xiao Huang"
+        ],
+        "venue": "arXiv",
+        "year": "2025",
+        "sim": 0.7466666666666667
+      }
+    ],
+    "arxiv": null,
+    "flags": []
+  },
+  {
+    "entry": {
+      "key": "asai2024selfrag",
+      "type": "inproceedings",
+      "author": "Asai, Akari and Wu, Zeqiu and Wang, Yizhong and Sil, Avirup and Hajishirzi, Hannaneh",
+      "title": "{Self-RAG}: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+      "venue": "International Conference on Learning Representations",
+      "year": "2024"
+    },
+    "dblp": [],
+    "openalex": [
+      {
+        "source": "openalex",
+        "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "authors": [
+          "Akari Asai",
+          "Zeqiu Wu",
+          "Yizhong Wang",
+          "Avirup Sil",
+          "Hannaneh Hajishirzi"
+        ],
+        "venue": "International Conference on Learning Representations",
+        "year": "2024",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "Self-Reflective RAG for Biomedical Question Answering with Retrieve-Critique-Revise Loops",
+        "authors": [
+          "Tao Huang",
+          "Ashley Lewis",
+          "Hui Zhang",
+          "Steven Walker",
+          "Ling Gao"
+        ],
+        "venue": "Journal of Information Technology and Informatics Engineering",
+        "year": "2025",
+        "sim": 0.18292682926829268
+      },
+      {
+        "source": "openalex",
+        "title": "Allo-Self-RAG: Fuzzy aggregation of internal and external critique signals for improved Self-RAG evaluation",
+        "authors": [
+          "F. Hosseini",
+          "Mahdi Eftekhari"
+        ],
+        "venue": "Iranian journal of fuzzy systems",
+        "year": "2026",
+        "sim": 0.47513812154696133
+      },
+      {
+        "source": "openalex",
+        "title": "Improving medical reasoning through retrieval and self-reflection with retrieval-augmented large language models",
+        "authors": [
+          "Minbyul Jeong",
+          "Jiwoong Sohn",
+          "Mujeen Sung",
+          "Jaewoo Kang"
+        ],
+        "venue": "Bioinformatics",
+        "year": "2024",
+        "sim": 0.44919786096256686
+      },
+      {
+        "source": "openalex",
+        "title": "RAG in Self-Regulated Personalised Learning in Digital Education",
+        "authors": [
+          "Isaac Okiyai",
+          "Lucy Waruguru Mburu",
+          "Edwin Juma Omol"
+        ],
+        "venue": "Computers",
+        "year": "2026",
+        "sim": 0.4028776978417266
+      }
+    ],
+    "arxiv": null,
+    "flags": []
+  },
+  {
+    "entry": {
+      "key": "yan2024crag",
+      "type": "misc",
+      "author": "Yan, Shi-Qi and Gu, Jia-Chen and Zhu, Yun and Ling, Zhen-Hua",
+      "title": "Corrective Retrieval Augmented Generation",
+      "venue": "",
+      "year": "2024"
+    },
+    "dblp": [],
+    "openalex": [
+      {
+        "source": "openalex",
+        "title": "Corrective Retrieval Augmented Generation",
+        "authors": [
+          "Shi-Qi Yan",
+          "Jia-Chen Gu",
+          "Yun Zhu",
+          "Zhen-Hua Ling"
+        ],
+        "venue": "",
+        "year": "2026",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "Self-Corrective Retrieval Augmented Generation System for Conversational Text",
+        "authors": [
+          "Aman Anand",
+          "Mahendra Pratap Yadav",
+          "Anjali Yadav",
+          "Rajendra Kumar"
+        ],
+        "venue": "Advances in computational intelligence and robotics book series",
+        "year": "2026",
+        "sim": 0.6949152542372882
+      },
+      {
+        "source": "openalex",
+        "title": "Open-Source Reproduction and Explainability Analysis of Corrective Retrieval Augmented Generation",
+        "authors": [
+          "Surya Vardhan Yalavarthi"
+        ],
+        "venue": "arXiv",
+        "year": "2026",
+        "sim": 0.5942028985507246
+      },
+      {
+        "source": "openalex",
+        "title": "MediMind: Healthcare Chatbot with Corrective Retrieval-Augmented Generation for Medical Document Understanding",
+        "authors": [
+          "Prajwal Sri Tej Aitty",
+          "A.V.S Hemanth Kumar",
+          "Anil Vithalrao Turukmane"
+        ],
+        "venue": "International Conference on Trends in Quantum Computing and Emerging Business Technologies (TQCEBT)",
+        "year": "2026",
+        "sim": 0.5466666666666666
+      },
+      {
+        "source": "openalex",
+        "title": "Corrective Retrieval-Augmented Generation Adaptation in Closed Domains for Development of Intelligent Human Resource Management Systems",
+        "authors": [
+          "Devi Willieam Anggara",
+          "Marcellino Joestiawan",
+          "Mohd Shafry Mohd Rahim",
+          "Ibrahim Salim Sulaiman Al Farsi",
+          "Fetty Fitriyanti Lubis",
+          "Dion Tanjung"
+        ],
+        "venue": "Research Square",
+        "year": "2026",
+        "sim": 0.4659090909090909
+      }
+    ],
+    "arxiv": null,
+    "flags": []
+  },
+  {
+    "entry": {
+      "key": "barnett2024seven",
+      "type": "inproceedings",
+      "author": "Barnett, Scott and Kurniawan, Stefanus and Thudumu, Srikanth and Brannelly, Zach and Abdelrazek, Mohamed",
+      "title": "Seven Failure Points When Engineering a Retrieval Augmented Generation System",
+      "venue": "Proceedings of the IEEE/ACM 3rd International Conference on AI Engineering -- Software Engineering for AI",
+      "year": "2024"
+    },
+    "dblp": [],
+    "openalex": [
+      {
+        "source": "openalex",
+        "title": "Seven Failure Points When Engineering a Retrieval Augmented Generation System",
+        "authors": [
+          "Scott Barnett",
+          "Stefanus Kurniawan",
+          "Srikanth Thudumu",
+          "Zach Brannelly",
+          "Mohamed Abdelrazek"
+        ],
+        "venue": "IEEE/ACM International Conference on AI Engineering – Software Engineering for AI (CAIN)",
+        "year": "2024",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "Evaluation of Retrieval-Augmented Generation: A Survey",
+        "authors": [
+          "Hao Yu",
+          "Aoran Gan",
+          "Kai Zhang",
+          "Shiwei Tong",
+          "Qi Liu",
+          "Zhaofeng Liu"
+        ],
+        "venue": "Communications in Computer and Information Science",
+        "year": "2025",
+        "sim": 0.6
+      },
+      {
+        "source": "openalex",
+        "title": "Retrieval-Augmented Generation for AI-Generated Content: A Survey",
+        "authors": [
+          "Penghao Zhao",
+          "Hailin Zhang",
+          "Qinhan Yu",
+          "Zhengren Wang",
+          "Yunteng Geng",
+          "Fangcheng Fu",
+          "Ling Yang",
+          "Wentao Zhang",
+          "Jie Jiang",
+          "Bin Cui"
+        ],
+        "venue": "Data Science and Engineering",
+        "year": "2026",
+        "sim": 0.46808510638297873
+      },
+      {
+        "source": "openalex",
+        "title": "Retrieval-Augmented Generation (RAG) in Healthcare: A Comprehensive Review",
+        "authors": [
+          "Fnu Neha",
+          "Deepshikha Bhati",
+          "Deepak Kumar Shukla"
+        ],
+        "venue": "AI",
+        "year": "2025",
+        "sim": 0.44594594594594594
+      },
+      {
+        "source": "openalex",
+        "title": "A Systematic Taxonomy of Failure Modes in Retrieval-Augmented Generation Systems",
+        "authors": [
+          "Anupama Garani"
+        ],
+        "venue": "Workshop on Trustworthy NLP (TrustNLP)",
+        "year": "2026",
+        "sim": 0.6751592356687898
+      }
+    ],
+    "arxiv": null,
+    "flags": []
+  },
+  {
+    "entry": {
+      "key": "johnson2019faiss",
+      "type": "article",
+      "author": "Johnson, Jeff and Douze, Matthijs and J{\\'e}gou, Herv{\\'e}",
+      "title": "Billion-Scale Similarity Search with {GPUs}",
+      "venue": "IEEE Transactions on Big Data",
+      "year": "2019"
+    },
+    "dblp": [],
+    "openalex": [
+      {
+        "source": "openalex",
+        "title": "Billion-Scale Similarity Search with GPUs",
+        "authors": [
+          "Jeff Johnson",
+          "Matthijs Douze",
+          "Hervé Jeǵou"
+        ],
+        "venue": "IEEE Transactions on Big Data",
+        "year": "2019",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "Vector and line quantization for billion-scale similarity search on GPUs",
+        "authors": [
+          "Wei Chen",
+          "Jincai Chen",
+          "Fuhao Zou",
+          "Yuan-Fang Li",
+          "Ping Lü",
+          "Qiang Wang",
+          "Wei Zhao"
+        ],
+        "venue": "Future Generation Computer Systems",
+        "year": "2019",
+        "sim": 0.6548672566371682
+      },
+      {
+        "source": "openalex",
+        "title": "RobustiQ: A Robust ANN Search Method for Billion-scale Similarity Search on GPUs",
+        "authors": [
+          "Wei Chen",
+          "Jincai Chen",
+          "Fuhao Zou",
+          "Yuan-Fang Li",
+          "Ping Lü",
+          "Wei Zhao"
+        ],
+        "venue": "International Conference on Multimedia Retrieval",
+        "year": "2019",
+        "sim": 0.6166666666666667
+      },
+      {
+        "source": "openalex",
+        "title": "FlashANNS: GPU-Driven Asynchronous I/O Pipelining for Eliminating Storage-Compute Bottlenecks in Billion-Scale Similarity Search",
+        "authors": [
+          "Yang Xiao",
+          "Mo Sun",
+          "Ziyu Song",
+          "Bing Tian",
+          "Jie Sun",
+          "Jie Zhang",
+          "Zeke Wang",
+          "Zonghui Wang",
+          "Wenzhi Chen",
+          "Fei Qing Wu"
+        ],
+        "venue": "Proceedings of the ACM on Management of Data",
+        "year": "2026",
+        "sim": 0.36904761904761907
+      },
+      {
+        "source": "openalex",
+        "title": "Combining CPU and GPU architectures for fast similarity search",
+        "authors": [
+          "Martin Kruliš",
+          "Tomáš Skopal",
+          "Jakub Lokoč",
+          "Christian Beecks"
+        ],
+        "venue": "Distributed and Parallel Databases",
+        "year": "2012",
+        "sim": 0.46601941747572817
+      }
+    ],
+    "arxiv": null,
+    "flags": []
+  },
+  {
+    "entry": {
+      "key": "wang2020minilm",
+      "type": "inproceedings",
+      "author": "Wang, Wenhui and Wei, Furu and Dong, Li and Bao, Hangbo and Yang, Nan and Zhou, Ming",
+      "title": "{MiniLM}: Deep Self-Attention Distillation for Task-Agnostic Compression of Pre-Trained Transformers",
+      "venue": "Advances in Neural Information Processing Systems 33",
+      "year": "2020"
+    },
+    "dblp": [],
+    "openalex": [
+      {
+        "source": "openalex",
+        "title": "MiniLM: Deep Self-Attention Distillation for Task-Agnostic Compression of Pre-Trained Transformers",
+        "authors": [
+          "Wenhui Wang",
+          "Furu Wei",
+          "Li Dong",
+          "Hangbo Bao",
+          "Nan Yang",
+          "Ming Zhou"
+        ],
+        "venue": "neural information processing systems",
+        "year": "2020",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "HomoDistil: Homotopic Task-Agnostic Distillation of Pre-trained Transformers",
+        "authors": [
+          "Liang Chen",
+          "Haoming Jiang",
+          "Zheng Li",
+          "Xianfeng Tang",
+          "Bin Yin",
+          "Tuo Zhao"
+        ],
+        "venue": "arXiv",
+        "year": "2023",
+        "sim": 0.6627906976744186
+      },
+      {
+        "source": "openalex",
+        "title": "MiniLMv2: Multi-Head Self-Attention Relation Distillation for Compressing Pretrained Transformers",
+        "authors": [
+          "Wenhui Wang",
+          "Hangbo Bao",
+          "Shaohan Huang",
+          "Li Dong",
+          "Furu Wei"
+        ],
+        "venue": "Findings of the Association for Computational Linguistics: ACL (Findings of ACL)",
+        "year": "2021",
+        "sim": 0.7772020725388601
+      },
+      {
+        "source": "openalex",
+        "title": "Pre-trained Summarization Distillation",
+        "authors": [
+          "Sam Shleifer",
+          "Alexander M. Rush"
+        ],
+        "venue": "arXiv",
+        "year": "2020",
+        "sim": 0.34074074074074073
+      },
+      {
+        "source": "openalex",
+        "title": "Weight-Inherited Distillation for Task-Agnostic BERT Compression",
+        "authors": [
+          "Taiqiang Wu",
+          "Cheng Hou",
+          "Shanshan Lao",
+          "Jiayi Li",
+          "Ngai Wong",
+          "Zhe Zhao",
+          "Yujiu Yang"
+        ],
+        "venue": "Findings of the Association for Computational Linguistics: NAACL",
+        "year": "2024",
+        "sim": 0.5962732919254659
+      }
+    ],
+    "arxiv": null,
+    "flags": []
+  },
+  {
+    "entry": {
+      "key": "es2024ragas",
+      "type": "inproceedings",
+      "author": "Es, Shahul and James, Jithin and Espinosa-Anke, Luis and Schockaert, Steven",
+      "title": "{RAGAs}: Automated Evaluation of Retrieval Augmented Generation",
+      "venue": "Proceedings of the 18th Conference of the European Chapter of the Association for Computational Linguistics: System Demonstrations",
+      "year": "2024"
+    },
+    "dblp": [],
+    "openalex": [
+      {
+        "source": "openalex",
+        "title": "RAGAs: Automated Evaluation of Retrieval Augmented Generation",
+        "authors": [
+          "Shahul Es",
+          "Jithin James",
+          "Luis Espinosa-Anke",
+          "Steven Schockaert"
+        ],
+        "venue": "Conference of the European Chapter of the Association for Computational Linguistics",
+        "year": "2024",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "Ragas: Automated Evaluation of Retrieval Augmented Generation",
+        "authors": [
+          "Shahul Es",
+          "Jithin James",
+          "Luis Espinosa-Anke",
+          "Steven Schockaert"
+        ],
+        "venue": "ORCA Online Research @Cardiff (Cardiff University)",
+        "year": "2023",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "ragR: Retrieval-Augmented Generation and RAG Evaluation Tools in R",
+        "authors": [
+          "Muhammad Aimal Rehman",
+          "Zhili Lu",
+          "Seoyoung Kim",
+          "Chi-Kuang Yeh"
+        ],
+        "venue": "",
+        "year": "2026",
+        "sim": 0.544
+      },
+      {
+        "source": "openalex",
+        "title": "RAGVUE: A Diagnostic View for Explainable and Automated Evaluation of Retrieval-Augmented Generation",
+        "authors": [
+          "Association for Computational Linguistics 2026",
+          "Salima Lamsiyah",
+          "Keerthana Murugaraj",
+          "Martin Theobald"
+        ],
+        "venue": "Underline Science Inc.",
+        "year": "2026",
+        "sim": 0.7547169811320755
+      },
+      {
+        "source": "openalex",
+        "title": "ARES: An Automated Evaluation Framework for Retrieval-Augmented Generation Systems",
+        "authors": [
+          "Jon Saad-Falcon",
+          "Omar Khattab",
+          "Christopher Potts",
+          "Matei A. Zaharia"
+        ],
+        "venue": "Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (NAACL-HLT)",
+        "year": "2024",
+        "sim": 0.8085106382978723
+      }
+    ],
+    "arxiv": null,
+    "flags": []
+  },
+  {
+    "entry": {
+      "key": "kwiatkowski2019nq",
+      "type": "article",
+      "author": "Kwiatkowski, Tom and Palomaki, Jennimaria and Redfield, Olivia and Collins, Michael and Parikh, Ankur and Alberti, Chris and Epstein, Danielle and Huot, Douwe and Cheng, Valerie and de Ree, Sander and others",
+      "title": "Natural Questions: A Benchmark for Question Answering Research",
+      "venue": "Transactions of the Association for Computational Linguistics",
+      "year": "2019"
+    },
+    "dblp": [],
+    "openalex": [
+      {
+        "source": "openalex",
+        "title": "Natural Questions: A Benchmark for Question Answering Research",
+        "authors": [
+          "Tom Kwiatkowski",
+          "Jennimaria Palomaki",
+          "Olivia Redfield",
+          "Michael Collins",
+          "Ankur P. Parikh",
+          "Chris Alberti",
+          "Danielle Epstein",
+          "Illia Polosukhin",
+          "Jacob Devlin",
+          "Kenton Lee",
+          "Kristina Toutanova",
+          "Llion Jones",
+          "Matthew Kelcey",
+          "Ming-Wei Chang",
+          "Andrew M. Dai",
+          "Jakob Uszkoreit",
+          "Quoc Viet Le",
+          "Slav Petrov"
+        ],
+        "venue": "Transactions of the Association for Computational Linguistics",
+        "year": "2019",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "Social-IQ: A Question Answering Benchmark for Artificial Social Intelligence",
+        "authors": [
+          "Amir Zadeh",
+          "Michael Chan",
+          "Paul Pu Liang",
+          "Edmund Tong",
+          "Louis‐Philippe Morency"
+        ],
+        "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
+        "year": "2019",
+        "sim": 0.4411764705882353
+      },
+      {
+        "source": "openalex",
+        "title": "Retrieving and Reading: A Comprehensive Survey on Open-domain Question Answering",
+        "authors": [
+          "Fengbin Zhu",
+          "Wenqiang Lei",
+          "Chao Wang",
+          "Jianming Zheng",
+          "Soujanya Poria",
+          "Tat‐Seng Chua"
+        ],
+        "venue": "arXiv",
+        "year": "2021",
+        "sim": 0.45714285714285713
+      },
+      {
+        "source": "openalex",
+        "title": "A benchmark of expert-level academic questions to assess AI capabilities",
+        "authors": [
+          "Long Phan",
+          "Alice Gatti",
+          "Nathaniel Li",
+          "Adam Khoja",
+          "Ryan Kim",
+          "Richard Ren",
+          "Jason Hausenloy",
+          "Oliver R. Zhang",
+          "Mantas Mazeika",
+          "Dan Hendrycks",
+          "Scale AI",
+          "Ziwen Han",
+          "Josephina Hu",
+          "Hugh Zhang",
+          "Chen Bo Calvin Zhang",
+          "Mohamed Shaaban",
+          "John Ling",
+          "Sean X. Shi",
+          "Michael Choi",
+          "Anish Agrawal",
+          "Arnav Chopra",
+          "Aakaash Nattanmai",
+          "Gordon McKellips",
+          "Anish Cheraku",
+          "Asim Suhail",
+          "Ethan Luo",
+          "Marvin Deng",
+          "Jason Luo",
+          "Ashley Zhang",
+          "Kavin Jindel",
+          "Jay Paek",
+          "Kasper Halevy",
+          "Allen Baranov",
+          "Michael Liu",
+          "Advaith Avadhanam",
+          "David Kai Zhang",
+          "Vincent Cheng",
+          "Brad Ma",
+          "Evan Fu",
+          "Liam Do",
+          "Joshua Laß",
+          "Hubert Yang",
+          "Surya Sunkari",
+          "Vishruth Bharath",
+          "Violet Ai",
+          "James Leung",
+          "Rishit Agrawal",
+          "Alan Zhou",
+          "Kevin Chen",
+          "Tejas Kalpathi",
+          "Ziqi Xu",
+          "Gavin Wang",
+          "Tyler Xiao",
+          "Erik Maung",
+          "Sam Lee",
+          "Ryan Yang",
+          "Roy Yue",
+          "Ben Zhao",
+          "Julia Yoon",
+          "Xiangwan Sun",
+          "Aryan Singh",
+          "Clark Peng",
+          "Tyler Osbey",
+          "Taozhi Wang",
+          "Daryl Echeazu",
+          "Timothy Wu",
+          "Spandan Patel",
+          "Vidhi Kulkarni",
+          "Vijaykaarti Sundarapandiyan",
+          "Andrew Le",
+          "Zafir Nasim",
+          "Srikar Yalam",
+          "Ritesh Kasamsetty",
+          "Soham Samal",
+          "David Sun",
+          "Nihar Shah",
+          "Abhijeet Saha",
+          "Alex Zhang",
+          "Leon Nguyen",
+          "Laasya Nagumalli",
+          "Kaixin Wang",
+          "Aidan Wu",
+          "Anwith Telluri",
+          "Summer Yue",
+          "Alexandr Wang",
+          "Dmitry Dodonov",
+          "Tung Thanh Nguyen",
+          "J Lee",
+          "Daron Anderson",
+          "Mikhail Doroshenko",
+          "Alun Stokes",
+          "Mobeen Mahmood",
+          "O. O. Pokutnyi",
+          "O. Z. Iskra",
+          "Jessica Wang",
+          "John-Clark Levin",
+          "М. А. Казаков",
+          "Fiona Feng",
+          "Steven Y. Feng",
+          "Haoran Zhao"
+        ],
+        "venue": "Nature",
+        "year": "2026",
+        "sim": 0.43609022556390975
+      },
+      {
+        "source": "openalex",
+        "title": "BioASQ-QA: A manually curated corpus for Biomedical Question Answering",
+        "authors": [
+          "Anastasia Krithara",
+          "Anastasios Nentidis",
+          "Konstantinos Bougiatiotis",
+          "Γεώργιος Παλιούρας"
+        ],
+        "venue": "Scientific Data",
+        "year": "2023",
+        "sim": 0.47692307692307695
+      }
+    ],
+    "arxiv": null,
+    "flags": []
+  },
+  {
+    "entry": {
+      "key": "zou2025poisonedrag",
+      "type": "inproceedings",
+      "author": "Zou, Wei and Geng, Runpeng and Wang, Binghui and Jia, Jinyuan",
+      "title": "{PoisonedRAG}: Knowledge Corruption Attacks to Retrieval-Augmented Generation of Large Language Models",
+      "venue": "Proceedings of the 34th USENIX Security Symposium",
+      "year": "2025"
+    },
+    "dblp": [],
+    "openalex": [
+      {
+        "source": "openalex",
+        "title": "PoisonedRAG: Knowledge Corruption Attacks to Retrieval-Augmented Generation of Large Language Models",
+        "authors": [
+          "Wei Zou",
+          "Runpeng Geng",
+          "Binghui Wang",
+          "Jinyuan Jia"
+        ],
+        "venue": "USENIX Security Symposium",
+        "year": "2025",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "Phantom: General Backdoor Attacks on Retrieval Augmented Language Generation",
+        "authors": [
+          "Harsh Chaudhari",
+          "Giorgio Severi",
+          "John Abascal",
+          "Anshuman Suri",
+          "Matthew Jagielski",
+          "Christopher A. Choquette-Choo",
+          "Milad Nasr",
+          "Cristina Nita-Rotaru",
+          "Alina Oprea"
+        ],
+        "venue": "arXiv",
+        "year": "2024",
+        "sim": 0.5977011494252874
+      },
+      {
+        "source": "openalex",
+        "title": "ConsistRAG: Defending Retrieval-Augmented Generation of Large Language Models Against Knowledge Corruption Attacks",
+        "authors": [
+          "Shumin Liu",
+          "Xiaohui Yang"
+        ],
+        "venue": "Communications in Computer and Information Science",
+        "year": "2026",
+        "sim": 0.6226415094339622
+      },
+      {
+        "source": "openalex",
+        "title": "SafeRAG: Benchmarking Security in Retrieval-Augmented Generation of Large Language Model",
+        "authors": [
+          "Xun Liang",
+          "Simin Niu",
+          "Zhiyu Li",
+          "Sensen Zhang",
+          "Hanyu Wang",
+          "Feiyu Xiong",
+          "Zhaoxin Fan",
+          "Bo Tang",
+          "Jihao Zhao",
+          "Jiawei Yang",
+          "Shichao Song",
+          "Mengwei Wang"
+        ],
+        "venue": "Proceedings of the conference - Association for Computational Linguistics. Meeting",
+        "year": "2025",
+        "sim": 0.7204301075268817
+      },
+      {
+        "source": "openalex",
+        "title": "Traceback of Poisoning Attacks to Retrieval-Augmented Generation",
+        "authors": [
+          "Baolei Zhang",
+          "Haoran Xin",
+          "Minghong Fang",
+          "Zhuqing Liu",
+          "Biao Yi",
+          "Tong Li",
+          "Zheli Liu"
+        ],
+        "venue": "International World Wide Web Conference (WWW)",
+        "year": "2025",
+        "sim": 0.6012269938650306
+      }
+    ],
+    "arxiv": null,
+    "flags": []
+  },
+  {
+    "entry": {
+      "key": "greshake2023not",
+      "type": "inproceedings",
+      "author": "Greshake, Kai and Abdelnabi, Sahar and Mishra, Shailesh and Endres, Christoph and Holz, Thorsten and Fritz, Mario",
+      "title": "Not What You've Signed Up For: Compromising Real-World {LLM}-Integrated Applications with Indirect Prompt Injection",
+      "venue": "Proceedings of the 16th ACM Workshop on Artificial Intelligence and Security",
+      "year": "2023"
+    },
+    "dblp": [],
+    "openalex": [
+      {
+        "source": "openalex",
+        "title": "Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection",
+        "authors": [
+          "Kai Greshake",
+          "Sahar Abdelnabi",
+          "Shailesh Mishra",
+          "Christoph Endres",
+          "Thorsten Holz",
+          "Mario Fritz"
+        ],
+        "venue": "ACM Workshop on Artificial Intelligence and Security (AISec)",
+        "year": "2023",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "Prompt Injection attack against LLM-integrated Applications",
+        "authors": [
+          "Yi Liu",
+          "Gelei Deng",
+          "Yuekang Li",
+          "Kailong Wang",
+          "Zihao Wang",
+          "Xiaofeng Wang",
+          "Tianwei Zhang",
+          "Yepang Liu",
+          "Haoyu Wang",
+          "Yan Zheng",
+          "Leo Yu Zhang",
+          "Yang Liu"
+        ],
+        "venue": "arXiv",
+        "year": "2023",
+        "sim": 0.42105263157894735
+      },
+      {
+        "source": "openalex",
+        "title": "Prompt Scene Investigation: Uncovering the Evidence in LLMs",
+        "authors": [
+          "Lidaw Fabrice Ledjaki",
+          "Yuan-Chen Chang",
+          "Mohamed Loutis",
+          "Esma Aïmeur"
+        ],
+        "venue": "Figshare",
+        "year": "2025",
+        "sim": 0.16470588235294117
+      },
+      {
+        "source": "openalex",
+        "title": "Signed-prompt: A new approach to prevent prompt injection attacks against LLM-Integrated applications",
+        "authors": [
+          "Xuchen Suo"
+        ],
+        "venue": "AIP conference proceedings",
+        "year": "2024",
+        "sim": 0.4056603773584906
+      },
+      {
+        "source": "openalex",
+        "title": "Prompt Injection Detection in LLM Integrated Applications",
+        "authors": [
+          "Qianlong Lan",
+          "AnujKaul",
+          "Shaun Jones"
+        ],
+        "venue": "International Journal of Network Dynamics and Intelligence",
+        "year": "2025",
+        "sim": 0.4378698224852071
+      }
+    ],
+    "arxiv": null,
+    "flags": []
+  },
+  {
+    "entry": {
+      "key": "perez2022ignore",
+      "type": "misc",
+      "author": "Perez, F{\\'a}bio and Ribeiro, Ian",
+      "title": "Ignore Previous Prompt: Attack Techniques for Language Models",
+      "venue": "",
+      "year": "2022"
+    },
+    "dblp": [],
+    "openalex": [
+      {
+        "source": "openalex",
+        "title": "Ignore Previous Prompt: Attack Techniques For Language Models",
+        "authors": [
+          "Fábio Perez",
+          "Ian Ribeiro"
+        ],
+        "venue": "arXiv",
+        "year": "2022",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "Defense Against Prompt Injection Attack by Leveraging Attack Techniques",
+        "authors": [
+          "Yulin Chen",
+          "Haoran Li",
+          "Zihao Zheng",
+          "Dekai Wu",
+          "Yangqiu Song",
+          "Bryan Hooi"
+        ],
+        "venue": "Proceedings of the conference - Association for Computational Linguistics. Meeting",
+        "year": "2025",
+        "sim": 0.4580152671755725
+      },
+      {
+        "source": "openalex",
+        "title": "Prompt injection attacks on vision language models in oncology",
+        "authors": [
+          "Jan Clusmann",
+          "Dyke Ferber",
+          "Isabella Catharina Wiest",
+          "Carolin Victoria Schneider",
+          "Titus J. Brinker",
+          "Sebastian Foersch",
+          "Daniel Truhn",
+          "Jakob Nikolas Kather"
+        ],
+        "venue": "Nature Communications",
+        "year": "2025",
+        "sim": 0.5245901639344263
+      },
+      {
+        "source": "openalex",
+        "title": "Benchmarking and Defending against Indirect Prompt Injection Attacks on Large Language Models",
+        "authors": [
+          "Jingwei Yi",
+          "Yueqi Xie",
+          "Bin Benjamin Zhu",
+          "Emre Kıcıman",
+          "Guangzhong Sun",
+          "Xing Xie",
+          "Fangzhao Wu"
+        ],
+        "venue": "ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD)",
+        "year": "2025",
+        "sim": 0.5098039215686274
+      },
+      {
+        "source": "openalex",
+        "title": "Automatic and Universal Prompt Injection Attacks against Large Language Models",
+        "authors": [
+          "Xiaogeng Liu",
+          "Zhiyuan Yu",
+          "Yizhe Zhang",
+          "Zhang, Ning",
+          "Chaowei Xiao"
+        ],
+        "venue": "arXiv",
+        "year": "2024",
+        "sim": 0.5362318840579711
+      }
+    ],
+    "arxiv": null,
+    "flags": []
+  },
+  {
+    "entry": {
+      "key": "chen2024agentpoison",
+      "type": "inproceedings",
+      "author": "Chen, Zhaorun and Xiang, Zhen and Xiao, Chaowei and Song, Dawn and Li, Bo",
+      "title": "{AgentPoison}: Red-Teaming {LLM} Agents via Poisoning Memory or Knowledge Bases",
+      "venue": "Advances in Neural Information Processing Systems 37",
+      "year": "2024"
+    },
+    "dblp": [],
+    "openalex": [
+      {
+        "source": "openalex",
+        "title": "AgentPoison: Red-teaming LLM Agents via Poisoning Memory or Knowledge Bases",
+        "authors": [
+          "Zhaorun Chen",
+          "Zhen Xiang",
+          "Chaowei Xiao",
+          "Dawn Xiaodong Song",
+          "Bo Li"
+        ],
+        "venue": "neural information processing systems",
+        "year": "2024",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "Memory Poisoning Attack and Defense on Memory Based LLM-Agents",
+        "authors": [
+          "Balachandra Devarangadi Sunil",
+          "Isheeta Sinha",
+          "Piyush Maheshwari",
+          "Shantanu Todmal",
+          "Shreyan Mallik",
+          "S. M. Mishra"
+        ],
+        "venue": "arXiv",
+        "year": "2026",
+        "sim": 0.3088235294117647
+      },
+      {
+        "source": "openalex",
+        "title": "Hidden in Memory: Sleeper Memory Poisoning in LLM Agents",
+        "authors": [
+          "Sidharth Pulipaka",
+          "Stanislau Hlebik",
+          "Leonidas Raghav",
+          "Sahar Abdelnabi",
+          "Vyas Raina",
+          "Ivaxi Sheth",
+          "Mario Fritz"
+        ],
+        "venue": "arXiv",
+        "year": "2026",
+        "sim": 0.34108527131782945
+      },
+      {
+        "source": "openalex",
+        "title": "MemoryGraft: Persistent Compromise of LLM Agents via Poisoned Experience Retrieval",
+        "authors": [
+          "Saksham Sahai Srivastava",
+          "Haoyu He"
+        ],
+        "venue": "arXiv",
+        "year": "2025",
+        "sim": 0.4645161290322581
+      },
+      {
+        "source": "openalex",
+        "title": "Memory Injection Attacks on LLM Agents via Query-Only Interaction",
+        "authors": [
+          "Shen Dong",
+          "Shaochen Xu",
+          "Pengfei He",
+          "Yige Li",
+          "Jiliang Tang",
+          "Tianming Liu",
+          "Hui Liu",
+          "Zhen Xiang"
+        ],
+        "venue": "neural information processing systems",
+        "year": "2025",
+        "sim": 0.460431654676259
+      }
+    ],
+    "arxiv": null,
+    "flags": []
+  },
+  {
+    "entry": {
+      "key": "xian2025vulnerability",
+      "type": "inproceedings",
+      "author": "Xian, Xun and Wang, Ganghua and Bi, Xuan and Srinivasa, Jayanth and Kundu, Ashish and Fleming, Charles and Wang, Jinfeng and Hong, Mingyi and Ding, Bo",
+      "title": "On the Vulnerability of Applying Retrieval-Augmented Generation within Knowledge-Intensive Application Domains",
+      "venue": "Proceedings of the 42nd International Conference on Machine Learning",
+      "year": "2025"
+    },
+    "dblp": [],
+    "openalex": [
+      {
+        "source": "openalex",
+        "title": "On the Vulnerability of Applying Retrieval-Augmented Generation within Knowledge-Intensive Application Domains",
+        "authors": [
+          "Xun Xian",
+          "Ganghua Wang",
+          "Xuan Bi",
+          "Jayanth Srinivasa",
+          "Ashish Kundu",
+          "Charles Fleming",
+          "Mingyi Hong",
+          "Jie Ding"
+        ],
+        "venue": "International Conference on Machine Learning",
+        "year": "2025",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "BadRAG: Identifying Vulnerabilities in Retrieval Augmented Generation of Large Language Models",
+        "authors": [
+          "Jiaqi Xue",
+          "Mengxin Zheng",
+          "Yebowen Hu",
+          "Fei Liu",
+          "Xun Chen",
+          "Qian Lou"
+        ],
+        "venue": "arXiv",
+        "year": "2024",
+        "sim": 0.5911330049261084
+      },
+      {
+        "source": "openalex",
+        "title": "Benchmarking Large Language Models in Retrieval-Augmented Generation",
+        "authors": [
+          "Jiawei Chen",
+          "Hongyu Lin",
+          "Xianpei Han",
+          "Le Sun"
+        ],
+        "venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
+        "year": "2024",
+        "sim": 0.4157303370786517
+      },
+      {
+        "source": "openalex",
+        "title": "Retrieval-Augmented Generation for AI-Generated Content: A Survey",
+        "authors": [
+          "Penghao Zhao",
+          "Hailin Zhang",
+          "Qinhan Yu",
+          "Zhengren Wang",
+          "Yunteng Geng",
+          "Fangcheng Fu",
+          "Ling Yang",
+          "Wentao Zhang",
+          "Jie Jiang",
+          "Bin Cui"
+        ],
+        "venue": "Data Science and Engineering",
+        "year": "2026",
+        "sim": 0.4942528735632184
+      },
+      {
+        "source": "openalex",
+        "title": "Agentic Retrieval-Augmented Generation: A Survey on Agentic RAG",
+        "authors": [
+          "Aditi Singh",
+          "Abul Ehtesham",
+          "Saket Kumar",
+          "Tala Talaei Khoei",
+          "Athanasios V. Vasilakos"
+        ],
+        "venue": "arXiv",
+        "year": "2025",
+        "sim": 0.5232558139534884
+      }
+    ],
+    "arxiv": null,
+    "flags": []
+  },
+  {
+    "entry": {
+      "key": "zhang2025traceback",
+      "type": "inproceedings",
+      "author": "Zhang, Baolei and Xin, Haoran and Fang, Minghong and Liu, Zhuqing and Yang, Yanchao and Wang, Yu and Gong, Neil Zhenqiang",
+      "title": "Traceback of Poisoning Attacks to Retrieval-Augmented Generation",
+      "venue": "Proceedings of the ACM Web Conference 2025",
+      "year": "2025"
+    },
+    "dblp": [],
+    "openalex": [
+      {
+        "source": "openalex",
+        "title": "Traceback of Poisoning Attacks to Retrieval-Augmented Generation",
+        "authors": [
+          "Baolei Zhang",
+          "Haoran Xin",
+          "Minghong Fang",
+          "Zhuqing Liu",
+          "Biao Yi",
+          "Tong Li",
+          "Zheli Liu"
+        ],
+        "venue": "International World Wide Web Conference (WWW)",
+        "year": "2025",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "Retrieved But Not Reliable: A Survey on Attacks, and Defenses in Retrieval-Augmented Generation",
+        "authors": [
+          "Minh Tran",
+          "Cuong Dang",
+          "Tuc Nguyen",
+          "Khanh-Tung Tran",
+          "Minh Huynh Nguyen",
+          "Trinh Chau",
+          "Kien Le",
+          "Do Xuan Long",
+          "Jiahao Zhang",
+          "Fali Wang",
+          "Hoang D. Nguyen",
+          "Thanh Le",
+          "Suhang Wang"
+        ],
+        "venue": "Findings of the Association for Computational Linguistics: EMNLP (Findings of EMNLP)",
+        "year": "2026",
+        "sim": 0.6114649681528662
+      },
+      {
+        "source": "openalex",
+        "title": "Practical Poisoning Attacks against Retrieval-Augmented Generation",
+        "authors": [
+          "Baolei Zhang",
+          "Yuxi Chen",
+          "Zhuqing Liu",
+          "Lihai Nie",
+          "Tong Li",
+          "Zheli Liu",
+          "Minghong Fang"
+        ],
+        "venue": "ACM Symposium on Access Control Models and Technologies (SACMAT)",
+        "year": "2026",
+        "sim": 0.8461538461538461
+      },
+      {
+        "source": "openalex",
+        "title": "Benchmarking Poisoning Attacks against Retrieval-Augmented Generation",
+        "authors": [
+          "Baolei Zhang",
+          "Haoran Xin",
+          "Jiatong Li",
+          "Dongzhe Zhang",
+          "Minghong Fang",
+          "Zhuqing Liu",
+          "Lihai Nie",
+          "Zheli Liu"
+        ],
+        "venue": "arXiv",
+        "year": "2025",
+        "sim": 0.7969924812030075
+      },
+      {
+        "source": "openalex",
+        "title": "Needle-in-RAG: Event-Conditioned Character-Level Traceback of Poisoned Spans",
+        "authors": [
+          "Huining Cui",
+          "Wei Liu"
+        ],
+        "venue": "Communications in Computer and Information Science",
+        "year": "2026",
+        "sim": 0.33093525179856115
+      }
+    ],
+    "arxiv": null,
+    "flags": []
+  },
+  {
+    "entry": {
+      "key": "kim2025ragdefender",
+      "type": "inproceedings",
+      "author": "Kim, Minseok and Lee, Hankook and Koo, Hyungjoon",
+      "title": "Rescuing the Unpoisoned: Efficient Defense against Knowledge Corruption Attacks on {RAG} Systems",
+      "venue": "Proceedings of the 2025 Annual Computer Security Applications Conference",
+      "year": "2025"
+    },
+    "dblp": [],
+    "openalex": [
+      {
+        "source": "openalex",
+        "title": "Rescuing the Unpoisoned: Efficient Defense Against Knowledge Corruption Attacks on RAG Systems",
+        "authors": [
+          "Minseok Kim",
+          "Hankook Lee",
+          "Hyungjoon Koo"
+        ],
+        "venue": "Annual Computer Security Applications Conference",
+        "year": "2025",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "Addressing Corpus Knowledge Poisoning Attacks on RAG Using Sparse Attention",
+        "authors": [
+          "Sagie Dekel",
+          "Moshe Tennenholtz",
+          "Oren Kurland"
+        ],
+        "venue": "Conference on Empirical Methods in Natural Language Processing (EMNLP)",
+        "year": "2026",
+        "sim": 0.5238095238095238
+      },
+      {
+        "source": "openalex",
+        "title": "Poisoning Multimodal RAG Through Visual Content Alone: Attacks, Analysis, and Defenses",
+        "authors": [
+          "Rujin Liang",
+          "Siyuan Chen",
+          "Zhongpu Chen",
+          "Zhenzhu Chen",
+          "Zhi-Jie Wang",
+          "Yu Zhao",
+          "Yuhao Lei",
+          "Xin Miao"
+        ],
+        "venue": "arXiv",
+        "year": "2026",
+        "sim": 0.375
+      },
+      {
+        "source": "openalex",
+        "title": "Cordon-MAS: Defending RAG against Knowledge Poisoning via Information-Flow Control",
+        "authors": [
+          "Zhe Yu",
+          "Wenpeng Xing",
+          "Gaolei Li",
+          "Shuguang Xiong",
+          "Hongzhi Wang",
+          "Xuyang Teng",
+          "Meng Han"
+        ],
+        "venue": "arXiv",
+        "year": "2026",
+        "sim": 0.45977011494252873
+      },
+      {
+        "source": "openalex",
+        "title": "Poisoned knowledge pipelines: A structured survey of data poisoning, vector database attacks, and RAG security in generative AI",
+        "authors": [
+          "Ahmeed Yinusa",
+          "Misagh Faezipour"
+        ],
+        "venue": "Intelligent Systems with Applications",
+        "year": "2026",
+        "sim": 0.3870967741935484
+      }
+    ],
+    "arxiv": null,
+    "flags": []
+  },
+  {
+    "entry": {
+      "key": "xiang2026robustrag",
+      "type": "inproceedings",
+      "author": "Xiang, Chong and Wu, Tong and Zhong, Zexuan and Wagner, David and Chen, Danqi and Mittal, Prateek",
+      "title": "Certifiably Robust {RAG} against Retrieval Corruption",
+      "venue": "2026 IEEE Conference on Secure and Trustworthy Machine Learning",
+      "year": "2026"
+    },
+    "dblp": [],
+    "openalex": [
+      {
+        "source": "openalex",
+        "title": "Certifiably Robust RAG against Retrieval Corruption",
+        "authors": [
+          "Chong Xiang",
+          "Tong Wu",
+          "Zexuan Zhong",
+          "David Wagner",
+          "Danqi Chen",
+          "Prateek Mittal"
+        ],
+        "venue": "IEEE Conference on Secure and Trustworthy Machine Learning (SaTML)",
+        "year": "2026",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "PRA-RAG: Provably Robust Aggregation in Retrieval-Augmented Generation against Retrieval Corruption",
+        "authors": [
+          "Xue Tan",
+          "Yi Zheng",
+          "Chang Huo",
+          "Yunruo Zhang",
+          "Yu Liu",
+          "Hao Luan",
+          "Zhuyang Yu",
+          "Jun Dai",
+          "Xiaoyan Sun",
+          "Ping Chen"
+        ],
+        "venue": "Findings of the Association for Computational Linguistics: ACL (Findings of ACL)",
+        "year": "2026",
+        "sim": 0.5906040268456376
+      },
+      {
+        "source": "openalex",
+        "title": "PRA-RAG: Provably Robust Aggregation in Retrieval-Augmented Generation against Retrieval Corruption",
+        "authors": [
+          "X. Gary Tan",
+          "Yi Zheng",
+          "Chang Huo",
+          "Yunruo Zhang",
+          "Yu Liu",
+          "Hao Luan",
+          "Zhuyang Yu",
+          "Xiaoyan Sun",
+          "Ping Chen",
+          "Jun Dai"
+        ],
+        "venue": "arXiv",
+        "year": "2026",
+        "sim": 0.5906040268456376
+      },
+      {
+        "source": "openalex",
+        "title": "RADAR: Defending RAG Dynamically against Retrieval Corruption",
+        "authors": [
+          "Ziyuan Chen",
+          "Yueming Lyu",
+          "Yi Liu",
+          "Weixiang Han",
+          "Jing Dong",
+          "Caifeng Shan",
+          "T.N. Tan"
+        ],
+        "venue": "International Conference on Machine Learning",
+        "year": "2026",
+        "sim": 0.6306306306306306
+      },
+      {
+        "source": "openalex",
+        "title": "When Isolation Is Not Enough: Adaptive Keyword Injection Defeats Certifiably Robust RAG",
+        "authors": [
+          "Raman Bhati",
+          "Jielun Zhang"
+        ],
+        "venue": "Cyber Awareness and Research Symposium (CARS)",
+        "year": "2026",
+        "sim": 0.32116788321167883
+      }
+    ],
+    "arxiv": null,
+    "flags": []
+  },
+  {
+    "entry": {
+      "key": "shen2025reliabilityrag",
+      "type": "inproceedings",
+      "author": "Shen, Zeyu and Imana, Basileal and Wu, Tong and Xiang, Chong and Zhong, Zexuan and Chen, Danqi and Mittal, Prateek and Yona, Gilad and Hui, Zhaoyi",
+      "title": "{ReliabilityRAG}: Effective and Provably Robust Defense for {RAG}-based Web-Search",
+      "venue": "Advances in Neural Information Processing Systems 38",
+      "year": "2025"
+    },
+    "dblp": [],
+    "openalex": [
+      {
+        "source": "openalex",
+        "title": "ReliabilityRAG: Effective and Provably Robust Defense for RAG-based Web-Search",
+        "authors": [
+          "Zeyu Shen",
+          "Basileal Imana",
+          "Tong Wu",
+          "Chong Xiang",
+          "Prateek Mittal",
+          "Aleksandra Korolova"
+        ],
+        "venue": "neural information processing systems",
+        "year": "2025",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "COMA: A Compositional Misleading Attack Class on Security-RAG, and a Causal Counterfactual Defense",
+        "authors": [
+          "Chinmay Gondhalekar",
+          "Urjitkumar Patel"
+        ],
+        "venue": "",
+        "year": "2026",
+        "sim": 0.28901734104046245
+      },
+      {
+        "source": "openalex",
+        "title": "Adaptive Defense Orchestration for RAG: A Sentinel-Strategist Architecture against Multi-Vector Attacks",
+        "authors": [
+          "Pranav Pallerla",
+          "Wilson Naik Bhukya",
+          "Bharath Vemula",
+          "Charan Ramtej Kodi"
+        ],
+        "venue": "arXiv",
+        "year": "2026",
+        "sim": 0.3463687150837989
+      },
+      {
+        "source": "openalex",
+        "title": "RADAR: Defending RAG Dynamically against Retrieval Corruption",
+        "authors": [
+          "Ziyuan Chen",
+          "Yueming Lyu",
+          "Yi Liu",
+          "Weixiang Han",
+          "Jing Dong",
+          "Caifeng Shan",
+          "T.N. Tan"
+        ],
+        "venue": "International Conference on Machine Learning",
+        "year": "2026",
+        "sim": 0.291970802919708
+      },
+      {
+        "source": "openalex",
+        "title": "Ranking Is Not Deciding: Benchmark Shortcuts and Operating-Point Collapse in Query-Time RAG Poisoning Defenses",
+        "authors": [
+          "Pushkal Kumar",
+          "Arvin Sahaym"
+        ],
+        "venue": "arXiv",
+        "year": "2026",
+        "sim": 0.3225806451612903
+      }
+    ],
+    "arxiv": null,
+    "flags": []
+  },
+  {
+    "entry": {
+      "key": "zhou2025trustrag",
+      "type": "misc",
+      "author": "Zhou, Huichi and Lee, Kin-Hei and Zhan, Zhonghao and Chen, Yue and Sze, Helen and Li, Yat Long and Wang, Zhaoyu and Zhang, Qiyuan and Feng, Yihao and Wu, Yuxuan and others",
+      "title": "{TrustRAG}: Enhancing Robustness and Trustworthiness in Retrieval-Augmented Generation",
+      "venue": "",
+      "year": "2025"
+    },
+    "dblp": [],
+    "openalex": [
+      {
+        "source": "openalex",
+        "title": "TrustRAG: Enhancing Robustness and Trustworthiness in Retrieval-Augmented Generation",
+        "authors": [
+          "Huichi Zhou",
+          "Kin-Hei Lee",
+          "Zhonghao Zhan",
+          "Yue Chen",
+          "Zhenhao Li",
+          "Zhaoyang Wang",
+          "Hamed Haddadi",
+          "Emine Yılmaz"
+        ],
+        "venue": "arXiv",
+        "year": "2025",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "TrustRAG: Enhancing Robustness and Trustworthiness in RAG",
+        "authors": [
+          "Huichi Zhou",
+          "Zhonghao Zhan",
+          "Zhenhao Li",
+          "Hamed Haddadi",
+          "Emine Yılmaz"
+        ],
+        "venue": "Qeios",
+        "year": "2025",
+        "sim": 0.8057553956834532
+      },
+      {
+        "source": "openalex",
+        "title": "TrustRAG: An Information Assistant with Retrieval Augmented Generation",
+        "authors": [
+          "Yixing Fan",
+          "Qiang Yan",
+          "Wenshan Wang",
+          "Jiafeng Guo",
+          "Ruqing Zhang",
+          "Xueqi Cheng"
+        ],
+        "venue": "arXiv",
+        "year": "2025",
+        "sim": 0.5921052631578947
+      },
+      {
+        "source": "openalex",
+        "title": "Retrieval-Augmented Generation with Conflicting Evidence",
+        "authors": [
+          "Han Wang",
+          "Archiki Prasad",
+          "Elias Stengel-Eskin",
+          "Mohit Bansal"
+        ],
+        "venue": "",
+        "year": "2025",
+        "sim": 0.4316546762589928
+      },
+      {
+        "source": "openalex",
+        "title": "Rethinking All Evidence: Enhancing Trustworthy Retrieval-Augmented Generation via Conflict-Driven Summarization",
+        "authors": [
+          "Juan Chen",
+          "Baolong Bi",
+          "Wei Zhang",
+          "Jingyan Sui",
+          "Xiaofei Zhu",
+          "Yuanzhuo Wang",
+          "Lingrui Mei",
+          "Shenghua Liu"
+        ],
+        "venue": "arXiv",
+        "year": "2025",
+        "sim": 0.5595854922279793
+      }
+    ],
+    "arxiv": null,
+    "flags": [
+      "TRUNCATED_AUTHORS: bib uses 'others' (10+), actual=8"
+    ]
+  },
+  {
+    "entry": {
+      "key": "wang2025astuterag",
+      "type": "inproceedings",
+      "author": "Wang, Fei and Wan, Xingchen and Sun, Ruoxi and Chen, Jiefeng and Arik, Sercan O.",
+      "title": "Astute {RAG}: Overcoming Imperfect Retrieval Augmentation and Knowledge Conflicts for Large Language Models",
+      "venue": "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics",
+      "year": "2025"
+    },
+    "dblp": [],
+    "openalex": [
+      {
+        "source": "openalex",
+        "title": "Astute RAG: Overcoming Imperfect Retrieval Augmentation and Knowledge Conflicts for Large Language Models",
+        "authors": [
+          "Fei Wang",
+          "Xingchen Wan",
+          "Ruoxi Sun",
+          "Jiefeng Chen",
+          "Sercan Ö. Arık"
+        ],
+        "venue": "Proceedings of the conference - Association for Computational Linguistics. Meeting",
+        "year": "2025",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "RAG LLMs are Not Safer: A Safety Analysis of Retrieval-Augmented Generation for Large Language Models",
+        "authors": [
+          "Bang An",
+          "Shiyue Zhang",
+          "Mark H. Dredze"
+        ],
+        "venue": "Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (NAACL-HLT)",
+        "year": "2025",
+        "sim": 0.5882352941176471
+      },
+      {
+        "source": "openalex",
+        "title": "RAG LLMs are Not Safer: A Safety Analysis of Retrieval-Augmented Generation for Large Language Models",
+        "authors": [
+          "Bang An",
+          "Shiyue Zhang",
+          "Mark H. Dredze"
+        ],
+        "venue": "arXiv",
+        "year": "2025",
+        "sim": 0.5882352941176471
+      },
+      {
+        "source": "openalex",
+        "title": "Evaluating the Retrieval Robustness of Large Language Models",
+        "authors": [
+          "Shuyang Cao",
+          "Karthik Radhakrishnan",
+          "David S. Rosenberg",
+          "Steven Z. Lu",
+          "Pengxiang Cheng",
+          "Lu Wang",
+          "Shiyue Zhang"
+        ],
+        "venue": "",
+        "year": "2026",
+        "sim": 0.5487804878048781
+      },
+      {
+        "source": "openalex",
+        "title": "Does RAG Know When Retrieval Is Wrong? Diagnosing Context Compliance under Knowledge Conflict",
+        "authors": [
+          "Yihang Chen",
+          "Pin Qian",
+          "Su Wang",
+          "Sipeng Zhang",
+          "Huan Xu",
+          "S.-J. Lin",
+          "Xinpeng Wei"
+        ],
+        "venue": "",
+        "year": "2026",
+        "sim": 0.4897959183673469
+      }
+    ],
+    "arxiv": null,
+    "flags": []
+  },
+  {
+    "entry": {
+      "key": "si2025seconrag",
+      "type": "inproceedings",
+      "author": "Si, Xiaonan and Zhu, Meilin and Qin, Simeng and Yu, Lijia",
+      "title": "{SeCon-RAG}: A Two-Stage Semantic Filtering and Conflict-Free Framework for Trustworthy {RAG}",
+      "venue": "Advances in Neural Information Processing Systems 38",
+      "year": "2025"
+    },
+    "dblp": [],
+    "openalex": [
+      {
+        "source": "openalex",
+        "title": "SeCon-RAG: A Two-Stage Semantic Filtering and Conflict-Free Framework for Trustworthy RAG",
+        "authors": [
+          "Xiaonan Si",
+          "Meilin Zhu",
+          "Simeng Qin",
+          "Lijia Yu",
+          "Lijun Zhang",
+          "Shuaitong Liu",
+          "Xinfeng Li",
+          "Ranjie Duan",
+          "Yang Liu",
+          "Xiaojun Jia"
+        ],
+        "venue": "neural information processing systems",
+        "year": "2025",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "RAG-PIBench: A Leakage-Aware Benchmark for Prompt-Injection Detection in Trustworthy RAG Systems",
+        "authors": [
+          "Niveen O. Jaffal",
+          "Ahmet Yuksel",
+          "David Mohaisen"
+        ],
+        "venue": "arXiv",
+        "year": "2026",
+        "sim": 0.3825136612021858
+      },
+      {
+        "source": "openalex",
+        "title": "Needle-in-RAG: Event-Conditioned Character-Level Traceback of Poisoned Spans",
+        "authors": [
+          "Huining Cui",
+          "Wei Liu"
+        ],
+        "venue": "Communications in Computer and Information Science",
+        "year": "2026",
+        "sim": 0.34355828220858897
+      },
+      {
+        "source": "openalex",
+        "title": "Addressing Corpus Knowledge Poisoning Attacks on RAG Using Sparse Attention",
+        "authors": [
+          "Sagie Dekel",
+          "Moshe Tennenholtz",
+          "Oren Kurland"
+        ],
+        "venue": "Conference on Empirical Methods in Natural Language Processing (EMNLP)",
+        "year": "2026",
+        "sim": 0.2331288343558282
+      },
+      {
+        "source": "openalex",
+        "title": "Protection Is Not One Event: A Survey of RAG Protection Research by Measured Endpoint",
+        "authors": [
+          "Peiyang Liu",
+          "Xi Wang",
+          "Di Liang",
+          "Youru Li",
+          "Zhi Cai",
+          "Wei Ye"
+        ],
+        "venue": "arXiv",
+        "year": "2026",
+        "sim": 0.19767441860465115
+      }
+    ],
+    "arxiv": null,
+    "flags": []
+  },
+  {
+    "entry": {
+      "key": "munir2026tris",
+      "type": "inproceedings",
+      "author": "Munir, Muhaimin Bin and Ononto, Akib Jawad and Joynab, Nazia Shehnaz and Thuraisingham, Bhavani M.",
+      "title": "{TRIS}: A Tri-Layer Retrieval Integrity Sieve Against Knowledge Poisoning",
+      "venue": "Findings of the Association for Computational Linguistics: EMNLP 2026",
+      "year": "2026"
+    },
+    "dblp": [],
+    "openalex": [
+      {
+        "source": "openalex",
+        "title": "TRIS: A Tri-Layer Retrieval Integrity Sieve Against Knowledge Poisoning",
+        "authors": [
+          "Muhaimin Bin Munir",
+          "Akib Jawad Ononto",
+          "Nazia Shehnaz Joynab",
+          "Bhavani M. Thuraisingham",
+          "Latifur R. Khan"
+        ],
+        "venue": "Findings of the Association for Computational Linguistics: EMNLP (Findings of EMNLP)",
+        "year": "2026",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "Ranking Is Not Deciding: Benchmark Shortcuts and Operating-Point Collapse in Query-Time RAG Poisoning Defenses",
+        "authors": [
+          "Pushkal Kumar",
+          "Arvin Sahaym"
+        ],
+        "venue": "arXiv",
+        "year": "2026",
+        "sim": 0.39106145251396646
+      },
+      {
+        "source": "openalex",
+        "title": "One Fabrication Is Enough: A Fake News Article Changes the Forecasts of LLM Forecasting Systems",
+        "authors": [
+          "Zeyu Zhang",
+          "Bradly C. Stadie"
+        ],
+        "venue": "arXiv",
+        "year": "2026",
+        "sim": 0.23170731707317074
+      },
+      {
+        "source": "openalex",
+        "title": "Freshwater arsenic detoxification through selenium-enriched food supplements. A proteomic approach",
+        "authors": [
+          "Gonçalo Jorge Dias do Vale"
+        ],
+        "venue": "Portuguese National Funding Agency for Science, Research and Technology (RCAAP Project by FCT)",
+        "year": "2010",
+        "sim": 0.16766467065868262
+      },
+      {
+        "source": "openalex",
+        "title": "Defining orellanine as treatment of advanced renal cell carcinoma",
+        "authors": [
+          "Heidi Hedman"
+        ],
+        "venue": "Gothenburg University Publications Electronic Archive (Gothenburg University)",
+        "year": "2014",
+        "sim": 0.07407407407407407
+      }
+    ],
+    "arxiv": null,
+    "flags": []
+  },
+  {
+    "entry": {
+      "key": "dekel2026sdag",
+      "type": "inproceedings",
+      "author": "Dekel, Sagie and Tennenholtz, Moshe and Kurland, Oren",
+      "title": "Addressing Corpus Knowledge Poisoning Attacks on {RAG} Using Sparse Attention",
+      "venue": "Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing",
+      "year": "2026"
+    },
+    "dblp": [],
+    "openalex": [
+      {
+        "source": "openalex",
+        "title": "Addressing Corpus Knowledge Poisoning Attacks on RAG Using Sparse Attention",
+        "authors": [
+          "Sagie Dekel",
+          "Moshe Tennenholtz",
+          "Oren Kurland"
+        ],
+        "venue": "Conference on Empirical Methods in Natural Language Processing (EMNLP)",
+        "year": "2026",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "WARP: A Word-Level Backdoor Attack Targeting RAG Systems via Retrieval Corpus Poisoning",
+        "authors": [
+          "Hui Liu",
+          "Yibo Zhou",
+          "Liguo Dong",
+          "Weidong Li",
+          "Shui Yu"
+        ],
+        "venue": "ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD)",
+        "year": "2026",
+        "sim": 0.3105590062111801
+      },
+      {
+        "source": "openalex",
+        "title": "Bias Amplification in RAG: Poisoning Knowledge Retrieval to Steer LLMs",
+        "authors": [
+          "Linlin Wang",
+          "Tianqing Zhu",
+          "Laiqiao Qin",
+          "Longxiang Gao",
+          "Wanlei Zhou"
+        ],
+        "venue": "IEEE Transactions on Dependable and Secure Computing",
+        "year": "2026",
+        "sim": 0.3055555555555556
+      },
+      {
+        "source": "openalex",
+        "title": "Influence Factors on RAG Poisoning",
+        "authors": [
+          "Pedro Pereira",
+          "Eva Maia",
+          "Isabel Praça",
+          "Adrien Bécue"
+        ],
+        "venue": "Procedia Computer Science",
+        "year": "2026",
+        "sim": 0.3669724770642202
+      },
+      {
+        "source": "openalex",
+        "title": "ProGRank: Probe-Gradient Reranking to Defend Dense-Retriever RAG from Corpus Poisoning",
+        "authors": [
+          "Xiangyu Yin",
+          "Yi Qi",
+          "Chih‐Hong Cheng"
+        ],
+        "venue": "Lecture Notes in Computer Science",
+        "year": "2026",
+        "sim": 0.3
+      }
+    ],
+    "arxiv": null,
+    "flags": []
+  },
+  {
+    "entry": {
+      "key": "yang2026shieldrag",
+      "type": "inproceedings",
+      "author": "Yang, Peiru and Zheng, Haoran and Luo, Yi and Liu, Xin-Yi",
+      "title": "{ShieldRAG}: Safeguarding Retrieval-Augmented Generation from Untrusted Knowledge Bases",
+      "venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
+      "year": "2026"
+    },
+    "dblp": [],
+    "openalex": [
+      {
+        "source": "openalex",
+        "title": "ShieldRAG: Safeguarding Retrieval-Augmented Generation from Untrusted Knowledge Bases",
+        "authors": [
+          "Peiru Yang",
+          "Haoran Zheng",
+          "Yi Luo",
+          "Xin-Yi Liu",
+          "Jinrui Wang",
+          "Huili Wang",
+          "Xintian Li",
+          "Yongfeng Huang",
+          "Tao Qi"
+        ],
+        "venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
+        "year": "2026",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "Retrieval-Augmented Generation for Cybersecurity Analysis: A Focused Narrative Review and Security-Controlled Workflow",
+        "authors": [
+          "Mustafa Furkan Ceylan"
+        ],
+        "venue": "Journal of Computational Optimization & Scientific Machine Learning",
+        "year": "2026",
+        "sim": 0.44776119402985076
+      },
+      {
+        "source": "openalex",
+        "title": "Secure Knowledge Retrieval for English-Teaching Agents: A Multi-Stage Auditing and Knowledge Purification Method",
+        "authors": [
+          "Jiming Yin",
+          "Xuan Xie",
+          "Shanyi Guo",
+          "Jiawei Chen",
+          "Jie Cui"
+        ],
+        "venue": "Big Data and Cognitive Computing",
+        "year": "2026",
+        "sim": 0.46153846153846156
+      },
+      {
+        "source": "openalex",
+        "title": "A Survey on Poisoning Attacks, Defenses, andProvable Defense in the Era of LLMs",
+        "authors": [
+          "Yuni Lai",
+          "Xinqi Lyu",
+          "Dong Wang",
+          "Ying Liu",
+          "Kai Zhou",
+          "Bin Xiao"
+        ],
+        "venue": "Research Square",
+        "year": "2026",
+        "sim": 0.3105590062111801
+      },
+      {
+        "source": "openalex",
+        "title": "An Intelligent Question-Answering System Integrating Multiple Security Mechanisms",
+        "authors": [
+          "峰 郭"
+        ],
+        "venue": "Computer Science and Application",
+        "year": "2026",
+        "sim": 0.3151515151515151
+      }
+    ],
+    "arxiv": null,
+    "flags": []
+  },
+  {
+    "entry": {
+      "key": "liang2026safrag",
+      "type": "inproceedings",
+      "author": "Liang, Xun and Wang, Mengwei and Ma, Yuefeng and Niu, Simin",
+      "title": "Safe {RAG} by {RAG}: Untying the Bell That {RAG} Rang with the {RAG} Hand",
+      "venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
+      "year": "2026"
+    },
+    "dblp": [],
+    "openalex": [
+      {
+        "source": "openalex",
+        "title": "Safe RAG by RAG: Untying the Bell That RAG Rang with the RAG Hand",
+        "authors": [
+          "Xun Liang",
+          "Mengwei Wang",
+          "Yuefeng Ma",
+          "Simin Niu"
+        ],
+        "venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
+        "year": "2026",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "Safe RAG by RAG: Untying the Bell That RAG Rang with the RAG Hand",
+        "authors": [
+          "Association for Artificial Intelligence 2026",
+          "Xun Liang",
+          "Yuefeng Ma",
+          "Simin Niu",
+          "Mengwei Wang"
+        ],
+        "venue": "Underline Science Inc.",
+        "year": "2026",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "Protection Is Not One Event: A Survey of RAG Protection Research by Measured Endpoint",
+        "authors": [
+          "Peiyang Liu",
+          "Xi Wang",
+          "Di Liang",
+          "Youru Li",
+          "Zhi Cai",
+          "Wei Ye"
+        ],
+        "venue": "arXiv",
+        "year": "2026",
+        "sim": 0.20270270270270271
+      },
+      {
+        "source": "openalex",
+        "title": "What You Scan Is Not What You Consume: Charset-Induced Smuggling in LLM Application Pipelines (Extended Version)",
+        "authors": [
+          "Zhongpu Chen",
+          "Rujin Liang",
+          "Zhenzhu Chen",
+          "Long Shi",
+          "Jinsheng Ba",
+          "Bin Yao"
+        ],
+        "venue": "arXiv",
+        "year": "2026",
+        "sim": 0.23121387283236994
+      },
+      {
+        "source": "openalex",
+        "title": "UniCreative: Unifying Long-form Logic and Short-form Sparkle via Reference-Free Reinforcement Learning",
+        "authors": [
+          "Xiaolong Wei",
+          "Zerun Zhu",
+          "Simin Niu",
+          "Xingyu Zhang",
+          "Peiying Yu",
+          "Changxuan Xiao",
+          "Yuchen Li",
+          "Jicheng Yang",
+          "Zhejun Zhao",
+          "Chong Meng",
+          "Long Xia",
+          "Daiting Shi"
+        ],
+        "venue": "Findings of the Association for Computational Linguistics: ACL (Findings of ACL)",
+        "year": "2026",
+        "sim": 0.26666666666666666
+      }
+    ],
+    "arxiv": null,
+    "flags": []
+  },
+  {
+    "entry": {
+      "key": "sadhu2026dare",
+      "type": "inproceedings",
+      "author": "Sadhu, Saisab and Datta, Suchana and Basu, Tanmay",
+      "title": "{DARE}: A Dialectical Framework for Adversarial and Evidence-Aware {RAG}",
+      "venue": "Advances in Information Retrieval -- 48th European Conference on Information Retrieval",
+      "year": "2026"
+    },
+    "dblp": [],
+    "openalex": [
+      {
+        "source": "openalex",
+        "title": "DARE: A Dialectical Framework for Adversarial and Evidence-Aware RAG",
+        "authors": [
+          "Saisab Sadhu",
+          "Suchana Datta",
+          "Tanmay Basu"
+        ],
+        "venue": "Lecture Notes in Computer Science",
+        "year": "2026",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "China’s Security Signaling in the Taiwan Strait: Narratives and Patterns (2016–2024)",
+        "authors": [
+          "Titus Chih-Chieh Chen",
+          "Wei‐Feng Tzeng"
+        ],
+        "venue": "Journal of Chinese Political Science",
+        "year": "2026",
+        "sim": 0.22972972972972974
+      },
+      {
+        "source": "openalex",
+        "title": "Consumer Identity Work as Moral Protagonism: How Myth and Ideology Animate a Brand-Mediated Moral Conflict",
+        "authors": [
+          "Marius K. Luedicke",
+          "Craig J. Thompson",
+          "Markus Giesler"
+        ],
+        "venue": "Journal of Consumer Research",
+        "year": "2010",
+        "sim": 0.3372093023255814
+      },
+      {
+        "source": "openalex",
+        "title": "Challenging Scientific Categorizations Through Dispute Learning",
+        "authors": [
+          "Renaud Fabre",
+          "Patrice Bellot",
+          "Daniel Egret"
+        ],
+        "venue": "Applied Sciences",
+        "year": "2025",
+        "sim": 0.2
+      },
+      {
+        "source": "openalex",
+        "title": "Life, the Observer, and Consciousness",
+        "authors": [
+          "Cano Stefan"
+        ],
+        "venue": "Thesis Commons (OSF Preprints)",
+        "year": "2024",
+        "sim": 0.27450980392156865
+      }
+    ],
+    "arxiv": null,
+    "flags": []
+  },
+  {
+    "entry": {
+      "key": "wang2026securecollarag",
+      "type": "inproceedings",
+      "author": "Wang, Zhaoqi and He, Daqing and Zhang, Zijian and Liu, Ye",
+      "title": "Combating Knowledge Corruption in Agent Systems: A {Byzantine}-Tolerant Secure Collaborative {RAG} Framework",
+      "venue": "Proceedings of the ACM Web Conference 2026",
+      "year": "2026"
+    },
+    "dblp": [],
+    "openalex": [
+      {
+        "source": "openalex",
+        "title": "Combating Knowledge Corruption in Agent Systems: A Byzantine-Tolerant Secure Collaborative RAG Framework",
+        "authors": [
+          "Zhaoqi Wang",
+          "Daqing He",
+          "Zijian Zhang",
+          "Ye Liu",
+          "Jiamou Liu",
+          "Zhirui Zeng",
+          "Zhan Qin",
+          "Li Z",
+          "Xin Li",
+          "Hongwei Yao",
+          "Jincheng An",
+          "Yong Liu",
+          "Li Y",
+          "Qi Sun",
+          "X C Liu",
+          "Liehuang Zhu"
+        ],
+        "venue": "International World Wide Web Conference (WWW)",
+        "year": "2026",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "Byzantine-Robust Federated RAG via Aligned Calibration and Fixed-Membership Conformal Prediction",
+        "authors": [
+          "Prasanjit Dubey",
+          "Aritra Guha",
+          "Xiaoming Huo"
+        ],
+        "venue": "arXiv",
+        "year": "2026",
+        "sim": 0.271356783919598
+      },
+      {
+        "source": "openalex",
+        "title": "Ranking Is Not Deciding: Benchmark Shortcuts and Operating-Point Collapse in Query-Time RAG Poisoning Defenses",
+        "authors": [
+          "Pushkal Kumar",
+          "Arvin Sahaym"
+        ],
+        "venue": "arXiv",
+        "year": "2026",
+        "sim": 0.27358490566037735
+      },
+      {
+        "source": "openalex",
+        "title": "ToE: A Hierarchical and Explainable Claim Verification Framework with Dynamic Multi-source Evidence Retrieval and Aggregation",
+        "authors": [
+          "Zhaoqi Wang",
+          "Zijian Zhang",
+          "Kun Zheng",
+          "Zhen Li",
+          "Xin Li",
+          "Chunlei Li",
+          "Jiamou Liu"
+        ],
+        "venue": "arXiv",
+        "year": "2026",
+        "sim": 0.2026431718061674
+      },
+      {
+        "source": "openalex",
+        "title": "Seeing the Facts Is Not Enough: Repairing Upstream Faults in Staged LLM Agent Pipelines",
+        "authors": [
+          "Tianqi Bu",
+          "YuXuan Peng",
+          "Junteng Tu",
+          "肖恒辉"
+        ],
+        "venue": "arXiv",
+        "year": "2026",
+        "sim": 0.2962962962962963
+      }
+    ],
+    "arxiv": null,
+    "flags": []
+  },
+  {
+    "entry": {
+      "key": "shukla2025proof",
+      "type": "inproceedings",
+      "author": "Shukla, Shivani and Joshi, Himanshu",
+      "title": "Proof-Carrying Answers: A Systematic Protocol for Verifiable Retrieval-Augmented Generation with Cryptographic Provenance",
+      "venue": "Proceedings of the 2025 Annual Computer Security Applications Conference Workshops",
+      "year": "2025"
+    },
+    "dblp": [],
+    "openalex": [
+      {
+        "source": "openalex",
+        "title": "Proof-Carrying Answers: A Systematic Protocol for Verifiable Retrieval-Augmented Generation with Cryptographic Provenance",
+        "authors": [
+          "Shivani Shukla",
+          "Himanshu Joshi"
+        ],
+        "venue": "Annual Computer Security Applications Conference Workshops (ACSAC Workshops)",
+        "year": "2025",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "Provenance-Carrying Retrieval",
+        "authors": [
+          "Thon Ly",
+          "Aquarius"
+        ],
+        "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+        "year": "2026",
+        "sim": 0.2953020134228188
+      },
+      {
+        "source": "openalex",
+        "title": "BC-MultiRAG: Blockchain-Enabled Provenance and Contribution Incentives for Cross-Domain Retrieval-Augmented Generation",
+        "authors": [
+          "Ziyang Zheng"
+        ],
+        "venue": "Symmetry",
+        "year": "2026",
+        "sim": 0.4472573839662447
+      },
+      {
+        "source": "openalex",
+        "title": "A Survey of Secure Retrieval-Augmented Generation",
+        "authors": [
+          "Yuming Xu",
+          "Mingtao Zhang",
+          "Zhuohan Ge",
+          "Haoyang Li",
+          "Nicole Hu",
+          "Yongqi Zhang",
+          "Zhiyuan Wen",
+          "Jason Chen Zhang",
+          "Qing Li",
+          "Lei Chen"
+        ],
+        "venue": "Findings of the Association for Computational Linguistics: EMNLP (Findings of EMNLP)",
+        "year": "2026",
+        "sim": 0.44970414201183434
+      },
+      {
+        "source": "openalex",
+        "title": "Security, Privacy, and Trustworthy Design for Retrieval-Augmented Generation Systems",
+        "authors": [
+          "Abdulrahman Abdullah Alghamdi"
+        ],
+        "venue": "Electronics",
+        "year": "2026",
+        "sim": 0.49504950495049505
+      }
+    ],
+    "arxiv": null,
+    "flags": []
+  },
+  {
+    "entry": {
+      "key": "singh2026embedguard",
+      "type": "misc",
+      "author": "Singh, Neeraj Kumar and Beshane, N.",
+      "title": "{EmbedGuard}: Cross-Layer Detection and Provenance Attestation for Adversarial Embedding Attacks in {RAG} Systems",
+      "venue": "",
+      "year": "2026"
+    },
+    "dblp": [],
+    "openalex": [
+      {
+        "source": "openalex",
+        "title": "EmbedGuard: Cross-Layer Detection and Provenance Attestation for Adversarial Embedding Attacks in RAG Systems",
+        "authors": [
+          "Neeraj Kumar Singh Beshane"
+        ],
+        "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+        "year": "2026",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "EmbedGuard: Cross-Layer Detection and Provenance Attestation for Adversarial Embedding Attacks in RAG Systems",
+        "authors": [
+          "Neeraj Kumar Singh Beshane"
+        ],
+        "venue": "International Journal of Computational and Experimental Science and Engineering",
+        "year": "2026",
+        "sim": 1.0
+      }
+    ],
+    "arxiv": null,
+    "flags": [
+      "FIRST_AUTHOR: bib='Singh, Neeraj Kumar' vs ref='Neeraj Kumar Singh Beshane'"
+    ]
+  },
+  {
+    "entry": {
+      "key": "wang2026reeval",
+      "type": "misc",
+      "author": "Wang, Shanshan and Zhu, Sizheng and Xu, Ye and Ge, Xin and Wang, Dan",
+      "title": "A Controlled Re-evaluation of {RAG} Knowledge-Poisoning Defenses",
+      "venue": "",
+      "year": "2026"
+    },
+    "dblp": [],
+    "openalex": [
+      {
+        "source": "openalex",
+        "title": "A Controlled Re-evaluation of RAG Knowledge-Poisoning Defenses",
+        "authors": [
+          "S Q G Wang",
+          "Si Zhu",
+          "Ye Xu",
+          "Xin Ge",
+          "Dan Wang"
+        ],
+        "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+        "year": "2026",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "Through the Stealth Lens: Attention-Aware Defenses Against Poisoning in RAG",
+        "authors": [
+          "Sarthak Choudhary",
+          "Nils Palumbo",
+          "Ashish Hooda",
+          "Krishnamurthy Dj Dvijotham",
+          "Somesh Jha"
+        ],
+        "venue": "International Conference on Machine Learning",
+        "year": "2026",
+        "sim": 0.4411764705882353
+      },
+      {
+        "source": "openalex",
+        "title": "Semantic Chameleon: Corpus-Dependent Poisoning Attacks and Defenses in RAG Systems",
+        "authors": [
+          "Scott Thornton"
+        ],
+        "venue": "arXiv",
+        "year": "2025",
+        "sim": 0.34965034965034963
+      },
+      {
+        "source": "openalex",
+        "title": "Bias Amplification in RAG: Poisoning Knowledge Retrieval to Steer LLMs",
+        "authors": [
+          "Linlin Wang",
+          "Tianqing Zhu",
+          "Laiqiao Qin",
+          "Longxiang Gao",
+          "Wanlei Zhou"
+        ],
+        "venue": "IEEE Transactions on Dependable and Secure Computing",
+        "year": "2026",
+        "sim": 0.42748091603053434
+      },
+      {
+        "source": "openalex",
+        "title": "ShieldRAG: A Robust RAG Defense Framework Against Complex Corpus-Poisoning Attacks",
+        "authors": [
+          "Luping Wei",
+          "Yamin Hu",
+          "Sihan Shang",
+          "Shiyin Wang",
+          "Wenjian Luo"
+        ],
+        "venue": "arXiv",
+        "year": "2026",
+        "sim": 0.3916083916083916
+      }
+    ],
+    "arxiv": null,
+    "flags": []
+  },
+  {
+    "entry": {
+      "key": "bowman2015snli",
+      "type": "inproceedings",
+      "author": "Bowman, Samuel R. and Angeli, Gabor and Potts, Christopher and Manning, Christopher D.",
+      "title": "A Large Annotated Corpus for Learning Natural Language Inference",
+      "venue": "Proceedings of the 2015 Conference on Empirical Methods in Natural Language Processing",
+      "year": "2015"
+    },
+    "dblp": [],
+    "openalex": [
+      {
+        "source": "openalex",
+        "title": "A large annotated corpus for learning natural language inference",
+        "authors": [
+          "Samuel R. Bowman",
+          "Gabor Angeli",
+          "Christopher Potts",
+          "Christopher D. Manning"
+        ],
+        "venue": "Conference on Empirical Methods in Natural Language Processing (EMNLP)",
+        "year": "2015",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "A large annotated corpus for learning natural language inference",
+        "authors": [
+          "Samuel R. Bowman",
+          "Gabor Angeli",
+          "Christopher Potts",
+          "Christopher D. Manning"
+        ],
+        "venue": "arXiv",
+        "year": "2015",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "Learning Natural Language Inference with LSTM",
+        "authors": [
+          "Shuohang Wang",
+          "Jing Jiang"
+        ],
+        "venue": "Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (NAACL-HLT)",
+        "year": "2016",
+        "sim": 0.6422018348623854
+      },
+      {
+        "source": "openalex",
+        "title": "e-SNLI: Natural Language Inference with Natural Language Explanations",
+        "authors": [
+          "Oana-Maria Camburu",
+          "Tim Rocktäschel",
+          "Thomas Lukasiewicz",
+          "Phil Blunsom"
+        ],
+        "venue": "neural information processing systems",
+        "year": "2018",
+        "sim": 0.48484848484848486
+      },
+      {
+        "source": "openalex",
+        "title": "Graphical and Deep Learning Models for Natural Language Labelling Tasks with Multiple Annotators",
+        "authors": [
+          "Maolin Li"
+        ],
+        "venue": "Research Explorer (The University of Manchester)",
+        "year": "2021",
+        "sim": 0.4875
+      }
+    ],
+    "arxiv": null,
+    "flags": []
+  },
+  {
+    "entry": {
+      "key": "williams2018mnli",
+      "type": "inproceedings",
+      "author": "Williams, Adina and Nangia, Nikita and Bowman, Samuel R.",
+      "title": "A Broad-Coverage Challenge Corpus for Sentence Understanding through Inference",
+      "venue": "Proceedings of the 2018 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies",
+      "year": "2018"
+    },
+    "dblp": [],
+    "openalex": [
+      {
+        "source": "openalex",
+        "title": "A Broad-Coverage Challenge Corpus for Sentence Understanding through Inference",
+        "authors": [
+          "Adina Williams",
+          "Nikita Nangia",
+          "Samuel R. Bowman"
+        ],
+        "venue": "Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (NAACL-HLT)",
+        "year": "2018",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "A large annotated corpus for learning natural language inference",
+        "authors": [
+          "Samuel R. Bowman",
+          "Gabor Angeli",
+          "Christopher Potts",
+          "Christopher D. Manning"
+        ],
+        "venue": "Conference on Empirical Methods in Natural Language Processing (EMNLP)",
+        "year": "2015",
+        "sim": 0.5633802816901409
+      },
+      {
+        "source": "openalex",
+        "title": "A large annotated corpus for learning natural language inference",
+        "authors": [
+          "Samuel R. Bowman",
+          "Gabor Angeli",
+          "Christopher Potts",
+          "Christopher D. Manning"
+        ],
+        "venue": "arXiv",
+        "year": "2015",
+        "sim": 0.5633802816901409
+      },
+      {
+        "source": "openalex",
+        "title": "SICK-BR: A Portuguese Corpus for Inference",
+        "authors": [
+          "Livy Real",
+          "A. C. Rodrigues",
+          "Andressa Vieira e Silva",
+          "Beatriz Regina Albiero",
+          "Bruna Thalenberg",
+          "Bruno Ferrari Guide",
+          "Cindy Silva",
+          "Guilherme de Oliveira Lima",
+          "Igor C. S. Câmara",
+          "Miloš Stanojević",
+          "Rodrigo Souza",
+          "Valeria Correa Vaz de Paiva"
+        ],
+        "venue": "Lecture Notes in Computer Science",
+        "year": "2018",
+        "sim": 0.453781512605042
+      },
+      {
+        "source": "openalex",
+        "title": "Breaking NLI Systems with Sentences that Require Simple Lexical Inferences",
+        "authors": [
+          "Max Glockner",
+          "Vered Shwartz",
+          "Yoav Goldberg"
+        ],
+        "venue": "Proceedings of the conference - Association for Computational Linguistics. Meeting",
+        "year": "2018",
+        "sim": 0.4342105263157895
+      }
+    ],
+    "arxiv": null,
+    "flags": []
+  },
+  {
+    "entry": {
+      "key": "he2021deberta",
+      "type": "inproceedings",
+      "author": "He, Pengcheng and Liu, Xiaodong and Gao, Jianfeng and Chen, Weizhu",
+      "title": "{DeBERTa}: Decoding-Enhanced {BERT} with Disentangled Attention",
+      "venue": "International Conference on Learning Representations",
+      "year": "2021"
+    },
+    "dblp": [],
+    "openalex": [
+      {
+        "source": "openalex",
+        "title": "DeBERTa: Decoding-enhanced BERT with Disentangled Attention",
+        "authors": [
+          "Pengcheng He",
+          "Xiaodong Liu",
+          "Jianfeng Gao",
+          "Weizhu Chen"
+        ],
+        "venue": "arXiv",
+        "year": "2020",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "DEBERTA: DECODING-ENHANCED BERT WITH DISENTANGLED ATTENTION",
+        "authors": [
+          "Pengcheng He",
+          "Xiaodong Liu",
+          "Jianfeng Gao",
+          "Weizhu Chen"
+        ],
+        "venue": "International Conference on Learning Representations",
+        "year": "2021",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "DeBERTa-Enhanced Extreme Multi-Label Classification for Biomedical Articles",
+        "authors": [
+          "Oussama Ndama",
+          "Ismail Bensassi",
+          "El Mokhtar En-Naimi"
+        ],
+        "venue": "Mediterranean Smart Cities Conference (MSCC)",
+        "year": "2024",
+        "sim": 0.40601503759398494
+      },
+      {
+        "source": "openalex",
+        "title": "Aspect-based Sentiment Analysis using BERT with Disentangled Attention",
+        "authors": [
+          "Ricardo Marcondes Marcacini",
+          "Emanuel Silva"
+        ],
+        "venue": "LatinX in AI at International Conference on Machine Learning (LXAI)",
+        "year": "2021",
+        "sim": 0.625
+      },
+      {
+        "source": "openalex",
+        "title": "Cross‐domain sentiment classification using decoding‐enhanced bidirectional encoder representations from transformers with disentangled attention",
+        "authors": [
+          "Rahul Kumar Singh",
+          "Manoj Kumar Sachan",
+          "Ram Bahadur Patel"
+        ],
+        "venue": "Concurrency and Computation: Practice and Experience",
+        "year": "2022",
+        "sim": 0.5517241379310345
+      }
+    ],
+    "arxiv": null,
+    "flags": []
+  },
+  {
+    "entry": {
+      "key": "he2023debertav3",
+      "type": "inproceedings",
+      "author": "He, Pengcheng and Gao, Jianfeng and Chen, Weizhu",
+      "title": "{DeBERTaV3}: Improving {DeBERTa} Using {ELECTRA}-Style Pre-Training with Gradient-Disentangled Embedding Sharing",
+      "venue": "International Conference on Learning Representations",
+      "year": "2023"
+    },
+    "dblp": [],
+    "openalex": [
+      {
+        "source": "openalex",
+        "title": "DeBERTaV3: Improving DeBERTa using ELECTRA-Style Pre-Training with Gradient-Disentangled Embedding Sharing",
+        "authors": [
+          "Pengcheng He",
+          "Jianfeng Gao",
+          "Weizhu Chen"
+        ],
+        "venue": "International Conference on Learning Representations",
+        "year": "2023",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "Fast-ELECTRA for Efficient Pre-training",
+        "authors": [
+          "Chengyu Dong",
+          "Liyuan Liu",
+          "Hao Cheng",
+          "Jingbo Shang",
+          "Jianfeng Gao",
+          "Xiaodong Liu"
+        ],
+        "venue": "International Conference on Learning Representations",
+        "year": "2024",
+        "sim": 0.3333333333333333
+      },
+      {
+        "source": "openalex",
+        "title": "PEER: Pre-training ELECTRA Extended by Ranking",
+        "authors": [
+          "Ru He",
+          "Wei Wang",
+          "Songfang Huang",
+          "Fei Huang"
+        ],
+        "venue": "Findings of the Association for Computational Linguistics: ACL (Findings of ACL)",
+        "year": "2023",
+        "sim": 0.4
+      },
+      {
+        "source": "openalex",
+        "title": "NucEL: Single-Nucleotide ELECTRA-Style Genomic Pre-training for Efficient and Interpretable Representations",
+        "authors": [
+          "Ke Ding",
+          "Brian John Parker",
+          "Jiayu Wen"
+        ],
+        "venue": "bioRxiv (Cold Spring Harbor Laboratory)",
+        "year": "2025",
+        "sim": 0.46445497630331756
+      },
+      {
+        "source": "openalex",
+        "title": "Understand and Modularize Generator Optimization in ELECTRA-style Pretraining",
+        "authors": [
+          "Chengyu Dong",
+          "Liyuan Liu",
+          "Hao Cheng",
+          "Jingbo Shang",
+          "Jianfeng Gao",
+          "Xiaodong Liu"
+        ],
+        "venue": "International Conference on Machine Learning",
+        "year": "2023",
+        "sim": 0.38461538461538464
+      }
+    ],
+    "arxiv": null,
+    "flags": []
+  },
+  {
+    "entry": {
+      "key": "wang2023selfconsistency",
+      "type": "inproceedings",
+      "author": "Wang, Xuezhi and Wei, Jason and Schuurmans, Dale and Le, Quoc and Chi, Ed and Narang, Sharan and Chowdhery, Aakanksha and Zhou, Denny",
+      "title": "Self-Consistency Improves Chain of Thought Reasoning in Language Models",
+      "venue": "International Conference on Learning Representations",
+      "year": "2023"
+    },
+    "dblp": [],
+    "openalex": [
+      {
+        "source": "openalex",
+        "title": "Self-Consistency Improves Chain of Thought Reasoning in Language Models",
+        "authors": [
+          "Xuezhi Wang",
+          "Wei, Jason",
+          "Dale Schuurmans",
+          "Quoc Viet Le",
+          "Ed H.",
+          "Sharan Narang",
+          "Aakanksha Chowdhery",
+          "Denny Zhou"
+        ],
+        "venue": "International Conference on Learning Representations",
+        "year": "2023",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "Diffusion of Thought: Chain-of-Thought Reasoning in Diffusion Language Models",
+        "authors": [
+          "Jiacheng Ye",
+          "Shansan Gong",
+          "Liheng Chen",
+          "Lin Zheng",
+          "Jiahui Gao",
+          "Han Shi",
+          "Chuan Wu",
+          "Xin Jiang",
+          "Zhenguo Li",
+          "Wei Bi",
+          "Lingpeng Kong"
+        ],
+        "venue": "neural information processing systems",
+        "year": "2024",
+        "sim": 0.6938775510204082
+      },
+      {
+        "source": "openalex",
+        "title": "Universal Self-Consistency for Large Language Model Generation",
+        "authors": [
+          "Xinyun Chen",
+          "Renat Aksitov",
+          "Uri Alon",
+          "Jie Ren",
+          "Kefan Xiao",
+          "Pengcheng Yin",
+          "Sushant Prakash",
+          "Charles A. Sutton",
+          "Xuezhi Wang",
+          "Denny Zhou"
+        ],
+        "venue": "arXiv",
+        "year": "2023",
+        "sim": 0.5112781954887218
+      },
+      {
+        "source": "openalex",
+        "title": "Progressive-Hint Prompting Improves Reasoning in Large Language Models",
+        "authors": [
+          "Chuanyang Zheng",
+          "Zhengying Liu",
+          "Enze Xie",
+          "Zhenguo Li",
+          "Yu Li"
+        ],
+        "venue": "arXiv",
+        "year": "2023",
+        "sim": 0.6099290780141844
+      },
+      {
+        "source": "openalex",
+        "title": "Improve Mathematical Reasoning in Language Models by Automated Process Supervision",
+        "authors": [
+          "Liangchen Luo",
+          "Yinxiao Liu",
+          "Rosanne Liu",
+          "Samrat Phatale",
+          "Meiqi Guo",
+          "Harsh Lara",
+          "Yunxuan Li",
+          "Lei Shu",
+          "Yun Zhu",
+          "Meng, Lei",
+          "Jiao Sun",
+          "Abhinav Rastogi"
+        ],
+        "venue": "arXiv",
+        "year": "2024",
+        "sim": 0.5359477124183006
+      }
+    ],
+    "arxiv": null,
+    "flags": []
+  },
+  {
+    "entry": {
+      "key": "zheng2023mtbench",
+      "type": "inproceedings",
+      "author": "Zheng, Lianmin and Chiang, Wei-Lin and Sheng, Ying and Zhuang, Siyuan and Wu, Zhanghao and Zhuang, Yonghao and Lin, Zi and Li, Zhuohan and Li, Dacheng and Xing, Eric P. and Zhang, Hao and Gonzalez, Joseph E. and Stoica, Ion",
+      "title": "Judging {LLM}-as-a-Judge with {MT-Bench} and Chatbot Arena",
+      "venue": "Advances in Neural Information Processing Systems 36",
+      "year": "2023"
+    },
+    "dblp": [],
+    "openalex": [
+      {
+        "source": "openalex",
+        "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+        "authors": [
+          "Lianmin Zheng",
+          "Wei-Lin Chiang",
+          "Ying Sheng",
+          "Siyuan Zhuang",
+          "Zhanghao Wu",
+          "Yonghao Zhuang",
+          "Zi Lin",
+          "Zhuohan Li",
+          "Dacheng Li",
+          "Eric Xing",
+          "Hao Zhang",
+          "Joseph Gonzalez",
+          "Ion Gabriel Stoica"
+        ],
+        "venue": "neural information processing systems",
+        "year": "2023",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "From Crowdsourced Data to High-Quality Benchmarks: Arena-Hard and BenchBuilder Pipeline",
+        "authors": [
+          "Tianle Li",
+          "Wei-Lin Chiang",
+          "Evan Frick",
+          "Lisa Dunlap",
+          "Tianhao Wu",
+          "Banghua Zhu",
+          "Joseph E. Gonzalez",
+          "Ion Gabriel Stoica"
+        ],
+        "venue": "International Conference on Machine Learning",
+        "year": "2025",
+        "sim": 0.3
+      },
+      {
+        "source": "openalex",
+        "title": "Chatbot Arena: An Open Platform for Evaluating LLMs by Human Preference",
+        "authors": [
+          "Wei-Lin Chiang",
+          "Lianmin Zheng",
+          "Ying Sheng",
+          "Anastasios Nikolas Angelopoulos",
+          "Tianle Li",
+          "Dacheng Li",
+          "Hao Zhang",
+          "B X Zhu",
+          "Michael I. Jordan",
+          "Joseph E. Gonzalez",
+          "Ion Gabriel Stoica"
+        ],
+        "venue": "International Conference on Machine Learning",
+        "year": "2024",
+        "sim": 0.20967741935483872
+      },
+      {
+        "source": "openalex",
+        "title": "A survey on LLM-as-a-judge",
+        "authors": [
+          "Jiawei Gu",
+          "Xuhui Jiang",
+          "Zhichao Shi",
+          "Hexiang Tan",
+          "Xuehao Zhai",
+          "Chengjin Xu",
+          "Wei Li",
+          "Yinghan Shen",
+          "Shengjie Ma",
+          "H.-Y. Liu",
+          "Saizhuo Wang",
+          "Kun Zhang",
+          "Zhouchi Lin",
+          "Bowen Zhang",
+          "Lionel Ming-shuan Ni",
+          "Wen Gao",
+          "Yuanzhuo Wang",
+          "Jian Guo"
+        ],
+        "venue": "The Innovation",
+        "year": "2026",
+        "sim": 0.425
+      },
+      {
+        "source": "openalex",
+        "title": "Judging the Judges: Evaluating Alignment and Vulnerabilities in LLMs-as-Judges",
+        "authors": [
+          "Aman Singh Thakur",
+          "Kartik Choudhary",
+          "Venkat Srinik Ramayapally",
+          "Sankaran Vaidyanathan",
+          "Dieuwke Hupkes"
+        ],
+        "venue": "arXiv",
+        "year": "2024",
+        "sim": 0.4580152671755725
+      }
+    ],
+    "arxiv": null,
+    "flags": []
+  },
+  {
+    "entry": {
+      "key": "zhou2025shuju",
+      "type": "article",
+      "author": "周林兴 and 王帅",
+      "title": "数据投毒语境的 {LLM} 黑化情报感知方法研究",
+      "venue": "数据分析与知识发现",
+      "year": "2025"
+    },
+    "dblp": [],
+    "openalex": [
+      {
+        "source": "openalex",
+        "title": "大语言模型幻觉竞争风险的解构与法律治理",
+        "authors": [
+          "丁国峰",
+          "张瑞"
+        ],
+        "venue": "宁夏大学学报：人文社会科学版",
+        "year": "2026",
+        "sim": 0.0
+      },
+      {
+        "source": "openalex",
+        "title": "AI赋能的通信网络运维自动化技术研究",
+        "authors": [
+          "慧春 关"
+        ],
+        "venue": "智能城市应用",
+        "year": "2026",
+        "sim": 0.0
+      },
+      {
+        "source": "openalex",
+        "title": "人工智能在数字政府决策支持中的应用研究",
+        "authors": [
+          "欧权辉"
+        ],
+        "venue": "电子通信与计算机科学",
+        "year": "2026",
+        "sim": 0.0
+      },
+      {
+        "source": "openalex",
+        "title": "人工智能与大数据协同发展中的数据依赖性风险与缓解策略",
+        "authors": [
+          "刘亚乾"
+        ],
+        "venue": "电子通信与计算机科学",
+        "year": "2026",
+        "sim": 0.0
+      },
+      {
+        "source": "openalex",
+        "title": "道认知演化-涌现论",
+        "authors": [
+          "堉 楊"
+        ],
+        "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+        "year": "2026",
+        "sim": 0.0
+      }
+    ],
+    "arxiv": null,
+    "flags": [
+      "UNMATCHED: verify manually via Crossref/OpenReview/GitHub"
+    ]
+  }
+]

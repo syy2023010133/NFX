@@ -1,0 +1,328 @@
+% 参考文献库（GB/T 7714-2015 顺序编码制）
+% 所有条目均经 OpenAlex / arXiv / DBLP 等公开接口核验，核验记录见提交说明
+
+% ---------------- 检索增强生成基础 ----------------
+@inproceedings{lewis2020rag,
+  author    = {Lewis, Patrick and Perez, Ethan and Piktus, Aleksandra and Petroni, Fabio and Karpukhin, Vladimir and Goyal, Naman and K{\"u}ttler, Heinrich and Lewis, Mike and Yih, Wen-tau and Rockt{\"a}schel, Tim and Riedel, Sebastian and Kiela, Douwe},
+  title     = {Retrieval-Augmented Generation for Knowledge-Intensive {NLP} Tasks},
+  booktitle = {Advances in Neural Information Processing Systems 33},
+  year      = {2020},
+  pages     = {9459--9474}
+}
+
+@inproceedings{karpukhin2020dpr,
+  author    = {Karpukhin, Vladimir and O{\u{g}}uz, Barlas and Min, Sewon and Lewis, Patrick and Wu, Ledell and Edunov, Sergey and Chen, Danqi and Yih, Wen-tau},
+  title     = {Dense Passage Retrieval for Open-Domain Question Answering},
+  booktitle = {Proceedings of the 2020 Conference on Empirical Methods in Natural Language Processing},
+  year      = {2020},
+  pages     = {6769--6781}
+}
+
+@article{robertson2009bm25,
+  author  = {Robertson, Stephen and Zaragoza, Hugo},
+  title   = {The Probabilistic Relevance Framework: {BM25} and Beyond},
+  journal = {Foundations and Trends in Information Retrieval},
+  year    = {2009},
+  volume  = {3},
+  number  = {4},
+  pages   = {333--389}
+}
+
+@inproceedings{guu2020realm,
+  author    = {Guu, Kelvin and Lee, Kenton and Tung, Zora and Pasupat, Panupong and Chang, Ming-Wei},
+  title     = {{REALM}: Retrieval-Augmented Language Model Pre-Training},
+  booktitle = {Proceedings of the 37th International Conference on Machine Learning},
+  year      = {2020},
+  pages     = {3929--3938}
+}
+
+@misc{gao2023ragsurvey,
+  author        = {Gao, Yunfan and Xiong, Yun and Gao, Xinyu and Jia, Kangxiang and Pan, Jinliu and Bi, Yuxi and Dai, Yi and Sun, Jiawei and Wang, Meng and Wang, Haofen},
+  title         = {Retrieval-Augmented Generation for Large Language Models: A Survey},
+  year          = {2023},
+  eprint        = {2312.10997},
+  archivePrefix = {arXiv}
+}
+
+@inproceedings{asai2024selfrag,
+  author    = {Asai, Akari and Wu, Zeqiu and Wang, Yizhong and Sil, Avirup and Hajishirzi, Hannaneh},
+  title     = {{Self-RAG}: Learning to Retrieve, Generate, and Critique through Self-Reflection},
+  booktitle = {International Conference on Learning Representations},
+  year      = {2024}
+}
+
+@misc{yan2024crag,
+  author        = {Yan, Shi-Qi and Gu, Jia-Chen and Zhu, Yun and Ling, Zhen-Hua},
+  title         = {Corrective Retrieval Augmented Generation},
+  year          = {2024},
+  eprint        = {2401.15884},
+  archivePrefix = {arXiv}
+}
+
+@inproceedings{barnett2024seven,
+  author    = {Barnett, Scott and Kurniawan, Stefanus and Thudumu, Srikanth and Brannelly, Zach and Abdelrazek, Mohamed},
+  title     = {Seven Failure Points When Engineering a Retrieval Augmented Generation System},
+  booktitle = {Proceedings of the IEEE/ACM 3rd International Conference on AI Engineering -- Software Engineering for AI},
+  year      = {2024},
+  pages     = {194--199}
+}
+
+@article{johnson2019faiss,
+  author  = {Johnson, Jeff and Douze, Matthijs and J{\'e}gou, Herv{\'e}},
+  title   = {Billion-Scale Similarity Search with {GPUs}},
+  journal = {IEEE Transactions on Big Data},
+  year    = {2019},
+  volume  = {7},
+  number  = {3},
+  pages   = {535--547}
+}
+
+@inproceedings{wang2020minilm,
+  author    = {Wang, Wenhui and Wei, Furu and Dong, Li and Bao, Hangbo and Yang, Nan and Zhou, Ming},
+  title     = {{MiniLM}: Deep Self-Attention Distillation for Task-Agnostic Compression of Pre-Trained Transformers},
+  booktitle = {Advances in Neural Information Processing Systems 33},
+  year      = {2020},
+  pages     = {5776--5788}
+}
+
+@inproceedings{es2024ragas,
+  author    = {Es, Shahul and James, Jithin and Espinosa-Anke, Luis and Schockaert, Steven},
+  title     = {{RAGAs}: Automated Evaluation of Retrieval Augmented Generation},
+  booktitle = {Proceedings of the 18th Conference of the European Chapter of the Association for Computational Linguistics: System Demonstrations},
+  year      = {2024},
+  pages     = {150--158}
+}
+
+@article{kwiatkowski2019nq,
+  author  = {Kwiatkowski, Tom and Palomaki, Jennimaria and Redfield, Olivia and Collins, Michael and Parikh, Ankur and Alberti, Chris and Epstein, Danielle and Huot, Douwe and Cheng, Valerie and de Ree, Sander and others},
+  title   = {Natural Questions: A Benchmark for Question Answering Research},
+  journal = {Transactions of the Association for Computational Linguistics},
+  year    = {2019},
+  volume  = {7},
+  pages   = {452--466}
+}
+
+% ---------------- 知识投毒与提示注入攻击 ----------------
+@inproceedings{zou2025poisonedrag,
+  author    = {Zou, Wei and Geng, Runpeng and Wang, Binghui and Jia, Jinyuan},
+  title     = {{PoisonedRAG}: Knowledge Corruption Attacks to Retrieval-Augmented Generation of Large Language Models},
+  booktitle = {Proceedings of the 34th USENIX Security Symposium},
+  year      = {2025},
+  pages     = {3827--3844}
+}
+
+@inproceedings{greshake2023not,
+  author    = {Greshake, Kai and Abdelnabi, Sahar and Mishra, Shailesh and Endres, Christoph and Holz, Thorsten and Fritz, Mario},
+  title     = {Not What You've Signed Up For: Compromising Real-World {LLM}-Integrated Applications with Indirect Prompt Injection},
+  booktitle = {Proceedings of the 16th ACM Workshop on Artificial Intelligence and Security},
+  year      = {2023},
+  pages     = {79--90}
+}
+
+@misc{perez2022ignore,
+  author        = {Perez, F{\'a}bio and Ribeiro, Ian},
+  title         = {Ignore Previous Prompt: Attack Techniques for Language Models},
+  year          = {2022},
+  eprint        = {2211.09527},
+  archivePrefix = {arXiv}
+}
+
+@inproceedings{chen2024agentpoison,
+  author    = {Chen, Zhaorun and Xiang, Zhen and Xiao, Chaowei and Song, Dawn and Li, Bo},
+  title     = {{AgentPoison}: Red-Teaming {LLM} Agents via Poisoning Memory or Knowledge Bases},
+  booktitle = {Advances in Neural Information Processing Systems 37},
+  year      = {2024}
+}
+
+@inproceedings{xian2025vulnerability,
+  author    = {Xian, Xun and Wang, Ganghua and Bi, Xuan and Srinivasa, Jayanth and Kundu, Ashish and Fleming, Charles and Wang, Jinfeng and Hong, Mingyi and Ding, Bo},
+  title     = {On the Vulnerability of Applying Retrieval-Augmented Generation within Knowledge-Intensive Application Domains},
+  booktitle = {Proceedings of the 42nd International Conference on Machine Learning},
+  year      = {2025},
+  volume    = {267},
+  pages     = {68292--68315}
+}
+
+@inproceedings{zhang2025traceback,
+  author    = {Zhang, Baolei and Xin, Haoran and Fang, Minghong and Liu, Zhuqing and Yang, Yanchao and Wang, Yu and Gong, Neil Zhenqiang},
+  title     = {Traceback of Poisoning Attacks to Retrieval-Augmented Generation},
+  booktitle = {Proceedings of the ACM Web Conference 2025},
+  year      = {2025}
+}
+
+% ---------------- 后检索防御方法 ----------------
+@inproceedings{kim2025ragdefender,
+  author    = {Kim, Minseok and Lee, Hankook and Koo, Hyungjoon},
+  title     = {Rescuing the Unpoisoned: Efficient Defense against Knowledge Corruption Attacks on {RAG} Systems},
+  booktitle = {Proceedings of the 2025 Annual Computer Security Applications Conference},
+  year      = {2025},
+  doi       = {10.1109/ACSAC67867.2025.00093}
+}
+
+@inproceedings{xiang2026robustrag,
+  author    = {Xiang, Chong and Wu, Tong and Zhong, Zexuan and Wagner, David and Chen, Danqi and Mittal, Prateek},
+  title     = {Certifiably Robust {RAG} against Retrieval Corruption},
+  booktitle = {2026 IEEE Conference on Secure and Trustworthy Machine Learning},
+  year      = {2026},
+  pages     = {392--410}
+}
+
+@inproceedings{shen2025reliabilityrag,
+  author    = {Shen, Zeyu and Imana, Basileal and Wu, Tong and Xiang, Chong and Zhong, Zexuan and Chen, Danqi and Mittal, Prateek and Yona, Gilad and Hui, Zhaoyi},
+  title     = {{ReliabilityRAG}: Effective and Provably Robust Defense for {RAG}-based Web-Search},
+  booktitle = {Advances in Neural Information Processing Systems 38},
+  year      = {2025},
+  pages     = {51034--51074}
+}
+
+@misc{zhou2025trustrag,
+  author        = {Zhou, Huichi and Lee, Kin-Hei and Zhan, Zhonghao and Chen, Yue and Li, Zhenhao and Wang, Zhaoyang and Haddadi, Hamed and Y{\i}lmaz, Emine},
+  title         = {{TrustRAG}: Enhancing Robustness and Trustworthiness in Retrieval-Augmented Generation},
+  year          = {2025},
+  eprint        = {2501.00879},
+  archivePrefix = {arXiv}
+}
+
+@inproceedings{wang2025astuterag,
+  author    = {Wang, Fei and Wan, Xingchen and Sun, Ruoxi and Chen, Jiefeng and Arik, Sercan O.},
+  title     = {Astute {RAG}: Overcoming Imperfect Retrieval Augmentation and Knowledge Conflicts for Large Language Models},
+  booktitle = {Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics},
+  year      = {2025}
+}
+
+@inproceedings{si2025seconrag,
+  author    = {Si, Xiaonan and Zhu, Meilin and Qin, Simeng and Yu, Lijia},
+  title     = {{SeCon-RAG}: A Two-Stage Semantic Filtering and Conflict-Free Framework for Trustworthy {RAG}},
+  booktitle = {Advances in Neural Information Processing Systems 38},
+  year      = {2025}
+}
+
+@inproceedings{munir2026tris,
+  author    = {Munir, Muhaimin Bin and Ononto, Akib Jawad and Joynab, Nazia Shehnaz and Thuraisingham, Bhavani M.},
+  title     = {{TRIS}: A Tri-Layer Retrieval Integrity Sieve Against Knowledge Poisoning},
+  booktitle = {Findings of the Association for Computational Linguistics: EMNLP 2026},
+  year      = {2026},
+  pages     = {45250--45264}
+}
+
+@inproceedings{dekel2026sdag,
+  author    = {Dekel, Sagie and Tennenholtz, Moshe and Kurland, Oren},
+  title     = {Addressing Corpus Knowledge Poisoning Attacks on {RAG} Using Sparse Attention},
+  booktitle = {Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing},
+  year      = {2026},
+  pages     = {31952--31973}
+}
+
+@inproceedings{yang2026shieldrag,
+  author    = {Yang, Peiru and Zheng, Haoran and Luo, Yi and Liu, Xin-Yi},
+  title     = {{ShieldRAG}: Safeguarding Retrieval-Augmented Generation from Untrusted Knowledge Bases},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  year      = {2026},
+  volume    = {40},
+  number    = {40},
+  pages     = {34286--34294}
+}
+
+@inproceedings{liang2026safrag,
+  author    = {Liang, Xun and Wang, Mengwei and Ma, Yuefeng and Niu, Simin},
+  title     = {Safe {RAG} by {RAG}: Untying the Bell That {RAG} Rang with the {RAG} Hand},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  year      = {2026},
+  volume    = {40},
+  number    = {38},
+  pages     = {31925--31933}
+}
+
+@inproceedings{sadhu2026dare,
+  author    = {Sadhu, Saisab and Datta, Suchana and Basu, Tanmay},
+  title     = {{DARE}: A Dialectical Framework for Adversarial and Evidence-Aware {RAG}},
+  booktitle = {Advances in Information Retrieval -- 48th European Conference on Information Retrieval},
+  year      = {2026},
+  publisher = {Springer}
+}
+
+@inproceedings{wang2026securecollarag,
+  author    = {Wang, Zhaoqi and He, Daqing and Zhang, Zijian and Liu, Ye},
+  title     = {Combating Knowledge Corruption in Agent Systems: A {Byzantine}-Tolerant Secure Collaborative {RAG} Framework},
+  booktitle = {Proceedings of the ACM Web Conference 2026},
+  year      = {2026},
+  pages     = {2661--2672}
+}
+
+@inproceedings{shukla2025proof,
+  author    = {Shukla, Shivani and Joshi, Himanshu},
+  title     = {Proof-Carrying Answers: A Systematic Protocol for Verifiable Retrieval-Augmented Generation with Cryptographic Provenance},
+  booktitle = {Proceedings of the 2025 Annual Computer Security Applications Conference Workshops},
+  year      = {2025}
+}
+
+@misc{singh2026embedguard,
+  author = {Beshane, Neeraj Kumar Singh},
+  title  = {{EmbedGuard}: Cross-Layer Detection and Provenance Attestation for Adversarial Embedding Attacks in {RAG} Systems},
+  year   = {2026},
+  note   = {Zenodo preprint}
+}
+
+@misc{wang2026reeval,
+  author = {Wang, Shanshan and Zhu, Sizheng and Xu, Ye and Ge, Xin and Wang, Dan},
+  title  = {A Controlled Re-evaluation of {RAG} Knowledge-Poisoning Defenses},
+  year   = {2026},
+  note   = {Manuscript under review at IEEE Transactions on Dependable and Secure Computing},
+  url    = {https://github.com/paper-support/rag-poisoning-reeval}
+}
+
+% ---------------- 自然语言推理与评估 ----------------
+@inproceedings{bowman2015snli,
+  author    = {Bowman, Samuel R. and Angeli, Gabor and Potts, Christopher and Manning, Christopher D.},
+  title     = {A Large Annotated Corpus for Learning Natural Language Inference},
+  booktitle = {Proceedings of the 2015 Conference on Empirical Methods in Natural Language Processing},
+  year      = {2015},
+  pages     = {632--642}
+}
+
+@inproceedings{williams2018mnli,
+  author    = {Williams, Adina and Nangia, Nikita and Bowman, Samuel R.},
+  title     = {A Broad-Coverage Challenge Corpus for Sentence Understanding through Inference},
+  booktitle = {Proceedings of the 2018 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies},
+  year      = {2018},
+  pages     = {1112--1122}
+}
+
+@inproceedings{he2021deberta,
+  author    = {He, Pengcheng and Liu, Xiaodong and Gao, Jianfeng and Chen, Weizhu},
+  title     = {{DeBERTa}: Decoding-Enhanced {BERT} with Disentangled Attention},
+  booktitle = {International Conference on Learning Representations},
+  year      = {2021}
+}
+
+@inproceedings{he2023debertav3,
+  author    = {He, Pengcheng and Gao, Jianfeng and Chen, Weizhu},
+  title     = {{DeBERTaV3}: Improving {DeBERTa} Using {ELECTRA}-Style Pre-Training with Gradient-Disentangled Embedding Sharing},
+  booktitle = {International Conference on Learning Representations},
+  year      = {2023}
+}
+
+@inproceedings{wang2023selfconsistency,
+  author    = {Wang, Xuezhi and Wei, Jason and Schuurmans, Dale and Le, Quoc and Chi, Ed and Narang, Sharan and Chowdhery, Aakanksha and Zhou, Denny},
+  title     = {Self-Consistency Improves Chain of Thought Reasoning in Language Models},
+  booktitle = {International Conference on Learning Representations},
+  year      = {2023}
+}
+
+@inproceedings{zheng2023mtbench,
+  author    = {Zheng, Lianmin and Chiang, Wei-Lin and Sheng, Ying and Zhuang, Siyuan and Wu, Zhanghao and Zhuang, Yonghao and Lin, Zi and Li, Zhuohan and Li, Dacheng and Xing, Eric P. and Zhang, Hao and Gonzalez, Joseph E. and Stoica, Ion},
+  title     = {Judging {LLM}-as-a-Judge with {MT-Bench} and Chatbot Arena},
+  booktitle = {Advances in Neural Information Processing Systems 36},
+  year      = {2023}
+}
+
+@article{zhou2025shuju,
+  author  = {周林兴 and 王帅},
+  title   = {数据投毒语境的 {LLM} 黑化情报感知方法研究},
+  journal = {数据分析与知识发现},
+  year    = {2025},
+  volume  = {9},
+  number  = {4},
+  pages   = {14--31},
+  doi     = {10.11925/infotech.2096-3467.2024.0210}
+}

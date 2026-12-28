@@ -1,0 +1,32 @@
+\chapter*{摘\quad 要}
+\addcontentsline{toc}{chapter}{摘要}
+\markboth{摘\quad 要}{}
+
+检索增强生成通过引入外部知识缓解了大语言模型的幻觉问题，但其“检索即信任”的隐含假设在知识库可被外部写入时带来了知识投毒风险。攻击者只需注入少量毒化文档，即可使错误内容进入检索结果并操控生成答案。现有防御方法多依赖单一信号：来源与溯源机制能够认证文档出处，却难以验证内容本身；证据一致性方法利用文档间的支持与矛盾关系识别异常，但在多篇毒化文档协同出现时会受多数派影响而发生方向反转；局部异常检测对措辞自然、语义保持的毒化文本区分能力有限；系统级审查方法则带来较高的模型调用成本。针对上述问题，本文研究证据一致性与来源可信度相融合的检索后防御方法，提出 TrustFusion-RAG。
+
+本文首先界定 RAG 知识投毒的威胁模型，形式化描述检索、防御与评价指标，区分直接注入、表面多样化与自适应三类攻击，并分析局部异常、来源可信度与证据一致性三类信号的失效边界。通过推导发现，当毒化文档在检索结果中占据多数时，以平均矛盾度为基础的一致性度量会反转方向，把正常文档判为更异常的文档，这是多数投票式证据校验的结构性缺陷。
+
+在此基础上，本文提出 TrustFusion-RAG 方法。该方法在检索后阶段并行提取三类信号：复用 RAGDefender 前端计算逐文档局部安全度；从来源权威性、溯源完整性与历史表现三个维度估计来源可信度，并以查询与来源画像的匹配程度进行条件化修正；使用双向自然语言推理模型构建文档对的支持矩阵与矛盾矩阵。为消除多数派反转，本文提出可信锚点一致度，以检索相关性高且来源可信的文档作为锚点，计算每篇文档相对锚点集的支持度与矛盾度，并在来源评分缺乏离散度时通过门控关闭锚点机制。融合阶段以检索集平均矛盾度与平均来源异常度自适应调整五类信号的权重，并采用相对最高分的边界阈值完成重排序与过滤。
+
+本文完成了原型系统的实现与实验方案设计。原型以模块化方式组织，支持消融开关与多种来源模式，可在 CPU 环境下运行；实验方案覆盖三类攻击、多组防御配置以及来源盲测与来源伪造两种边界情形。所提方法将来源可信度引入证据关系的聚合过程，为多信号融合防御提供了一种可解释、可复现的思路。
+
+\textbf{关键词：}检索增强生成；知识投毒；证据一致性；来源可信度；多信号融合
+
+\clearpage
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+\markboth{Abstract}{}
+
+\begin{center}
+  {\bfseries \EnglishTitle}
+\end{center}
+
+Retrieval-augmented generation (RAG) mitigates the hallucination problem of large language models by grounding generation in external knowledge. However, its implicit assumption that retrieved content is trustworthy creates a knowledge poisoning risk when the knowledge base is writable by external parties. An attacker only needs to inject a small number of poisoned documents to place false content in the retrieval results and steer the generated answers. Existing defenses mostly rely on a single signal. Provenance-based methods can authenticate where a document comes from but cannot verify whether its content is true. Consistency-based methods exploit support and contradiction relations among documents, yet they are vulnerable to a majority effect when multiple poisoned documents appear together, which may even reverse the direction of the consistency score. Local anomaly detectors have limited power against fluent, semantics-preserving poisoned text, while system-level auditing approaches incur high model-call costs. To address these issues, this thesis studies a post-retrieval defense that fuses evidence consistency with source trust, and proposes TrustFusion-RAG.
+
+This thesis first defines the threat model of RAG knowledge poisoning, formalizes the retrieval, defense and evaluation process, distinguishes naive, surface-diverse and adaptive attacks, and analyzes the failure boundaries of local anomaly, source trust and evidence consistency signals. A derivation shows that when poisoned documents form the majority in the retrieved set, the average contradiction score reverses its direction and marks clean documents as more anomalous, which reveals a structural defect of majority-voting evidence verification.
+
+On this basis, TrustFusion-RAG is proposed. The method extracts three types of signals in parallel after retrieval: it reuses the RAGDefender front end to compute a per-document local safety score; it estimates source trust from source authority, provenance completeness and historical reliability, and conditions the estimate on the match between the query and the source profile; and it employs a bidirectional natural language inference model to build support and contradiction matrices over document pairs. To eliminate the majority reversal, a trust-anchored consistency measure is introduced. Documents that are highly relevant to the query and highly trusted in source are selected as anchors, and the support and contradiction of each document are computed with respect to the anchor set. A dispersion gate disables the anchoring mechanism when source scores lack discrimination. In the fusion stage, adaptive weights over five signals are adjusted by the average contradiction and the average source anomaly of the retrieved set, and a relative-margin threshold is used for reranking and filtering.
+
+A prototype system and an experimental design are also completed. The prototype is organized in a modular manner, supports ablation switches and multiple source modes, and runs on CPU. The experimental design covers three attack types, multiple defense configurations, and two boundary settings of source metadata, namely blind and spoofed modes. By incorporating source trust into the aggregation of evidence relations, the proposed method offers an interpretable and reproducible approach to multi-signal fusion defense.
+
+\textbf{Keywords:} retrieval-augmented generation; knowledge poisoning; evidence consistency; source trust; multi-signal fusion

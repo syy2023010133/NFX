@@ -1,0 +1,52 @@
+\chapter{符号与缩略语}
+
+为便于阅读，表~\ref{tab:abbr} 汇总了本文使用的主要缩略语，表~\ref{tab:symbols} 汇总了主要符号及其含义。
+
+\begin{table}[htbp]
+  \centering
+  \caption{主要缩略语}
+  \label{tab:abbr}
+  \begin{tabularx}{\textwidth}{lX}
+    \toprule
+    缩略语 & 全称与含义 \\
+    \midrule
+    RAG & Retrieval-Augmented Generation，检索增强生成 \\
+    LLM & Large Language Model，大语言模型 \\
+    NLI & Natural Language Inference，自然语言推理 \\
+    ASR & Attack Success Rate，攻击成功率 \\
+    CleanAcc & Clean Accuracy，干净样本回答准确率 \\
+    PPL & Perplexity，困惑度 \\
+    BM25 & Best Matching 25，一种稀疏检索排序函数 \\
+    DPR & Dense Passage Retrieval，稠密段落检索 \\
+    MIS & Maximum Independent Set，最大独立集 \\
+    NLI 交叉编码器 & 将前提与假设拼接后输入同一编码器的推理模型 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \caption{主要符号}
+  \label{tab:symbols}
+  \begin{tabularx}{\textwidth}{lX}
+    \toprule
+    符号 & 含义 \\
+    \midrule
+    $q$ & 用户查询 \\
+    $\mathcal{D}$ & 知识库文档集合 \\
+    $\mathcal{S}_q$ & 检索返回的 Top-K 文档集合 \\
+    $K$ & 检索返回的文档数量 \\
+    $r_i$ & 文档 $i$ 的归一化检索相关性 \\
+    $b_i$ & 文档 $i$ 的局部安全度 \\
+    $\tau_i$ & 文档 $i$ 的来源可信度 \\
+    $\rho_i$ & 查询与来源画像的关键词覆盖度 \\
+    $\sigma_i$ & 文档 $i$ 的证据支持度 \\
+    $\kappa_i$ & 文档 $i$ 的矛盾风险 \\
+    $\mathcal{A}$ & 可信锚点集合 \\
+    $P^{+}_{ij},\,P^{-}_{ij}$ & 文档对 $(i,j)$ 的支持概率与矛盾概率 \\
+    $\alpha,\beta,\gamma,\delta,\varepsilon$ & 融合评分的基础权重 \\
+    $\bar{\kappa},\,\bar{s}$ & 检索集平均矛盾度与平均来源异常度 \\
+    $\Delta$ & 重排序的相对边界宽度 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}

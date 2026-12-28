@@ -1,0 +1,27 @@
+% 封面与页眉使用的论文信息
+\newcommand{\FillIn}[1]{【#1】}
+
+\newcommand{\UniversityName}{玉溪师范学院}
+\newcommand{\CollegeName}{工学院}
+\newcommand{\MajorName}{信息安全}
+\newcommand{\ThesisType}{本科毕业论文（设计）}
+\newcommand{\SchoolWordmarkFile}{figures/school-wordmark.png}
+\newcommand{\SchoolWordmarkWidth}{0.73\textwidth}
+\newcommand{\SchoolLogoFile}{figures/school-logo.png}
+
+\newcommand{\ThesisTitle}{基于证据一致性与来源可信度融合的 RAG 知识投毒防御方法研究}
+% 封面题目较长，分成两行；PDF 标题仍取 ThesisTitle。
+\newcommand{\ThesisCoverTitle}{基于证据一致性与来源可信度融合的\\RAG 知识投毒防御方法研究}
+\newcommand{\EnglishTitle}{Research on RAG Knowledge Poisoning Defense via Evidence Consistency and Source Trust Fusion}
+\newcommand{\AuthorName}{邵亦阳}
+\newcommand{\StudentID}{2023010133}
+\newcommand{\SupervisorName}{刘西莹}
+\newcommand{\SupervisorTitle}{助教}
+\newcommand{\SubmitDate}{2026年12月}
+
+% 本机（Windows）未安装模板回退用的 FandolFang 字体，
+% 等宽中文字体改用系统宋体，避免正文中 \texttt 触发字体加载报错。
+% 仅影响等宽字族，不改变任何版式参数。
+\AddToHook{begindocument}{%
+  \IfFontExistsTF{SimSun}{\setCJKmonofont{SimSun}}{}%
+}

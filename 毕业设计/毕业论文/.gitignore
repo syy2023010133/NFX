@@ -1,0 +1,14 @@
+# LaTeX 编译中间产物
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+chapters/*.aux
+preview/
